@@ -1,0 +1,6 @@
+{
+  "runs": 80,
+  "all_valid": true,
+  "all_within_deadline": true,
+  "all_exit_zero": true
+}

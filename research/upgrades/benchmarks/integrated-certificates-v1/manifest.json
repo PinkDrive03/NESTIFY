@@ -1,0 +1,24 @@
+{
+  "clock": "external process launch through output revalidation",
+  "affinity": [
+    8
+  ],
+  "selection": "confirmation of the preregistered C0 certificate only",
+  "source_hashes": {
+    "solver.py": "610c6b95a31f4a0d1090722188c8c55974cf2b09b079f05c9d616e60b0c5adfb",
+    "sa_sparrow\\__init__.py": "999e0f6cc638b726ac8bea52f2beefe234a9c58044d4abd34f9c1c66a3b0e17e",
+    "sa_sparrow\\ablation_worker.py": "6a7265976ed45c1cc215b83911f97874a5bbd376a683b7e60485741f4da05f5b",
+    "sa_sparrow\\certificate_cli.py": "18cc705fdbc09f60984af3af246000f0360129acd44ad1eac5d55eeef8806481",
+    "sa_sparrow\\certificates.py": "96171d0c09e1966ed397f3c1f55c92a5e1e10ddce57e08602288bc2660789eee",
+    "sa_sparrow\\model.py": "c9a9df574bf6c2e6b8b5166406faa65418caa47c2d050f2f5119c89db8e236d1",
+    "sa_sparrow\\packingsolver_adapter.py": "5e093c2718727346c7a2ea6d35a77936eee5613687e8afef545c386350587178",
+    "sa_sparrow\\persistence.py": "b6223f1436e73fbf76137df18bf759ff54e4ab6957b1393071eec272882eeba4",
+    "sa_sparrow\\prepared_validator.py": "9360f8c63a0a58da6bc0db9c68c2f493058cead4263d4d7ec6e993c771941413",
+    "sa_sparrow\\production.py": "3ec2d2c1b6121433c9df1a82a315003498032e7db2289b2e061da493d171503f",
+    "sa_sparrow\\runner.py": "8720c12ec792814af9006ba8aa73dc8dde92c4aac7f19d8f07a6795b30f01a7e",
+    "sa_sparrow\\supervisor.py": "ce7170d8a31e5c3972425fb0c9713372e84bbc573825a6ff792c9e25df5be5f4",
+    "sa_sparrow\\upgrade_worker.py": "77fb2b063e68ac4a6b202deac61458556cc0d4abd79c6418fa3c700990a26565",
+    "sa_sparrow\\validator.py": "1c5aea143ccf4625ae929f2ea3f0454d5b20664f9b12c171082b454355f13a70",
+    "sa_sparrow\\worker.py": "5def6137f58a2e8ef1d6473033a935195608046e5d83ce877a8e5ba0914939da"
+  }
+}

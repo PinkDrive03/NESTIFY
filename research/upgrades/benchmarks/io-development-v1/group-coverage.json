@@ -1,0 +1,26 @@
+{
+  "official_inputs": 2,
+  "covered": {
+    "type_group": [
+      "1-10",
+      "11-30"
+    ],
+    "piece_group": [
+      "1-20",
+      "21-40"
+    ],
+    "complexity_group": [
+      "complex"
+    ],
+    "concavity_group": [
+      "mild"
+    ],
+    "repetition_group": [
+      "at least 2"
+    ],
+    "area_group": [
+      "below 4%"
+    ]
+  },
+  "note": "Overlapping descriptive strata, not independent tests. Missing strata are unmeasured; held-out results are reporting only."
+}

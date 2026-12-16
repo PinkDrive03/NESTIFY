@@ -1,0 +1,61 @@
+method,budget,group,inputs,runs,mean_effective_sets,validity_rate,over_budget,mean_runtime,dimension
+B2,5.0,11-30,2,4,11.0,1.0,0,3.8601725500047905,type_group
+B2,15.0,11-30,2,4,11.5,1.0,0,13.77984677501081,type_group
+B2,30.0,11-30,2,4,12.25,1.0,0,27.231674349997775,type_group
+B2,60.0,11-30,2,4,12.5,1.0,0,54.2499858999945,type_group
+B2,120.0,11-30,2,4,12.5,1.0,0,112.22385342500638,type_group
+E8-trial,5.0,11-30,2,4,11.5,1.0,0,3.769033299991861,type_group
+E8-trial,15.0,11-30,2,4,12.25,1.0,0,13.748854325007414,type_group
+E8-trial,30.0,11-30,2,4,12.5,1.0,0,27.238329875006457,type_group
+E8-trial,60.0,11-30,2,4,12.5,1.0,0,54.27088667500357,type_group
+E8-trial,120.0,11-30,2,4,12.5,1.0,0,112.22033240000019,type_group
+B2,5.0,21-40,2,4,11.0,1.0,0,3.8601725500047905,piece_group
+B2,15.0,21-40,2,4,11.5,1.0,0,13.77984677501081,piece_group
+B2,30.0,21-40,2,4,12.25,1.0,0,27.231674349997775,piece_group
+B2,60.0,21-40,2,4,12.5,1.0,0,54.2499858999945,piece_group
+B2,120.0,21-40,2,4,12.5,1.0,0,112.22385342500638,piece_group
+E8-trial,5.0,21-40,2,4,11.5,1.0,0,3.769033299991861,piece_group
+E8-trial,15.0,21-40,2,4,12.25,1.0,0,13.748854325007414,piece_group
+E8-trial,30.0,21-40,2,4,12.5,1.0,0,27.238329875006457,piece_group
+E8-trial,60.0,21-40,2,4,12.5,1.0,0,54.27088667500357,piece_group
+E8-trial,120.0,21-40,2,4,12.5,1.0,0,112.22033240000019,piece_group
+B2,5.0,complex,2,4,11.0,1.0,0,3.8601725500047905,complexity_group
+B2,15.0,complex,2,4,11.5,1.0,0,13.77984677501081,complexity_group
+B2,30.0,complex,2,4,12.25,1.0,0,27.231674349997775,complexity_group
+B2,60.0,complex,2,4,12.5,1.0,0,54.2499858999945,complexity_group
+B2,120.0,complex,2,4,12.5,1.0,0,112.22385342500638,complexity_group
+E8-trial,5.0,complex,2,4,11.5,1.0,0,3.769033299991861,complexity_group
+E8-trial,15.0,complex,2,4,12.25,1.0,0,13.748854325007414,complexity_group
+E8-trial,30.0,complex,2,4,12.5,1.0,0,27.238329875006457,complexity_group
+E8-trial,60.0,complex,2,4,12.5,1.0,0,54.27088667500357,complexity_group
+E8-trial,120.0,complex,2,4,12.5,1.0,0,112.22033240000019,complexity_group
+B2,5.0,mild,2,4,11.0,1.0,0,3.8601725500047905,concavity_group
+B2,15.0,mild,2,4,11.5,1.0,0,13.77984677501081,concavity_group
+B2,30.0,mild,2,4,12.25,1.0,0,27.231674349997775,concavity_group
+B2,60.0,mild,2,4,12.5,1.0,0,54.2499858999945,concavity_group
+B2,120.0,mild,2,4,12.5,1.0,0,112.22385342500638,concavity_group
+E8-trial,5.0,mild,2,4,11.5,1.0,0,3.769033299991861,concavity_group
+E8-trial,15.0,mild,2,4,12.25,1.0,0,13.748854325007414,concavity_group
+E8-trial,30.0,mild,2,4,12.5,1.0,0,27.238329875006457,concavity_group
+E8-trial,60.0,mild,2,4,12.5,1.0,0,54.27088667500357,concavity_group
+E8-trial,120.0,mild,2,4,12.5,1.0,0,112.22033240000019,concavity_group
+B2,5.0,at least 2,2,4,11.0,1.0,0,3.8601725500047905,repetition_group
+B2,15.0,at least 2,2,4,11.5,1.0,0,13.77984677501081,repetition_group
+B2,30.0,at least 2,2,4,12.25,1.0,0,27.231674349997775,repetition_group
+B2,60.0,at least 2,2,4,12.5,1.0,0,54.2499858999945,repetition_group
+B2,120.0,at least 2,2,4,12.5,1.0,0,112.22385342500638,repetition_group
+E8-trial,5.0,at least 2,2,4,11.5,1.0,0,3.769033299991861,repetition_group
+E8-trial,15.0,at least 2,2,4,12.25,1.0,0,13.748854325007414,repetition_group
+E8-trial,30.0,at least 2,2,4,12.5,1.0,0,27.238329875006457,repetition_group
+E8-trial,60.0,at least 2,2,4,12.5,1.0,0,54.27088667500357,repetition_group
+E8-trial,120.0,at least 2,2,4,12.5,1.0,0,112.22033240000019,repetition_group
+B2,5.0,at least 4%,2,4,11.0,1.0,0,3.8601725500047905,area_group
+B2,15.0,at least 4%,2,4,11.5,1.0,0,13.77984677501081,area_group
+B2,30.0,at least 4%,2,4,12.25,1.0,0,27.231674349997775,area_group
+B2,60.0,at least 4%,2,4,12.5,1.0,0,54.2499858999945,area_group
+B2,120.0,at least 4%,2,4,12.5,1.0,0,112.22385342500638,area_group
+E8-trial,5.0,at least 4%,2,4,11.5,1.0,0,3.769033299991861,area_group
+E8-trial,15.0,at least 4%,2,4,12.25,1.0,0,13.748854325007414,area_group
+E8-trial,30.0,at least 4%,2,4,12.5,1.0,0,27.238329875006457,area_group
+E8-trial,60.0,at least 4%,2,4,12.5,1.0,0,54.27088667500357,area_group
+E8-trial,120.0,at least 4%,2,4,12.5,1.0,0,112.22033240000019,area_group

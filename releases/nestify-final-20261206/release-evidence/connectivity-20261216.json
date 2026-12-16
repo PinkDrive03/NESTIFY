@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-16",
+  "cause": [
+    "local backend/gateway were stopped",
+    "previous Cloudflare quick-tunnel DNS unavailable"
+  ],
+  "local_btc_files": 1000,
+  "bundled_official_development_samples": 600,
+  "private_uploads_bundled": false,
+  "browser_verified": {
+    "public_url": "https://nestify-murex.vercel.app/?v=20261216#studio",
+    "catalog_count": 600,
+    "selected": "set_000005.json",
+    "piece_types": 6,
+    "sample_fallback_used": true
+  },
+  "local_backend_restored": true,
+  "public_backend_connection": "intermittent; temporary free tunnel throttles requests; public sample browsing works independently",
+  "core_unchanged": true
+}

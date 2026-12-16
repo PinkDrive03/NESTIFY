@@ -22,7 +22,19 @@ const phases:Record<string,string>={initialization:'Chuẩn bị dữ liệu',ex
 const colors=['#5478cb','#8c77d7','#55b7cf','#9b9cdd','#d795b0','#c9b257','#6770b9','#9abde0'];
 const fmt=(v:number|undefined,d=0)=>v===undefined||!Number.isFinite(v)?'—':v.toLocaleString('vi-VN',{maximumFractionDigits:d});
 const shortName=(s:string)=>s.startsWith('set_')?'Bộ rập '+s.replace('set_','').replace('.json',''):s.startsWith('import-')?'Bộ rập đã nhập · '+s.slice(7,13):s.replace('.json','');
-async function api(path:string,options?:RequestInit){const r=await fetch('/api'+path,options);if(!r.ok){const b=await r.json().catch(()=>({detail:r.statusText}));throw new Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail))}return r.json()}
+async function api(path:string,options?:RequestInit){
+ const controller=new AbortController(),abort=()=>controller.abort();options?.signal?.addEventListener('abort',abort,{once:true});
+ const timer=window.setTimeout(abort,8000);
+ try{const r=await fetch('/api'+path,{...options,signal:controller.signal});if(!r.ok){const b=await r.json().catch(()=>({detail:r.statusText}));throw new Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail))}return await r.json()}
+ catch(error){
+  if(!options?.method||options.method==='GET'){
+   const samplePath=path==='/datasets'?'/samples/catalog.json':/^\/datasets\/set_\d+\.json$/.test(path)?'/samples/'+path.slice('/datasets/'.length):'';
+   if(samplePath&&!options?.signal?.aborted){const r=await fetch(samplePath,{signal:AbortSignal.timeout(5000)});if(r.ok)return await r.json()}
+  }
+  throw error;
+ }finally{window.clearTimeout(timer);options?.signal?.removeEventListener('abort',abort)}
+}
+
 const post=(path:string,data?:unknown)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data??{})});
 function Logo(){return <span className='logo-mark' aria-hidden='true'><i/><i/><i/><i/></span>}
 function Nesty({pose='guide',className='',alt='Nesty, trợ lý của Nestify'}:{pose?:string;className?:string;alt?:string}){return <img className={'nesty '+className} src={'/mascots/nesty-'+pose+'.png'} alt={alt} draggable={false}/>}
@@ -56,13 +68,13 @@ function App({onHome,visible}:{onHome:()=>void;visible:boolean}){
   streamGeneration.current++;solutionRequest.current++;source.current?.close();const token=++selection.current;
   datasetRequest.current?.abort();const controller=new AbortController();datasetRequest.current=controller;
   const timer=window.setTimeout(()=>controller.abort(),15000);setLoadingData(true);setPendingDataset(id);setError('');
-  try{const response=await api('/datasets/'+encodeURIComponent(id),{signal:controller.signal,cache:'no-store'});if(token!==selection.current)return;setDataset(id);setData(response.data);setSummary(response.summary);reset()}
+  try{const response=await api('/datasets/'+encodeURIComponent(id),{signal:controller.signal,cache:'no-store'});if(token!==selection.current)return;setDataset(id);setData(response.data);setSummary(response.summary);reset();if(response.source==='bundled-official-development')setError('Đang xem bộ rập mẫu BTC lưu cùng website. Backend local chưa kết nối; dữ liệu không bị mất. Chạy Mo-Nestify.cmd trên máy để kết nối solver.')}
   catch(e){if(token===selection.current)setError(controller.signal.aborted?'Tải bộ rập quá lâu. Hãy chọn lại bộ rập; kiểm tra kết nối tới máy backend nếu lỗi tiếp diễn.':(e as Error).message)}
   finally{window.clearTimeout(timer);if(token===selection.current){setLoadingData(false);setPendingDataset('');datasetRequest.current=null}}
  }
 
  async function loadRun(id:string,go=true){if(active.current)return;datasetRequest.current?.abort();datasetRequest.current=null;setPendingDataset('');streamGeneration.current++;solutionRequest.current++;source.current?.close();const token=++selection.current;setLoadingData(true);setError('');try{const run=await api('/runs/'+id);const response=await api('/datasets/'+encodeURIComponent(run.dataset));if(token!==selection.current)return;setDataset(run.dataset);setData(response.data);setSummary(response.summary);setTraceEvents([]);setMetrics(run.metrics);setPlacements(run.solution.placements);setMethod(run.method);setLimit(run.time_limit);setSeed(run.seed);setElapsed(run.metrics.runtime);setSavedId(id);setJob('');setStatus(run.status==='stopped'?'Đã dừng':run.status==='failed'?'Có lỗi':'Hoàn tất');if(go){setTab('workspace');window.scrollTo({top:0,behavior:'instant'})}}catch(e){if(token===selection.current)setError((e as Error).message)}finally{if(token===selection.current)setLoadingData(false)}}
- useEffect(()=>{let cancelled=false;(async()=>{const results=await Promise.allSettled([api('/health'),api('/datasets'),api('/runs'),api('/benchmark-results')]);if(cancelled)return;if(results[0].status==='fulfilled')setHealth(results[0].value);else setError('Không kết nối được máy chủ. Hãy kiểm tra backend.');const list:Dataset[]=results[1].status==='fulfilled'?results[1].value:[];setCatalog(list);const recent:Run[]=results[2].status==='fulfilled'?results[2].value:[];setHistory(recent);if(results[3].status==='fulfilled')setRows(results[3].value);const latest=recent.find(r=>list.some(d=>d.id===r.dataset));if(latest)await loadRun(latest.id,false);else if(list.length)await chooseDataset(list[0].id);else if(results[1].status==='rejected')setError('Không tải được danh sách bộ rập.')})();return()=>{cancelled=true;selection.current++;datasetRequest.current?.abort();streamGeneration.current++;source.current?.close()}},[]);
+ useEffect(()=>{let cancelled=false;(async()=>{const results=await Promise.allSettled([api('/health'),api('/datasets'),api('/runs'),api('/benchmark-results')]);if(cancelled)return;if(results[0].status==='fulfilled')setHealth(results[0].value);else {setHealth({engine:false});setError('Backend trên máy local chưa kết nối. Vẫn có thể xem bộ rập mẫu BTC; chạy Mo-Nestify.cmd để kết nối solver.');}const list:Dataset[]=results[1].status==='fulfilled'?results[1].value:[];setCatalog(list);const recent:Run[]=results[2].status==='fulfilled'?results[2].value:[];setHistory(recent);if(results[3].status==='fulfilled')setRows(results[3].value);const latest=recent.find(r=>list.some(d=>d.id===r.dataset));if(latest)await loadRun(latest.id,false);else if(list.length)await chooseDataset(list[0].id);else if(results[1].status==='rejected')setError('Không tải được danh sách bộ rập.')})();return()=>{cancelled=true;selection.current++;datasetRequest.current?.abort();streamGeneration.current++;source.current?.close()}},[]);
  useEffect(()=>{if(!running)return;const timer=setInterval(()=>setElapsed((performance.now()-begun.current)/1000),150);return()=>clearInterval(timer)},[running]);
  useEffect(()=>{if(tour>=0)setTab(tourSteps[tour].tab)},[tour]);
  useEffect(()=>{const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){setNavOpen(false);if(tour<0)setAssistant(false)}};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape)},[tour]);

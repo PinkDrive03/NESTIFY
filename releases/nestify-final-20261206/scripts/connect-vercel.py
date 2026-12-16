@@ -5,14 +5,14 @@ ROOT=Path(__file__).resolve().parents[1]
 RUNTIME=ROOT/'.runtime'
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--scope',default='ngchieu');parser.add_argument('--project',default='nestify');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--scope',default='ngchieu');parser.add_argument('--project',default='nestify');parser.add_argument('--tunnel',choices=['cloudflare','localhost-run'],default='cloudflare');args=parser.parse_args()
     subprocess.run([sys.executable,str(ROOT/'scripts/verify-release.py')],check=True,cwd=ROOT)
     RUNTIME.mkdir(exist_ok=True)
     tokenfile=RUNTIME/'gateway-token.txt'
     if not tokenfile.exists():tokenfile.write_text(secrets.token_urlsafe(48))
     token=tokenfile.read_text().strip()
     def request(url,headers=None):
-        with urllib.request.urlopen(urllib.request.Request(url,headers=headers or {}),timeout=5) as response:return json.load(response)
+        with urllib.request.urlopen(urllib.request.Request(url,headers=headers or {}),timeout=20 if url.startswith('https://') else 5) as response:return json.load(response)
     def start(command,label):
         with (RUNTIME/(label+'.stdout.log')).open('ab') as log:
             process=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)
@@ -33,13 +33,32 @@ def main():
     try:request('http://127.0.0.1:8767/api/health',{'x-nestify-gateway':token})
     except urllib.error.HTTPError:raise RuntimeError('Port 8767 has a different gateway; inspect before restarting')
     except urllib.error.URLError:
-        start([sys.executable,'-m','uvicorn','gateway:app','--host','127.0.0.1','--port','8767'],'gateway');time.sleep(2)
-        request('http://127.0.0.1:8767/api/health',{'x-nestify-gateway':token})
+        start([sys.executable,'-m','uvicorn','gateway:app','--host','127.0.0.1','--port','8767'],'gateway')
+        # A cold Windows/OneDrive start can take longer than a fixed two seconds.
+        for _ in range(120):
+            try:request('http://127.0.0.1:8767/api/health',{'x-nestify-gateway':token});break
+            except urllib.error.HTTPError:raise RuntimeError('Gateway rejected authentication; inspect .runtime/gateway.stdout.log')
+            except urllib.error.URLError:time.sleep(.5)
+        else:raise RuntimeError('Gateway failed to start; inspect .runtime/gateway.stdout.log')
+    alternate=None
+    if args.tunnel=='localhost-run':
+        hostfile=RUNTIME/'ssh-upstream.txt'
+        if hostfile.exists():
+            try:request(hostfile.read_text().strip()+'/api/health',{'x-nestify-gateway':token});alternate=hostfile.read_text().strip()
+            except (urllib.error.URLError,TimeoutError):pass
+        if not alternate:
+            start([sys.executable,str(ROOT/'scripts/ssh-tunnel.py')],'ssh-tunnel')
+            for _ in range(60):
+                time.sleep(1)
+                if not hostfile.exists():continue
+                try:request(hostfile.read_text().strip()+'/api/health',{'x-nestify-gateway':token});alternate=hostfile.read_text().strip();break
+                except (urllib.error.URLError,TimeoutError):continue
+            if not alternate:raise RuntimeError('SSH tunnel unavailable; inspect .runtime/ssh-tunnel-detail.log')
     cloud=ROOT/'.tools/cloudflared-windows-amd64.exe'
     if not cloud.is_file():raise RuntimeError('Bundled cloudflared is missing')
-    upstream=None
+    upstream=alternate
     logfile=RUNTIME/'cloudflared.log'
-    if logfile.exists():
+    if not upstream and logfile.exists():
         matches=re.findall(r'https://[a-z0-9-]+\.trycloudflare\.com',logfile.read_text(errors='replace'))
         if matches:
             try:

@@ -1,0 +1,141 @@
+method,budget,group,inputs,runs,mean_effective_sets,validity_rate,over_budget,mean_runtime,dimension
+B2,5.0,11-30,2,4,0.0,1.0,0,3.7123771000042325,type_group
+B2,15.0,11-30,2,4,17.5,1.0,0,14.043109374993946,type_group
+B2,30.0,11-30,2,4,20.0,1.0,0,27.630638774993713,type_group
+B2,60.0,11-30,2,4,20.5,1.0,0,54.90805204999924,type_group
+B2,120.0,11-30,2,4,21.0,1.0,0,112.80775919998996,type_group
+B2-cache,5.0,11-30,2,4,2.0,1.0,0,3.761141424998641,type_group
+B2-cache,15.0,11-30,2,4,18.5,1.0,0,14.07482045001234,type_group
+B2-cache,30.0,11-30,2,4,20.0,1.0,0,27.760134574986296,type_group
+B2-cache,60.0,11-30,2,4,20.75,1.0,0,54.675187225017,type_group
+B2-cache,120.0,11-30,2,4,21.5,1.0,0,112.81157482498384,type_group
+D0,5.0,11-30,2,4,7.25,1.0,0,3.933759174979059,type_group
+D0,15.0,11-30,2,4,16.75,1.0,0,14.106512350015691,type_group
+D0,30.0,11-30,2,4,18.25,1.0,0,27.593713175010635,type_group
+D0,60.0,11-30,2,4,19.25,1.0,0,54.917223674987326,type_group
+D0,120.0,11-30,2,4,20.5,1.0,0,112.68929352499254,type_group
+E8-trial,5.0,11-30,2,4,4.75,1.0,0,3.8388106250058627,type_group
+E8-trial,15.0,11-30,2,4,17.5,1.0,0,14.128687224991154,type_group
+E8-trial,30.0,11-30,2,4,19.25,1.0,0,27.718185449994053,type_group
+E8-trial,60.0,11-30,2,4,20.0,1.0,0,54.73078825000266,type_group
+E8-trial,120.0,11-30,2,4,20.5,1.0,0,112.7087844999769,type_group
+B2,5.0,21-40,2,4,0.0,1.0,0,3.7123771000042325,piece_group
+B2,15.0,21-40,2,4,17.5,1.0,0,14.043109374993946,piece_group
+B2,30.0,21-40,2,4,20.0,1.0,0,27.630638774993713,piece_group
+B2,60.0,21-40,2,4,20.5,1.0,0,54.90805204999924,piece_group
+B2,120.0,21-40,2,4,21.0,1.0,0,112.80775919998996,piece_group
+B2-cache,5.0,21-40,2,4,2.0,1.0,0,3.761141424998641,piece_group
+B2-cache,15.0,21-40,2,4,18.5,1.0,0,14.07482045001234,piece_group
+B2-cache,30.0,21-40,2,4,20.0,1.0,0,27.760134574986296,piece_group
+B2-cache,60.0,21-40,2,4,20.75,1.0,0,54.675187225017,piece_group
+B2-cache,120.0,21-40,2,4,21.5,1.0,0,112.81157482498384,piece_group
+D0,5.0,21-40,2,4,7.25,1.0,0,3.933759174979059,piece_group
+D0,15.0,21-40,2,4,16.75,1.0,0,14.106512350015691,piece_group
+D0,30.0,21-40,2,4,18.25,1.0,0,27.593713175010635,piece_group
+D0,60.0,21-40,2,4,19.25,1.0,0,54.917223674987326,piece_group
+D0,120.0,21-40,2,4,20.5,1.0,0,112.68929352499254,piece_group
+E8-trial,5.0,21-40,2,4,4.75,1.0,0,3.8388106250058627,piece_group
+E8-trial,15.0,21-40,2,4,17.5,1.0,0,14.128687224991154,piece_group
+E8-trial,30.0,21-40,2,4,19.25,1.0,0,27.718185449994053,piece_group
+E8-trial,60.0,21-40,2,4,20.0,1.0,0,54.73078825000266,piece_group
+E8-trial,120.0,21-40,2,4,20.5,1.0,0,112.7087844999769,piece_group
+B2,5.0,complex,2,4,0.0,1.0,0,3.7123771000042325,complexity_group
+B2,15.0,complex,2,4,17.5,1.0,0,14.043109374993946,complexity_group
+B2,30.0,complex,2,4,20.0,1.0,0,27.630638774993713,complexity_group
+B2,60.0,complex,2,4,20.5,1.0,0,54.90805204999924,complexity_group
+B2,120.0,complex,2,4,21.0,1.0,0,112.80775919998996,complexity_group
+B2-cache,5.0,complex,2,4,2.0,1.0,0,3.761141424998641,complexity_group
+B2-cache,15.0,complex,2,4,18.5,1.0,0,14.07482045001234,complexity_group
+B2-cache,30.0,complex,2,4,20.0,1.0,0,27.760134574986296,complexity_group
+B2-cache,60.0,complex,2,4,20.75,1.0,0,54.675187225017,complexity_group
+B2-cache,120.0,complex,2,4,21.5,1.0,0,112.81157482498384,complexity_group
+D0,5.0,complex,2,4,7.25,1.0,0,3.933759174979059,complexity_group
+D0,15.0,complex,2,4,16.75,1.0,0,14.106512350015691,complexity_group
+D0,30.0,complex,2,4,18.25,1.0,0,27.593713175010635,complexity_group
+D0,60.0,complex,2,4,19.25,1.0,0,54.917223674987326,complexity_group
+D0,120.0,complex,2,4,20.5,1.0,0,112.68929352499254,complexity_group
+E8-trial,5.0,complex,2,4,4.75,1.0,0,3.8388106250058627,complexity_group
+E8-trial,15.0,complex,2,4,17.5,1.0,0,14.128687224991154,complexity_group
+E8-trial,30.0,complex,2,4,19.25,1.0,0,27.718185449994053,complexity_group
+E8-trial,60.0,complex,2,4,20.0,1.0,0,54.73078825000266,complexity_group
+E8-trial,120.0,complex,2,4,20.5,1.0,0,112.7087844999769,complexity_group
+B2,5.0,mild,2,4,0.0,1.0,0,3.7123771000042325,concavity_group
+B2,15.0,mild,2,4,17.5,1.0,0,14.043109374993946,concavity_group
+B2,30.0,mild,2,4,20.0,1.0,0,27.630638774993713,concavity_group
+B2,60.0,mild,2,4,20.5,1.0,0,54.90805204999924,concavity_group
+B2,120.0,mild,2,4,21.0,1.0,0,112.80775919998996,concavity_group
+B2-cache,5.0,mild,2,4,2.0,1.0,0,3.761141424998641,concavity_group
+B2-cache,15.0,mild,2,4,18.5,1.0,0,14.07482045001234,concavity_group
+B2-cache,30.0,mild,2,4,20.0,1.0,0,27.760134574986296,concavity_group
+B2-cache,60.0,mild,2,4,20.75,1.0,0,54.675187225017,concavity_group
+B2-cache,120.0,mild,2,4,21.5,1.0,0,112.81157482498384,concavity_group
+D0,5.0,mild,2,4,7.25,1.0,0,3.933759174979059,concavity_group
+D0,15.0,mild,2,4,16.75,1.0,0,14.106512350015691,concavity_group
+D0,30.0,mild,2,4,18.25,1.0,0,27.593713175010635,concavity_group
+D0,60.0,mild,2,4,19.25,1.0,0,54.917223674987326,concavity_group
+D0,120.0,mild,2,4,20.5,1.0,0,112.68929352499254,concavity_group
+E8-trial,5.0,mild,2,4,4.75,1.0,0,3.8388106250058627,concavity_group
+E8-trial,15.0,mild,2,4,17.5,1.0,0,14.128687224991154,concavity_group
+E8-trial,30.0,mild,2,4,19.25,1.0,0,27.718185449994053,concavity_group
+E8-trial,60.0,mild,2,4,20.0,1.0,0,54.73078825000266,concavity_group
+E8-trial,120.0,mild,2,4,20.5,1.0,0,112.7087844999769,concavity_group
+B2,5.0,at least 2,2,4,0.0,1.0,0,3.7123771000042325,repetition_group
+B2,15.0,at least 2,2,4,17.5,1.0,0,14.043109374993946,repetition_group
+B2,30.0,at least 2,2,4,20.0,1.0,0,27.630638774993713,repetition_group
+B2,60.0,at least 2,2,4,20.5,1.0,0,54.90805204999924,repetition_group
+B2,120.0,at least 2,2,4,21.0,1.0,0,112.80775919998996,repetition_group
+B2-cache,5.0,at least 2,2,4,2.0,1.0,0,3.761141424998641,repetition_group
+B2-cache,15.0,at least 2,2,4,18.5,1.0,0,14.07482045001234,repetition_group
+B2-cache,30.0,at least 2,2,4,20.0,1.0,0,27.760134574986296,repetition_group
+B2-cache,60.0,at least 2,2,4,20.75,1.0,0,54.675187225017,repetition_group
+B2-cache,120.0,at least 2,2,4,21.5,1.0,0,112.81157482498384,repetition_group
+D0,5.0,at least 2,2,4,7.25,1.0,0,3.933759174979059,repetition_group
+D0,15.0,at least 2,2,4,16.75,1.0,0,14.106512350015691,repetition_group
+D0,30.0,at least 2,2,4,18.25,1.0,0,27.593713175010635,repetition_group
+D0,60.0,at least 2,2,4,19.25,1.0,0,54.917223674987326,repetition_group
+D0,120.0,at least 2,2,4,20.5,1.0,0,112.68929352499254,repetition_group
+E8-trial,5.0,at least 2,2,4,4.75,1.0,0,3.8388106250058627,repetition_group
+E8-trial,15.0,at least 2,2,4,17.5,1.0,0,14.128687224991154,repetition_group
+E8-trial,30.0,at least 2,2,4,19.25,1.0,0,27.718185449994053,repetition_group
+E8-trial,60.0,at least 2,2,4,20.0,1.0,0,54.73078825000266,repetition_group
+E8-trial,120.0,at least 2,2,4,20.5,1.0,0,112.7087844999769,repetition_group
+B2,5.0,at least 4%,1,2,0.0,1.0,0,3.684273849998135,area_group
+B2,5.0,below 4%,1,2,0.0,1.0,0,3.74048035001033,area_group
+B2,15.0,at least 4%,1,2,12.0,1.0,0,13.97109740000451,area_group
+B2,15.0,below 4%,1,2,23.0,1.0,0,14.115121349983383,area_group
+B2,30.0,at least 4%,1,2,13.0,1.0,0,27.451241750008194,area_group
+B2,30.0,below 4%,1,2,27.0,1.0,0,27.810035799979232,area_group
+B2,60.0,at least 4%,1,2,13.0,1.0,0,54.526840050006285,area_group
+B2,60.0,below 4%,1,2,28.0,1.0,0,55.2892640499922,area_group
+B2,120.0,at least 4%,1,2,13.0,1.0,0,112.81689894999727,area_group
+B2,120.0,below 4%,1,2,29.0,1.0,0,112.79861944998265,area_group
+B2-cache,5.0,at least 4%,1,2,4.0,1.0,0,3.855981900007464,area_group
+B2-cache,5.0,below 4%,1,2,0.0,1.0,0,3.666300949989818,area_group
+B2-cache,15.0,at least 4%,1,2,12.0,1.0,0,13.988193350029178,area_group
+B2-cache,15.0,below 4%,1,2,25.0,1.0,0,14.1614475499955,area_group
+B2-cache,30.0,at least 4%,1,2,13.0,1.0,0,27.553017350001028,area_group
+B2-cache,30.0,below 4%,1,2,27.0,1.0,0,27.967251799971564,area_group
+B2-cache,60.0,at least 4%,1,2,13.0,1.0,0,54.55153015002725,area_group
+B2-cache,60.0,below 4%,1,2,28.5,1.0,0,54.79884430000675,area_group
+B2-cache,120.0,at least 4%,1,2,13.0,1.0,0,112.53715264998027,area_group
+B2-cache,120.0,below 4%,1,2,30.0,1.0,0,113.0859969999874,area_group
+D0,5.0,at least 4%,1,2,4.5,1.0,0,3.885394249984529,area_group
+D0,5.0,below 4%,1,2,10.0,1.0,0,3.982124099973589,area_group
+D0,15.0,at least 4%,1,2,12.0,1.0,0,14.0998813000042,area_group
+D0,15.0,below 4%,1,2,21.5,1.0,0,14.113143400027184,area_group
+D0,30.0,at least 4%,1,2,12.5,1.0,0,27.47957860000315,area_group
+D0,30.0,below 4%,1,2,24.0,1.0,0,27.707847750018118,area_group
+D0,60.0,at least 4%,1,2,13.0,1.0,0,54.54344424998271,area_group
+D0,60.0,below 4%,1,2,25.5,1.0,0,55.29100309999194,area_group
+D0,120.0,at least 4%,1,2,13.0,1.0,0,112.52398399999947,area_group
+D0,120.0,below 4%,1,2,28.0,1.0,0,112.8546030499856,area_group
+E8-trial,5.0,at least 4%,1,2,4.5,1.0,0,3.8148173000081442,area_group
+E8-trial,5.0,below 4%,1,2,5.0,1.0,0,3.862803950003581,area_group
+E8-trial,15.0,at least 4%,1,2,12.0,1.0,0,14.085397849994479,area_group
+E8-trial,15.0,below 4%,1,2,23.0,1.0,0,14.171976599987829,area_group
+E8-trial,30.0,at least 4%,1,2,13.0,1.0,0,27.515649500011932,area_group
+E8-trial,30.0,below 4%,1,2,25.5,1.0,0,27.920721399976173,area_group
+E8-trial,60.0,at least 4%,1,2,13.0,1.0,0,54.48322955000913,area_group
+E8-trial,60.0,below 4%,1,2,27.0,1.0,0,54.978346949996194,area_group
+E8-trial,120.0,at least 4%,1,2,13.0,1.0,0,112.54330254998058,area_group
+E8-trial,120.0,below 4%,1,2,28.0,1.0,0,112.87426644997322,area_group

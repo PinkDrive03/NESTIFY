@@ -1,0 +1,92 @@
+[
+  {
+    "variant": "E8-trial",
+    "returncode": 0,
+    "wall": 3.673057299980428,
+    "metrics": {
+      "valid": true,
+      "complete_sets": 14,
+      "waste_area": 1470577.0284974296,
+      "utilization": 0.8366025523891745,
+      "upper_bound": 16,
+      "optimality_gap": 0.125,
+      "errors": [],
+      "checked_pairs": 59,
+      "checker": "internal-shapely-f64",
+      "first_feasible_seconds": 0.6240849999594502,
+      "best_solution_seconds": 1.1815762000042014,
+      "validation_seconds": 0.04083430004538968,
+      "candidate_rejections": 0,
+      "variant": "E8-trial",
+      "seed": 42,
+      "official_checker": false,
+      "engine_error": null,
+      "runtime": 3.660686499963049,
+      "time_limit": 5.0,
+      "hard_stop": false,
+      "deadline_compliant": true,
+      "peak_memory_bytes": 74592256,
+      "worker_exit_code": 0,
+      "affinity": [
+        0
+      ],
+      "archive_directory": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\dam-sparrow-_8ruxza6"
+    },
+    "validation": {
+      "valid": true,
+      "complete_sets": 14,
+      "waste_area": 1470577.0284974296,
+      "utilization": 0.8366025523891745,
+      "upper_bound": 16,
+      "optimality_gap": 0.125,
+      "errors": [],
+      "checked_pairs": 59,
+      "checker": "internal-shapely-f64"
+    }
+  },
+  {
+    "variant": "B3",
+    "returncode": 0,
+    "wall": 3.9627086000400595,
+    "metrics": {
+      "valid": true,
+      "complete_sets": 4,
+      "waste_area": 6848736.293856408,
+      "utilization": 0.2390293006826213,
+      "upper_bound": 16,
+      "optimality_gap": 0.75,
+      "errors": [],
+      "checked_pairs": 3,
+      "checker": "internal-shapely-f64",
+      "first_feasible_seconds": 0.9335440000286326,
+      "best_solution_seconds": 3.177699699997902,
+      "validation_seconds": 0.012749799876473844,
+      "candidate_rejections": 0,
+      "variant": "B3",
+      "seed": 42,
+      "official_checker": false,
+      "engine_error": null,
+      "runtime": 3.9516987000242807,
+      "time_limit": 5.0,
+      "hard_stop": false,
+      "deadline_compliant": true,
+      "peak_memory_bytes": 143757312,
+      "worker_exit_code": 0,
+      "affinity": [
+        0
+      ],
+      "archive_directory": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\dam-sparrow-2suihmwi"
+    },
+    "validation": {
+      "valid": true,
+      "complete_sets": 4,
+      "waste_area": 6848736.293856408,
+      "utilization": 0.2390293006826213,
+      "upper_bound": 16,
+      "optimality_gap": 0.75,
+      "errors": [],
+      "checked_pairs": 3,
+      "checker": "internal-shapely-f64"
+    }
+  }
+]

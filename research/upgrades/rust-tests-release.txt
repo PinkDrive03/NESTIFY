@@ -1,0 +1,11 @@
+    Finished `release` profile [optimized] target(s) in 4.09s
+     Running unittests src\main.rs (C:\Users\lenovo\.cache\sa-sparrow-dam-target\release\build\dam-sparrow/6d7a586fb554a693\out\dam_sparrow-6d7a586fb554a693.exe)
+
+running 4 tests
+test proposals::tests::halton_is_bounded_and_nonconstant ... ok
+test proposals::tests::motifs_are_soft_and_demand_vectors_are_consistent ... ok
+test tests::disabled_portfolio_preserves_native_samples_and_rng ... ok
+test tests::snapshot_restore_preserves_native_pose_and_remaining_target_demand ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+

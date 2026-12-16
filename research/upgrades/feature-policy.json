@@ -1,0 +1,9 @@
+{
+  "uses_outcomes": false,
+  "metadata_all_splits": true,
+  "held_out_tuning": false,
+  "thresholds": {
+    "complex_vertices": 64,
+    "strong_concavity": 0.15
+  }
+}

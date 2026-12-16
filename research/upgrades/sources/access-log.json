@@ -1,0 +1,128 @@
+[
+  {
+    "key": "paper-v1",
+    "url": "https://arxiv.org/html/2509.13329v1",
+    "bytes": 466851,
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "sparrow-head",
+    "url": "https://api.github.com/repos/JeroenGar/sparrow/commits/main",
+    "bytes": 24058,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "jagua-head",
+    "url": "https://api.github.com/repos/JeroenGar/jagua-rs/commits/main",
+    "bytes": 7303,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "packingsolver-head",
+    "url": "https://api.github.com/repos/fontanf/packingsolver/commits/master",
+    "bytes": 66100,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "dataset-head",
+    "url": "https://api.github.com/repos/miqua2308/ITHackathon/commits/main",
+    "bytes": 4474,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "demo-current",
+    "url": "https://it-hackathon-2026.vercel.app/",
+    "bytes": 1698,
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "kaggle-9",
+    "url": "https://www.kaggle.com/c/santa-2025/writeups/exploiting-homogeneity-in-feasibility-driven-polyg",
+    "bytes": 6014,
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "kaggle-4",
+    "url": "https://www.kaggle.com/c/santa-2025/writeups/4th-place-hybrid-packing-with-sparrow-manual-str",
+    "bytes": 6014,
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "kaggle-19",
+    "url": "https://www.kaggle.com/c/santa-2025/writeups/loosen-up-add-a-tree-and-let-sparrow-explore",
+    "bytes": 6014,
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "elkeran-crossref",
+    "url": "https://api.crossref.org/works/10.1016/j.ejor.2013.06.020",
+    "bytes": 14762,
+    "status": 200,
+    "content_type": "application/json"
+  },
+  {
+    "key": "sparrow-issues",
+    "url": "https://api.github.com/repos/JeroenGar/sparrow/issues?state=all&per_page=100",
+    "bytes": 457261,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "sparrow-pulls",
+    "url": "https://api.github.com/repos/JeroenGar/sparrow/pulls?state=all&per_page=100",
+    "bytes": 1682280,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "sparrow-releases",
+    "url": "https://api.github.com/repos/JeroenGar/sparrow/releases?state=all&per_page=100",
+    "bytes": 8457,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "sparrow-tags",
+    "url": "https://api.github.com/repos/JeroenGar/sparrow/tags?state=all&per_page=100",
+    "bytes": 1253,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "jagua-rs-issues",
+    "url": "https://api.github.com/repos/JeroenGar/jagua-rs/issues?state=all&per_page=100",
+    "bytes": 596127,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "jagua-rs-pulls",
+    "url": "https://api.github.com/repos/JeroenGar/jagua-rs/pulls?state=all&per_page=100",
+    "bytes": 1823572,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "jagua-rs-releases",
+    "url": "https://api.github.com/repos/JeroenGar/jagua-rs/releases?state=all&per_page=100",
+    "bytes": 30512,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "key": "jagua-rs-tags",
+    "url": "https://api.github.com/repos/JeroenGar/jagua-rs/tags?state=all&per_page=100",
+    "bytes": 7362,
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  }
+]

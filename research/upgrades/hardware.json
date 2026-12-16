@@ -1,0 +1,56 @@
+{
+  "cores": [
+    {
+      "efficiency": 1,
+      "logical": [
+        0,
+        1
+      ]
+    },
+    {
+      "efficiency": 1,
+      "logical": [
+        2,
+        3
+      ]
+    },
+    {
+      "efficiency": 1,
+      "logical": [
+        4,
+        5
+      ]
+    },
+    {
+      "efficiency": 1,
+      "logical": [
+        6,
+        7
+      ]
+    },
+    {
+      "efficiency": 0,
+      "logical": [
+        8
+      ]
+    },
+    {
+      "efficiency": 0,
+      "logical": [
+        9
+      ]
+    },
+    {
+      "efficiency": 0,
+      "logical": [
+        10
+      ]
+    },
+    {
+      "efficiency": 0,
+      "logical": [
+        11
+      ]
+    }
+  ]
+}

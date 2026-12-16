@@ -1,0 +1,103 @@
+{
+  "utc": "2026-12-06T09:00:12.157320+00:00",
+  "native_default": "frozen B2 search implementation",
+  "accepted_search_modules": [],
+  "conditional_preprocessor": "C0 only when original-geometry construction reaches a proved bound and serialized JSON validates",
+  "disabled_by_default": [
+    "motif",
+    "prepared_validation",
+    "qmc",
+    "region",
+    "demand",
+    "decompose",
+    "boundary_candidates",
+    "select",
+    "native_snapshot"
+  ],
+  "IO_selection": {
+    "selected": null,
+    "criteria": {
+      "IO0": {
+        "eligible": false,
+        "total_set_delta": 25,
+        "stages": {
+          "development": {
+            "pairs": 20,
+            "mean_set_delta": -0.05,
+            "worst_set_delta": -1,
+            "reliable": true
+          },
+          "validation": {
+            "pairs": 10,
+            "mean_set_delta": 0.4,
+            "worst_set_delta": 0,
+            "reliable": true
+          },
+          "stress": {
+            "pairs": 40,
+            "mean_set_delta": 0.55,
+            "worst_set_delta": -3,
+            "reliable": true
+          }
+        }
+      },
+      "IO1": {
+        "eligible": false,
+        "total_set_delta": 28,
+        "stages": {
+          "development": {
+            "pairs": 20,
+            "mean_set_delta": 0,
+            "worst_set_delta": -1,
+            "reliable": true
+          },
+          "validation": {
+            "pairs": 10,
+            "mean_set_delta": 0.6,
+            "worst_set_delta": 0,
+            "reliable": true
+          },
+          "stress": {
+            "pairs": 40,
+            "mean_set_delta": 0.55,
+            "worst_set_delta": -3,
+            "reliable": true
+          }
+        }
+      }
+    },
+    "locked_before_held_out": true,
+    "utc": "2026-12-06T08:48:44.958569+00:00",
+    "held_out_used": false,
+    "tie_policy": "IO0 is simpler if total quality ties"
+  },
+  "E8_validation_diagnostic": {
+    "pairs": 20,
+    "mean_set_delta": 0.6,
+    "worst_set_delta": -2,
+    "timing_scope": "older diagnostic matrix, not reclassified as externally anchored"
+  },
+  "C0_prototype": {
+    "runs": 80,
+    "all_valid": true,
+    "all_within_deadline": true
+  },
+  "C0_integrated": {
+    "runs": 80,
+    "all_valid": true,
+    "all_within_deadline": true,
+    "all_exit_zero": true
+  },
+  "locked_before_strict_primary_repeat_completed": true,
+  "source_hashes": {
+    "sa_sparrow\\production.py": "3ec2d2c1b6121433c9df1a82a315003498032e7db2289b2e061da493d171503f",
+    "sa_sparrow\\certificates.py": "96171d0c09e1966ed397f3c1f55c92a5e1e10ddce57e08602288bc2660789eee",
+    "solver.py": "610c6b95a31f4a0d1090722188c8c55974cf2b09b079f05c9d616e60b0c5adfb",
+    "sa_sparrow\\worker.py": "5def6137f58a2e8ef1d6473033a935195608046e5d83ce877a8e5ba0914939da",
+    "target\\release\\sa-sparrow.exe": "8ce1ec274001e10f64e7380273a8c78c6137b5495735da84366af2b5d2e5203e"
+  },
+  "notes": [
+    "No post-held-out tuning. Further primary-repeat results are reporting/confirmation only.",
+    "C0 is inapplicable to the audited official 6-16-type inputs. No gain on those inputs is claimed."
+  ]
+}

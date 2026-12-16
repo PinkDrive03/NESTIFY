@@ -1,0 +1,18 @@
+{
+  "note": "Implementation supplement; original policy and IO pre-held-out lock remain unchanged. Local records are not independently certified timestamps.",
+  "IO_stress": {
+    "inputs": 10,
+    "budgets": [
+      5,
+      15
+    ],
+    "seeds": [
+      42,
+      123
+    ],
+    "pairs_per_candidate": 40
+  },
+  "gate": "Reliable outputs, worst delta >= -1, positive mean on development/validation, nonnegative on stress; select before held-out. Neither candidate eligible.",
+  "driver_sha256": "2f49a85423f61311f9228b067e90a8f8c5f41218724adb720b203b9d480d1ee6",
+  "selection_lock_sha256": "f39dc8f918d53799e71d7a5ae2efab27e51c6afddfbbfe8e11f21ae6c4d408f0"
+}

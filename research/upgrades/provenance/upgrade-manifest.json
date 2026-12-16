@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Saigon",
+  "scope": "pre-contest augmentation, local only",
+  "pristine_B0_tracked_status": "",
+  "source_checksums": {
+    "engine-upgrades\\src\\controller.rs": "0ad29d437c7607ec364506bede04ebe2e0beca65648cf4ba9fe2c258b7b9bbd4",
+    "engine-upgrades\\src\\main.rs": "87a3dd5b6a922af178e9544a872cdf129ea5ad77542b292280723b4da79cd3bf",
+    "engine-upgrades\\src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "engine-upgrades\\src\\proposals.rs": "3bf44be6cdd7156ebd3ec4d421b78472f884e9c9cf982e4d3dc0318bbc4219ec",
+    "engine-baseline\\src\\controller.rs": "0ad29d437c7607ec364506bede04ebe2e0beca65648cf4ba9fe2c258b7b9bbd4",
+    "engine-baseline\\src\\main.rs": "ce791b38610825f75254afcf4d69b2eb8fe2395508ebf1b0384b8eb8ca0c5aa0",
+    "engine-baseline\\src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "sa_sparrow\\model.py": "c9a9df574bf6c2e6b8b5166406faa65418caa47c2d050f2f5119c89db8e236d1",
+    "sa_sparrow\\packingsolver_adapter.py": "5e093c2718727346c7a2ea6d35a77936eee5613687e8afef545c386350587178",
+    "sa_sparrow\\prepared_validator.py": "9360f8c63a0a58da6bc0db9c68c2f493058cead4263d4d7ec6e993c771941413",
+    "sa_sparrow\\runner.py": "8720c12ec792814af9006ba8aa73dc8dde92c4aac7f19d8f07a6795b30f01a7e",
+    "sa_sparrow\\supervisor.py": "ce7170d8a31e5c3972425fb0c9713372e84bbc573825a6ff792c9e25df5be5f4",
+    "sa_sparrow\\upgrade_worker.py": "ef3b92518d4808f0e4cfc191413e083fcfb0a2b1e7e3475fd335ebcde814b9b0",
+    "sa_sparrow\\validator.py": "1c5aea143ccf4625ae929f2ea3f0454d5b20664f9b12c171082b454355f13a70",
+    "sa_sparrow\\worker.py": "7a40d649b2b3ce3b3c470a62c15c1db65b1fa278fe1b876ef0c5b7b0d0d40b31",
+    "sa_sparrow\\__init__.py": "999e0f6cc638b726ac8bea52f2beefe234a9c58044d4abd34f9c1c66a3b0e17e",
+    "dam_solver.py": "902b174a1a334b38d126e847b18622eeff4613efb62f652db93df470585e1c09",
+    "patches\\sparrow-augmentation.patch": "955e0337567d36ba3b8f8131c9e8b5c4c7f8bdd5c757f2e67a8fb761dfab4580"
+  }
+}

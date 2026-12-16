@@ -1,0 +1,112 @@
+{
+  "studies": [
+    {
+      "study": "development-v3",
+      "runs": 260,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "CLI first-statement clock; diagnostic",
+      "official_submission_checker": false
+    },
+    {
+      "study": "validation-v1",
+      "runs": 80,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "CLI first-statement clock; diagnostic",
+      "official_submission_checker": false
+    },
+    {
+      "study": "stress-v1",
+      "runs": 160,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "held-out-v1",
+      "runs": 40,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "ablations-v1",
+      "runs": 72,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "io-development-v1",
+      "runs": 80,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "io-validation-v1",
+      "runs": 30,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "io-stress-v1",
+      "runs": 120,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "io-held_out-v1",
+      "runs": 30,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    },
+    {
+      "study": "strict-primary-v1",
+      "runs": 130,
+      "all_valid": true,
+      "all_counts_match": true,
+      "clock_origin": "external benchmark controller before interpreter/process launch",
+      "official_submission_checker": false
+    }
+  ],
+  "certificate_studies": [
+    {
+      "runs": 80,
+      "all_valid": true,
+      "all_counts_match": true,
+      "official_submission_checker": false,
+      "study": "certificates-v1"
+    },
+    {
+      "runs": 80,
+      "all_valid": true,
+      "all_counts_match": true,
+      "official_submission_checker": false,
+      "study": "integrated-certificates-v1"
+    }
+  ],
+  "frozen_D0_diagnostic_source_matches": {
+    "engine-upgrades/src/controller.rs": true,
+    "engine-upgrades/src/main.rs": true,
+    "engine-upgrades/src/model.rs": true,
+    "engine-upgrades/src/proposals.rs": true
+  },
+  "solver_outputs_official_checker": false,
+  "notes": [
+    "Original-strip widths are a different objective and are not complete-set scores.",
+    "Certificate rows have independent per-output validation in their own paired harness.",
+    "First-statement clock matrices remain diagnostic; startup-inclusive matrices are explicitly identified."
+  ]
+}

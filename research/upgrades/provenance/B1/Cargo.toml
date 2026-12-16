@@ -1,0 +1,14 @@
+[package]
+name = "sparrow-iu-baseline"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+sparrow = { path = "../vendor/sparrow-original", features = ["only_final_svg"] }
+jagua-rs = { version = "=2.0.0", features = ["spp"] }
+rand = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+[profile.release]
+opt-level = 3
+lto = "thin"

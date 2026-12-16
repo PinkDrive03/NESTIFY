@@ -1,0 +1,1 @@
+{"reason":"Audit controller could not import project validator after first solver return; external wall result not persisted. Preserve output; exclude incomplete collection from paired summary. No application/baseline source changed."}

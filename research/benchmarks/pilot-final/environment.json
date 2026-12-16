@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "cpu_count": 12,
+  "split": "development",
+  "files": [
+    "set_000286.json",
+    "set_000624.json",
+    "set_000324.json"
+  ],
+  "time_limit": 10.0,
+  "methods": "M0,M1,M2,M3,M4,no-set,no-repair,no-adaptive",
+  "seeds": "42,123",
+  "checker": "internal-shapely-f64",
+  "official_checker": false,
+  "comparison_eligible": true,
+  "source_revision": "uncommitted-prototype",
+  "source_hashes": {
+    "src\\main.rs": "db14da71a204dc0eacb8419af56b9ed15d1b483477ccf6474d8a9341d03f196f",
+    "sa_sparrow\\runner.py": "8720c12ec792814af9006ba8aa73dc8dde92c4aac7f19d8f07a6795b30f01a7e",
+    "sa_sparrow\\validator.py": "1c5aea143ccf4625ae929f2ea3f0454d5b20664f9b12c171082b454355f13a70",
+    "sa_sparrow\\packingsolver_adapter.py": "5e093c2718727346c7a2ea6d35a77936eee5613687e8afef545c386350587178",
+    "sa_sparrow\\supervisor.py": "ce7170d8a31e5c3972425fb0c9713372e84bbc573825a6ff792c9e25df5be5f4",
+    "sa_sparrow\\worker.py": "7a40d649b2b3ce3b3c470a62c15c1db65b1fa278fe1b876ef0c5b7b0d0d40b31",
+    "patches\\sparrow-deadline.patch": "d2ff0d4a0e274acc7c3e72b1f06746106db14e561cb07d6a61e8ddb51168ecde"
+  },
+  "engine_binary_sha256": "8ce1ec274001e10f64e7380273a8c78c6137b5495735da84366af2b5d2e5203e",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "physical_cores": 8,
+  "hardware_note": "Shared local Windows desktop; no affinity/isolation, algorithms sequential."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "study": "ablations-v1",
+    "runs": 72,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 72,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "development-v3",
+    "runs": 260,
+    "invalid": 0,
+    "late": 4,
+    "errors": 7,
+    "positive": 224,
+    "clock": "diagnostic first Python statement"
+  },
+  {
+    "study": "held-out-v1",
+    "runs": 40,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 40,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "io-development-v1",
+    "runs": 80,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 80,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "io-held_out-v1",
+    "runs": 30,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 30,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "io-stress-v1",
+    "runs": 120,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 92,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "io-validation-v1",
+    "runs": 30,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 30,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "stress-v1",
+    "runs": 160,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 126,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "strict-primary-v1",
+    "runs": 130,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 122,
+    "clock": "external controller before launch"
+  },
+  {
+    "study": "validation-v1",
+    "runs": 80,
+    "invalid": 0,
+    "late": 0,
+    "errors": 0,
+    "positive": 70,
+    "clock": "diagnostic first Python statement"
+  }
+]

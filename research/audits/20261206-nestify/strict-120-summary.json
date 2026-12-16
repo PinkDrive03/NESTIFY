@@ -1,0 +1,119 @@
+[
+  {
+    "method": "B1",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.283370249992,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "B2",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.27318259997992,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "B2-cache",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.23439934998169,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "B3",
+    "sets": 1,
+    "waste_m2": 8.7252932653815,
+    "utilization_percent": 3.0522970513166667,
+    "wall": 112.22414660002687,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "D0",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.34036545001436,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E1",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.30368964999798,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E2",
+    "sets": 24.5,
+    "waste_m2": 2.2696850018467503,
+    "utilization_percent": 74.78127775725834,
+    "wall": 112.2646899499814,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E3",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.29120899998816,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E4",
+    "sets": 25,
+    "waste_m2": 2.1323316345375005,
+    "utilization_percent": 76.30742628291667,
+    "wall": 112.29940519999946,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E5",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.2873802499962,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E6",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.2665929000068,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E7",
+    "sets": 24,
+    "waste_m2": 2.407038369156,
+    "utilization_percent": 73.25512923160001,
+    "wall": 112.29468054999597,
+    "valid": 2,
+    "n": 2
+  },
+  {
+    "method": "E8-trial",
+    "sets": 24.5,
+    "waste_m2": 2.2696850018467503,
+    "utilization_percent": 74.78127775725834,
+    "wall": 112.25958689997788,
+    "valid": 2,
+    "n": 2
+  }
+]

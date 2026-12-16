@@ -1,0 +1,74 @@
+[
+  {
+    "study": "development-v3",
+    "files": 260,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "validation-v1",
+    "files": 80,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "stress-v1",
+    "files": 160,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "held-out-v1",
+    "files": 40,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "ablations-v1",
+    "files": 72,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "io-development-v1",
+    "files": 80,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "io-validation-v1",
+    "files": 30,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "io-stress-v1",
+    "files": 120,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "io-held_out-v1",
+    "files": 30,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "strict-primary-v1",
+    "files": 130,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "certificates-v1",
+    "files": 80,
+    "missing": [],
+    "changed": []
+  },
+  {
+    "study": "integrated-certificates-v1",
+    "files": 80,
+    "missing": [],
+    "changed": []
+  }
+]

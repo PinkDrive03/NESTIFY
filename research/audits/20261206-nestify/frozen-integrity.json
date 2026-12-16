@@ -1,0 +1,12 @@
+[
+  {
+    "manifest": "research/upgrades/baselines/B2/frozen-manifest.json",
+    "files": 15,
+    "changed": []
+  },
+  {
+    "manifest": "research/upgrades/baselines/D0-v3/manifest.json",
+    "files": 7,
+    "changed": []
+  }
+]

@@ -1,0 +1,6 @@
+checked_pairs,checker,complete_sets,dataset,deadline_reached,engine_error,method,official_checker,optimality_gap,runtime,seed,split,status,stopped,time_limit,upper_bound,utilization,valid,validation_seconds,waste_area
+0,internal-shapely-f64,8,set_000286.json,False,,M0,False,0.75,0.27044749999186024,42,development,measured,False,10.0,32,0.24418376410533332,True,0.17503549996763468,6802346.123052
+815,internal-shapely-f64,19,set_000286.json,False,,M1,False,0.40625,4.073658999986947,42,development,measured,False,10.0,32,0.5799364397501666,True,3.487355799996294,3780572.0422485005
+455,internal-shapely-f64,10,set_000286.json,True,,M2,False,0.6875,9.318912000046112,42,development,measured,False,10.0,32,0.30522970513166664,True,2.83147899992764,6252932.653815
+0,internal-shapely-f64,0,set_000286.json,True,,M3,False,1.0,9.223041100020055,42,development,measured,False,10.0,32,0.0,True,0.0,9000000.0
+985,internal-shapely-f64,22,set_000286.json,True,,M4,False,0.3125,9.208482500049286,42,development,measured,False,10.0,32,0.6715053512896667,True,5.552600199880544,2956451.838393

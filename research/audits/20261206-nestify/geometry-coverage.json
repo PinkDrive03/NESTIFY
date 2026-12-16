@@ -1,0 +1,80 @@
+[
+  {
+    "dataset": "set_000286.json",
+    "types": 11,
+    "pieces": 30,
+    "max_vertices": 76,
+    "mean_vertices": 32.90909090909091,
+    "mean_convexity": 0.9564790601582793,
+    "min_convexity": 0.8408780314837272,
+    "max_bbox_aspect": 15.04246649764578,
+    "area_set": 274706.7346185,
+    "area_fraction": 0.030522970513166665,
+    "area_upper_bound": 32
+  },
+  {
+    "dataset": "set_000548.json",
+    "types": 11,
+    "pieces": 29,
+    "max_vertices": 89,
+    "mean_vertices": 48.36363636363637,
+    "mean_convexity": 0.9315247448367324,
+    "min_convexity": 0.8770362344090203,
+    "max_bbox_aspect": 3.768467769964976,
+    "area_set": 747503.630212,
+    "area_fraction": 0.08305595891244444,
+    "area_upper_bound": 12
+  },
+  {
+    "dataset": "set_000624.json",
+    "types": 7,
+    "pieces": 15,
+    "max_vertices": 89,
+    "mean_vertices": 45.57142857142857,
+    "mean_convexity": 0.8646041191120836,
+    "min_convexity": 0.417460169919257,
+    "max_bbox_aspect": 10.649298944088628,
+    "area_set": 254953.74240850005,
+    "area_fraction": 0.028328193600944452,
+    "area_upper_bound": 35
+  },
+  {
+    "dataset": "set_000680.json",
+    "types": 15,
+    "pieces": 31,
+    "max_vertices": 81,
+    "mean_vertices": 35.2,
+    "mean_convexity": 0.9557853486236237,
+    "min_convexity": 0.8833130175959338,
+    "max_bbox_aspect": 10.38202649480845,
+    "area_set": 491073.8565874999,
+    "area_fraction": 0.054563761843055544,
+    "area_upper_bound": 18
+  },
+  {
+    "dataset": "set_000837.json",
+    "types": 11,
+    "pieces": 32,
+    "max_vertices": 81,
+    "mean_vertices": 36,
+    "mean_convexity": 0.9447601739395215,
+    "min_convexity": 0.8344461431196535,
+    "max_bbox_aspect": 9.635807504078302,
+    "area_set": 416914.9213605,
+    "area_fraction": 0.04632388015116667,
+    "area_upper_bound": 21
+  },
+  {
+    "dataset": "set_000881.json",
+    "types": 14,
+    "pieces": 34,
+    "max_vertices": 75,
+    "mean_vertices": 22.285714285714285,
+    "mean_convexity": 0.9636903507358601,
+    "min_convexity": 0.8317546670312435,
+    "max_bbox_aspect": 23.08524451939292,
+    "area_set": 214992.59197749998,
+    "area_fraction": 0.023888065775277776,
+    "area_upper_bound": 41
+  }
+]

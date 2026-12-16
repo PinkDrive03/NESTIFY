@@ -1,0 +1,52 @@
+[
+  {
+    "study": "ablations-v1",
+    "inputs": 2,
+    "changed": []
+  },
+  {
+    "study": "development-v3",
+    "inputs": 2,
+    "changed": []
+  },
+  {
+    "study": "held-out-v1",
+    "inputs": 2,
+    "changed": []
+  },
+  {
+    "study": "io-development-v1",
+    "inputs": 2,
+    "changed": []
+  },
+  {
+    "study": "io-held_out-v1",
+    "inputs": 1,
+    "changed": []
+  },
+  {
+    "study": "io-stress-v1",
+    "inputs": 10,
+    "changed": []
+  },
+  {
+    "study": "io-validation-v1",
+    "inputs": 1,
+    "changed": []
+  },
+  {
+    "study": "stress-v1",
+    "inputs": 10,
+    "changed": []
+  },
+  {
+    "study": "strict-primary-v1",
+    "inputs": 1,
+    "changed": []
+  },
+  {
+    "study": "validation-v1",
+    "inputs": 2,
+    "changed": []
+  }
+]

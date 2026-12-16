@@ -1,0 +1,16 @@
+[
+  {
+    "seed": 42,
+    "set_delta": 1,
+    "waste_saved_m2": 0.27470673461849987,
+    "utilization_pp": 3.052297051316666,
+    "runtime_delta": 1.219325200014282
+  },
+  {
+    "seed": 123,
+    "set_delta": 1,
+    "waste_saved_m2": 0.27470673461849987,
+    "utilization_pp": 3.052297051316666,
+    "runtime_delta": 1.4244896000018343
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "application_and_baseline_files_checked": 205,
+  "changed": [],
+  "ui_snapshot_files_checked": 211,
+  "ui_snapshot_mismatches": [],
+  "pristine_sparrow_tracked_status": "",
+  "git_exit": 0,
+  "notes": "Only new files under research/audits/20261206-nestify were created/updated; no application/baseline edits."
+}

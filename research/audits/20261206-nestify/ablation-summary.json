@@ -1,0 +1,66 @@
+[
+  {
+    "module": "boundary",
+    "pairs": 8,
+    "full_minus_removed": 0.25,
+    "full_wins": 2,
+    "ties": 6,
+    "full_losses": 0
+  },
+  {
+    "module": "cache",
+    "pairs": 8,
+    "full_minus_removed": 0.375,
+    "full_wins": 3,
+    "ties": 5,
+    "full_losses": 0
+  },
+  {
+    "module": "decompose",
+    "pairs": 8,
+    "full_minus_removed": 0.625,
+    "full_wins": 5,
+    "ties": 3,
+    "full_losses": 0
+  },
+  {
+    "module": "demand",
+    "pairs": 8,
+    "full_minus_removed": 0.25,
+    "full_wins": 2,
+    "ties": 6,
+    "full_losses": 0
+  },
+  {
+    "module": "motif",
+    "pairs": 8,
+    "full_minus_removed": 0,
+    "full_wins": 0,
+    "ties": 8,
+    "full_losses": 0
+  },
+  {
+    "module": "qmc",
+    "pairs": 8,
+    "full_minus_removed": 0.125,
+    "full_wins": 1,
+    "ties": 7,
+    "full_losses": 0
+  },
+  {
+    "module": "region",
+    "pairs": 8,
+    "full_minus_removed": 0.375,
+    "full_wins": 3,
+    "ties": 5,
+    "full_losses": 0
+  },
+  {
+    "module": "select",
+    "pairs": 8,
+    "full_minus_removed": 0.125,
+    "full_wins": 1,
+    "ties": 7,
+    "full_losses": 0
+  }
+]

@@ -1,0 +1,11 @@
+ 15.0s b2             n=24   sets= 17.417 util= 71.89% waste= 2.530m2 wall=  15.0s ttb=   5.8s valid=24/24 bad=0
+ 15.0s b2x8           n=24   sets= 17.375 util= 71.45% waste= 2.569m2 wall=  15.1s ttb=   5.0s valid=24/24 bad=0  vs b2: 2W/19T/3L d=-0.042
+ 15.0s blk            n=24   sets= 18.167 util= 75.25% waste= 2.227m2 wall=  15.0s ttb=   3.4s valid=24/24 bad=0  vs b2: 15W/8T/1L d=+0.750
+ 15.0s fill75         n=24   sets= 18.667 util= 77.18% waste= 2.054m2 wall=  15.0s ttb=   4.7s valid=24/24 bad=0  vs b2: 23W/1T/0L d=+1.250
+ 15.0s hyb4           n=24   sets= 18.542 util= 76.45% waste= 2.119m2 wall=  15.0s ttb=   6.3s valid=24/24 bad=0  vs b2: 21W/3T/0L d=+1.125
+ 15.0s hyb8           n=24   sets= 18.542 util= 76.70% waste= 2.097m2 wall=  15.0s ttb=   5.1s valid=24/24 bad=0  vs b2: 22W/2T/0L d=+1.125
+ 15.0s hybmix         n=24   sets= 18.750 util= 77.36% waste= 2.038m2 wall=  15.0s ttb=   5.7s valid=24/24 bad=0  vs b2: 22W/2T/0L d=+1.333
+ 15.0s inc            n=24   sets= 18.500 util= 76.56% waste= 2.109m2 wall=  15.0s ttb=   6.2s valid=24/24 bad=0  vs b2: 22W/2T/0L d=+1.083
+ 15.0s rr30           n=24   sets= 18.667 util= 77.02% waste= 2.068m2 wall=  15.0s ttb=   4.9s valid=24/24 bad=0  vs b2: 21W/3T/0L d=+1.250
+ 15.0s rr30b5         n=24   sets= 18.625 util= 76.98% waste= 2.071m2 wall=  15.0s ttb=   5.4s valid=24/24 bad=0  vs b2: 22W/2T/0L d=+1.208
+ 15.0s rr60           n=24   sets= 18.583 util= 76.74% waste= 2.093m2 wall=  15.0s ttb=   5.1s valid=24/24 bad=0  vs b2: 21W/3T/0L d=+1.167

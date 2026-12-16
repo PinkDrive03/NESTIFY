@@ -49,7 +49,7 @@ async def bound_dataset_body(request,call_next):
 @app.get('/api/health')
 def health():
     config=json.loads((ROOT/'release.json').read_text(encoding='utf8'))
-    return dict(release_version=config['version'],production_engine=config['default_engine'],gate_status=config['gate_status'],status='ok',engine=(ROOT/'target/release/sa-sparrow.exe').exists() or (ROOT/'target/release/sa-sparrow').exists(),methods=METHODS,checker='internal-shapely-f64')
+    return dict(release_version=config['version'],production_engine=config['default_engine'],gate_status=config['gate_status'],status='ok',engine=any((ROOT/'engines'/n).exists() for n in ('frozen-b2.exe','frozen-b2')),methods=METHODS,checker='internal-shapely-f64')
 
 @app.get('/api/datasets')
 def list_datasets():

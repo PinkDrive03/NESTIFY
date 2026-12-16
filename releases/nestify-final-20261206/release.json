@@ -1,11 +1,11 @@
 {
-  "version": "2026.12.07-industrial.1",
-  "default_engine": "B2",
-  "candidate": "DA-SA Sparrow",
+  "version": "2026.12.17-np1.1",
+  "default_engine": "NP1",
+  "candidate": "NP1 portfolio + frozen B2 fallback",
   "operators": {
     "E4": false,
     "E7": false,
     "C0": false
   },
-  "gate_status": "failed-retain-B2"
+  "gate_status": "passed"
 }

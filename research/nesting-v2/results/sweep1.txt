@@ -1,0 +1,13 @@
+ 15.0s b2             n=12   sets= 15.333 util= 70.74% waste= 2.633m2 wall=  15.1s ttb=   4.6s valid=12/12 bad=0
+ 15.0s it100          n=12   sets= 16.250 util= 75.06% waste= 2.244m2 wall=  15.0s ttb=   4.9s valid=12/12 bad=0  vs b2: 8W/4T/0L d=+0.917
+ 15.0s sep102         n=12   sets= 16.417 util= 76.18% waste= 2.144m2 wall=  15.0s ttb=   7.0s valid=12/12 bad=0  vs b2: 11W/1T/0L d=+1.083
+ 15.0s sh15           n=12   sets= 16.333 util= 75.73% waste= 2.184m2 wall=  15.0s ttb=   5.7s valid=12/12 bad=0  vs b2: 9W/3T/0L d=+1.000
+ 15.0s sm100          n=12   sets= 16.167 util= 75.25% waste= 2.228m2 wall=  15.0s ttb=   5.4s valid=12/12 bad=0  vs b2: 9W/3T/0L d=+0.833
+ 15.0s sm25           n=12   sets= 16.333 util= 75.52% waste= 2.203m2 wall=  15.0s ttb=   6.4s valid=12/12 bad=0  vs b2: 10W/2T/0L d=+1.000
+ 15.0s st1            n=12   sets= 16.250 util= 75.01% waste= 2.249m2 wall=  15.0s ttb=   5.2s valid=12/12 bad=0  vs b2: 8W/4T/0L d=+0.917
+ 15.0s tol0           n=12   sets= 16.250 util= 75.49% waste= 2.206m2 wall=  15.0s ttb=   7.4s valid=12/12 bad=0  vs b2: 9W/3T/0L d=+0.917
+ 15.0s v2cont         n=12   sets= 16.333 util= 75.32% waste= 2.221m2 wall=  15.0s ttb=   8.7s valid=12/12 bad=0  vs b2: 9W/3T/0L d=+1.000
+ 15.0s v2d2           n=12   sets= 16.500 util= 76.45% waste= 2.120m2 wall=  15.0s ttb=   6.8s valid=12/12 bad=0  vs b2: 11W/1T/0L d=+1.167
+ 15.0s v2d4           n=12   sets= 16.333 util= 75.53% waste= 2.202m2 wall=  15.0s ttb=   4.2s valid=12/12 bad=0  vs b2: 9W/3T/0L d=+1.000
+ 15.0s v2mix          n=12   sets= 16.417 util= 75.78% waste= 2.180m2 wall=  15.0s ttb=   5.8s valid=12/12 bad=0  vs b2: 10W/2T/0L d=+1.083
+ 15.0s v2w1           n=12   sets= 16.333 util= 75.32% waste= 2.221m2 wall=  15.0s ttb=   6.3s valid=12/12 bad=0  vs b2: 9W/3T/0L d=+1.000

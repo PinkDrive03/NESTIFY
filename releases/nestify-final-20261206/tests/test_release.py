@@ -14,8 +14,8 @@ def test_both_engines_export_original_schema(tmp_path):
 
 def test_release_config_defaults_to_a_gated_engine():
     config=json.loads((ROOT/'release.json').read_text())
-    assert config['default_engine'] in ['B2','FINAL']
-    if config['default_engine']=='FINAL':assert config['gate_status']=='passed'
+    assert config['default_engine'] in ['B2','FINAL','NP1']
+    if config['default_engine']!='B2':assert config['gate_status']=='passed'
 
 
 def test_invalid_checkpoint_recovers_last_valid_event_on_worker_failure(tmp_path,monkeypatch):

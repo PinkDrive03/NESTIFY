@@ -52,7 +52,7 @@ def register_decision_routes(app,context):
     @app.post('/api/industrial/scenarios',status_code=202)
     def create_scenario(r:ScenarioRequest):
         root=context.ROOT;config=json.loads((root/'release.json').read_text(encoding='utf8'))
-        if os.environ.get('NESTIFY_ENGINE',config['default_engine'])!='B2':raise HTTPException(409,'Kịch bản sản xuất chỉ chạy production B2.')
+        if os.environ.get('NESTIFY_ENGINE',config['default_engine']) not in ('B2','NP1'):raise HTTPException(409,'Kịch bản sản xuất chỉ chạy production B2.')
         data=json.loads(context.resolve_dataset(r.dataset).read_text(encoding='utf-8-sig'))
         try:prepared=prepare_scenario(data,r)
         except (ValueError,KeyError,TypeError) as error:raise HTTPException(422,str(error))

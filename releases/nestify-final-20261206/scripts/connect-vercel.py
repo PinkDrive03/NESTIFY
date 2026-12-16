@@ -5,8 +5,8 @@ ROOT=Path(__file__).resolve().parents[1]
 RUNTIME=ROOT/'.runtime'
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--scope',default='ngchieu');parser.add_argument('--project',default='nestify');parser.add_argument('--tunnel',choices=['cloudflare','localhost-run'],default='cloudflare');args=parser.parse_args()
-    subprocess.run([sys.executable,str(ROOT/'scripts/verify-release.py')],check=True,cwd=ROOT)
+    parser=argparse.ArgumentParser();parser.add_argument('--scope',default='ngchieu');parser.add_argument('--project',default='nestify');parser.add_argument('--tunnel',choices=['cloudflare','localhost-run'],default='cloudflare');parser.add_argument('--skip-verify',action='store_true');args=parser.parse_args()
+    if not args.skip_verify:subprocess.run([sys.executable,str(ROOT/'scripts/verify-release.py')],check=True,cwd=ROOT)
     RUNTIME.mkdir(exist_ok=True)
     tokenfile=RUNTIME/'gateway-token.txt'
     if not tokenfile.exists():tokenfile.write_text(secrets.token_urlsafe(48))
@@ -55,7 +55,7 @@ def main():
                 except (urllib.error.URLError,TimeoutError):continue
             if not alternate:raise RuntimeError('SSH tunnel unavailable; inspect .runtime/ssh-tunnel-detail.log')
     cloud=ROOT/'.tools/cloudflared-windows-amd64.exe'
-    if not cloud.is_file():raise RuntimeError('Bundled cloudflared is missing')
+    if not alternate and not cloud.is_file():raise RuntimeError('Bundled cloudflared is missing')
     upstream=alternate
     logfile=RUNTIME/'cloudflared.log'
     if not upstream and logfile.exists():

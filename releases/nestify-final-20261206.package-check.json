@@ -1,0 +1,11 @@
+{
+  "archive": "nestify-final-20261206.zip",
+  "sha256": "9dd57fa916017839f1c2742ebb89608e0554c24f71d6891ee2e7db058dd9d32a",
+  "integrity": "Release integrity verified: 1650 files",
+  "extracted_cli_valid": true,
+  "complete_sets": 14,
+  "wall_seconds": 4.795820100000128,
+  "secret_paths": [],
+  "gateway_secret_found": [],
+  "source": "fresh extracted artifact, shared installed Python dependencies; no release-folder binaries/symlinks used"
+}

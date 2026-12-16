@@ -1,0 +1,189 @@
+/* Readable, local Vietnamese typography. No external font request at runtime. */
+@font-face{font-family:'Be Vietnam Pro';src:url('/fonts/BeVietnamPro-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Be Vietnam Pro';src:url('/fonts/BeVietnamPro-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Be Vietnam Pro';src:url('/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Be Vietnam Pro';src:url('/fonts/BeVietnamPro-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+:root{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;font-weight:500}
+.app-shell .sidebar{background:#202e46;border-right:0;color:#fff}
+.app-shell .sidebar .brand{color:#fff;margin-bottom:42px}
+.app-shell .sidebar .brand-dot{color:#a999ff}
+.app-shell .sidebar .nav-caption{color:#bac8dc;font-size:10px;letter-spacing:1.1px}
+.app-shell .sidebar nav button{color:#d8e2f0;font-size:14px;font-weight:500;border-radius:6px;min-height:49px}
+.app-shell .sidebar nav button:hover{background:#2d3e58;color:#fff}
+.app-shell .sidebar nav button.active{background:#dce9ff;color:#142f61;font-weight:700}
+.app-shell .sidebar-help{border:0;border-top:1px solid #43516a;border-radius:0;background:transparent;padding:20px 0 0}
+.app-shell .sidebar-help button{color:#e0e8f5;font-size:12px;gap:9px;margin:0;min-height:40px}
+.app-shell .sidebar-help button svg:last-child{margin-left:auto}
+.app-shell .sidebar .studio-home{color:#bdcce0;font-size:12px;margin:14px 0 20px;justify-content:flex-start}
+.app-shell .sidebar-bottom{margin-left:0}
+.app-shell .sidebar-bottom>span,.app-shell .sidebar-bottom b{color:#c7d4e6;font-size:11px}
+.app-shell .sidebar-bottom .logo-mark{opacity:1}
+
+.workspace-page{background:#f3f5f8;color:#192b42}
+.workspace-page main{padding-top:28px}
+.workspace-page .page-heading{margin-bottom:24px}
+.workspace-page .page-heading h1{font-size:30px;font-weight:700;letter-spacing:-.7px;color:#172940}
+.workspace-page .breadcrumb{font-size:13px;color:#596779}
+.workspace-page .breadcrumb strong{color:#243b59;font-weight:600}
+.workspace-page .engine-state,.workspace-page .help-link{font-size:12px;color:#3d506d}
+.workspace-page .engine-state.ready i{background:#238366;box-shadow:0 0 0 3px #e2f2eb}
+.workspace-page .panel{border-color:#dce2e9;border-radius:8px;box-shadow:none}
+.workspace-page .primary,.workspace-page .secondary,.workspace-page .stop-button{min-height:44px;font-size:14px;font-weight:600;border-radius:6px;box-shadow:none}
+.workspace-page .secondary{color:#344963;border-color:#ccd5e1}
+.workspace-page .text-button{font-size:13px;font-weight:500;color:#435671}
+.workspace-page .workspace-grid{grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.workspace-page .settings-panel{padding:22px;display:flex;flex-direction:column;gap:0}
+.workspace-page .settings-panel .panel-heading{padding:0 0 22px}
+.workspace-page .panel-heading h2{font-size:17px;font-weight:700;color:#1d3049}
+.workspace-page .field{font-size:14px;font-weight:600;color:#344963;gap:10px}
+.workspace-page input,.workspace-page select{font-size:14px;font-weight:500;color:#1e344f;border-color:#cbd4e1;min-height:46px;border-radius:6px}
+.workspace-page .inline-facts{margin:12px 0 26px;gap:10px;flex-wrap:wrap}
+.workspace-page .inline-facts span{font-size:12px;background:#edf1f6;color:#405571;padding:5px 7px}
+.workspace-page .time-field b{font-size:12px;background:#edf1f6;color:#263c5c}
+.workspace-page .time-presets{gap:6px;margin:6px 0 12px}
+.workspace-page .time-presets button{min-height:40px;font-size:13px;font-weight:600;border-radius:5px;background:#f5f7fa;color:#455774;border:1px solid #d8e0eb;padding:8px}
+.workspace-page .time-presets button.selected{background:#e8edff;color:#263ba6;border-color:#8b9be1}
+.workspace-page input[type=range]{accent-color:#3040b0;min-height:24px;padding:0}
+.workspace-page .advanced{margin:20px 0;border-color:#dce2e9}
+.workspace-page .advanced summary{font-size:13px;color:#3c506d;font-weight:500;padding:15px 0}
+.workspace-page .advanced .field{margin-top:13px}
+.workspace-page .run-actions{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:12px}
+.workspace-page .reset-button{min-height:40px;margin:6px 0 0}
+.workspace-page .layout-heading{padding:20px 22px;align-items:center}
+.workspace-page .small-status{font-size:12px;font-weight:500;color:#52647e;margin-top:7px;display:inline-flex}
+.workspace-page .layout-actions{gap:14px}
+.workspace-page .color-label{color:#435671;font-size:12px;gap:8px;white-space:nowrap}
+.workspace-page .color-label select{min-height:40px;font-size:12px}
+.workspace-page .export-button{background:#3040b0;color:#fff;border-color:#3040b0;font-size:13px}
+.workspace-page .export-button:hover{background:#203090}
+.workspace-page .export-button.disabled{background:#edf1f6;color:#63758e;border-color:#dce2e9;opacity:1}
+.workspace-page .fabric-view{padding:20px 22px 0}
+.workspace-page .fabric-meta{font-size:14px;font-weight:600;color:#344963;margin-bottom:18px}
+.workspace-page .fabric-meta small{font-size:12px}
+.workspace-page .zoom-tools{color:#344963;font-size:12px;border-color:#cbd5e2}
+.workspace-page .zoom-tools button{min-width:32px;min-height:34px;color:#344963}
+.workspace-page .fabric-surface{background:#edf1f6;border-color:#d6dee9;border-radius:5px}
+.workspace-page .ruler{color:#52647b;font-size:10px;font-weight:500}
+.workspace-page .fabric-foot{color:#52647b;font-size:12px;padding:15px 0;gap:10px;flex-wrap:wrap}
+.workspace-page .layout-legend{font-size:11px;color:#344963;padding:15px 22px;gap:15px}
+.workspace-page .canvas-empty strong{font-size:16px;color:#2a4163}
+.workspace-page .canvas-empty span{font-size:13px;color:#52647b}
+
+/* One results strip, always above the diagram. Values come from solver metrics. */
+.workspace-results{background:#fff;border:1px solid #dce2e9;border-top:3px solid #cad3e1;border-radius:8px;margin:0 0 24px;overflow:hidden}
+.workspace-results.has-result{border-top-color:#3040b0}
+.workspace-results-heading{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e6eaf0}
+.workspace-results-heading h2{font-size:15px;font-weight:600;color:#3a4d68}
+.workspace-page .badge{font-size:12px;padding:6px 9px;font-weight:600}
+.workspace-page .badge.success{background:#e8f4ed;color:#206446}
+.workspace-page .badge.neutral{background:#eef1f5;color:#51627a}
+.workspace-results .metric-grid{gap:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.workspace-results .metric-card{border:0;border-right:1px solid #e3e8ef;border-radius:0;min-height:150px;padding:21px 24px;background:transparent}
+.workspace-results .metric-card:last-child{border-right:0}
+.workspace-results .metric-card>span{font-size:14px;font-weight:600;color:#41536d;max-width:calc(100% - 26px)}
+.workspace-results .metric-card>strong{font-size:38px;font-weight:700;letter-spacing:-1.3px;color:#1c304b;line-height:1.25;margin-top:12px}
+.workspace-results .metric-card>small{font-size:12px;font-weight:500;color:#576a83;margin-top:7px}
+.workspace-results.has-result .metric-card:first-child{background:#f0f3ff}
+.workspace-results.has-result .metric-card:first-child>strong{font-size:46px;color:#293ea5}
+.workspace-results .metric-icon{background:transparent;color:#72839c;width:24px;height:24px;top:20px;right:19px;border-radius:0}
+.workspace-page .run-status-panel{margin-top:12px;padding:14px 18px;gap:12px;background:#fff;border:1px solid #dce2e9;border-radius:6px}
+.workspace-page .run-state-icon{display:flex;color:#2b7356;background:#eaf4ef;padding:9px;border-radius:5px}
+.workspace-page .is-running .run-state-icon{color:#3040b0;background:#eef1ff}
+.workspace-page .run-status-panel strong{font-size:14px;font-weight:600;color:#344963}
+.workspace-page .elapsed{font-size:17px;color:#253d5e;font-weight:600;display:flex;align-items:baseline;gap:5px}
+.workspace-page .elapsed small{font-size:12px;color:#52647b;margin:0}
+.workspace-page .validation-details{margin-top:20px;background:transparent;border-top:1px solid #dce2e9;border-radius:0;padding:16px 0}
+.workspace-page .validation-details summary{font-size:13px;font-weight:600;color:#344963}
+.workspace-page .validation-details dt,.workspace-page .validation-details p{font-size:12px;color:#52647b}
+.workspace-page .validation-details dd{font-size:14px;color:#253d5e}
+.workspace-page [data-tour]{scroll-margin-top:95px}
+
+/* Repeatable, skippable guidance, with a spotlight and keyboard focus trap. */
+.tour-dialog{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;left:auto;right:28px;top:auto;bottom:28px;transform:none;border-radius:10px;width:min(450px,calc(100vw - 32px));padding:26px;max-height:calc(100dvh - 32px);overflow:auto}
+.tour-dialog h2{font-size:23px;font-weight:700;color:#20345a}
+.tour-dialog p{font-size:14px;font-weight:400;line-height:1.8;color:#3e526f}
+.tour-intro>span{font-size:11px;font-weight:600;color:#4e6080;letter-spacing:.7px}
+.tour-intro b{color:#526786;font-size:12px;font-weight:600}
+.tour-actions{gap:12px;flex-wrap:wrap}
+.tour-actions>div{display:flex;align-items:center;gap:14px;margin-left:auto}
+.tour-actions .text-button{font-size:12px;color:#3c526f;font-weight:600}
+.tour-actions .primary{font-size:13px;min-height:43px;border-radius:6px}
+.tour-close{color:#344963;min-width:40px;min-height:40px}
+.tour-dots i.active{background:#3040b0}
+.workspace-page .nesty-launcher{height:48px;right:22px;bottom:18px;padding:5px 14px 5px 6px;font-size:12px;border-radius:24px}
+.workspace-page .nesty-launcher>.nesty{height:38px;width:36px}
+
+@media(max-width:1250px){
+ .workspace-results .metric-card{padding:18px 17px;min-height:143px}
+ .workspace-results .metric-card>strong{font-size:31px}
+ .workspace-results .metric-card>span{font-size:12px}
+ .workspace-results .metric-icon{right:12px;top:17px;width:20px}
+ .workspace-results.has-result .metric-card:first-child>strong{font-size:40px}
+ .workspace-page .workspace-grid{grid-template-columns:255px minmax(0,1fr);gap:16px}
+ .workspace-page .settings-panel{padding:18px}
+ .workspace-page .layout-actions{gap:8px}
+ .workspace-page .color-label>span{display:none}
+}
+@media(max-width:1050px){
+ .workspace-page .workspace-grid{grid-template-columns:1fr}
+ .workspace-page .settings-panel{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+ .workspace-page .settings-panel .panel-heading{grid-column:1/-1;padding-bottom:18px}
+ .workspace-page .settings-panel [data-tour=workspace-source]{grid-column:1;grid-row:2}
+ .workspace-page .settings-panel .time-field{grid-column:2;grid-row:2}
+ .workspace-page .advanced{grid-column:1;grid-row:3;margin:0;border:0}
+ .workspace-page .run-actions{grid-column:2;grid-row:3;align-self:start}
+ .workspace-page .inline-facts{margin-bottom:18px}
+ .workspace-results .metric-card>strong{font-size:29px}
+ .workspace-results .metric-icon{display:none}
+ .workspace-results .metric-card>span{max-width:none}
+}
+@media(max-width:720px){
+ .workspace-page main{padding:24px 18px 0}
+ .workspace-page .topbar{position:relative;padding:0 18px}
+ .workspace-page .breadcrumb>span,.workspace-page .breadcrumb>svg{display:none}
+ .workspace-page .page-heading h1{font-size:25px}
+ .workspace-page .page-heading>.secondary{font-size:12px;padding:10px 12px}
+ .workspace-results-heading{padding:14px 16px;align-items:flex-start}
+ .workspace-results-heading h2{font-size:13px}
+ .workspace-page .badge{font-size:10px;white-space:normal}
+ .workspace-results .metric-grid{grid-template-columns:1fr 1fr}
+ .workspace-results .metric-card{padding:17px;min-height:128px}
+ .workspace-results .metric-card:nth-child(2){border-right:0}
+ .workspace-results .metric-card:nth-child(-n+2){border-bottom:1px solid #e3e8ef}
+ .workspace-results .metric-card>span{font-size:13px}
+ .workspace-results .metric-card>strong{font-size:32px}
+ .workspace-results.has-result .metric-card:first-child>strong{font-size:39px}
+ .workspace-results .metric-card>small{font-size:11px}
+ .workspace-page .settings-panel{gap:0 18px}
+ .workspace-page .settings-panel .field{font-size:13px}
+ .workspace-page .settings-panel select{font-size:13px}
+ .workspace-page .layout-heading{padding:17px 16px;gap:12px;flex-wrap:wrap}
+ .workspace-page .layout-heading h2{font-size:16px}
+ .workspace-page .fabric-view{padding:18px 14px 0}
+ .workspace-page .fabric-foot{font-size:10px}
+ .workspace-page .layout-legend{padding:14px;font-size:10px}
+ .workspace-page .ruler{font-size:8px}
+ .workspace-page .canvas-empty strong{font-size:12px}
+ .workspace-page .canvas-empty span{font-size:10px}
+ .tour-dialog{right:16px;bottom:16px;padding:22px}
+ .tour-dialog h2{font-size:20px}
+ .tour-dialog p{font-size:13px}
+}
+@media(max-width:480px){
+ .workspace-page .settings-panel{display:flex;gap:0}
+ .workspace-page .settings-panel .time-field{width:100%}
+ .workspace-page .advanced{margin:16px 0;width:100%;border-top:1px solid #dce2e9}
+ .workspace-page .run-actions{width:100%;margin-top:8px}
+ .workspace-page .layout-actions{margin-left:auto}
+ .workspace-page .color-label select{width:112px;font-size:11px}
+ .workspace-page .export-button{font-size:12px;min-height:40px}
+ .workspace-page .canvas-empty span{display:none}
+ .workspace-page .run-status-panel strong{font-size:12px}
+ .workspace-page .validation-details p{font-size:12px;line-height:1.8}
+ .tour-intro>.nesty{width:54px;height:60px}
+ .tour-intro{margin-bottom:12px}
+ .tour-actions{gap:15px}
+ .tour-actions .tour-skip{font-size:12px}
+}
+
+.app-shell .dataset-load-state{font-size:13px!important;color:#3040b0!important;font-weight:600;line-height:1.7;margin-top:8px}.dataset-list button[aria-busy="true"]{box-shadow:inset 3px 0 #3040b0}

@@ -1,0 +1,27 @@
+{
+  "frontend": "https://nestify-murex.vercel.app",
+  "health": {
+    "release_version": "2026.12.06-final.1",
+    "production_engine": "B2",
+    "gate_status": "failed-retain-B2",
+    "status": "ok",
+    "engine": true,
+    "methods": {
+      "M0": "Bounding Box Packing",
+      "M1": "Bottom-Left Fill",
+      "M2": "Original Sparrow adapter",
+      "M3": "PackingSolver",
+      "M4": "SA-Sparrow",
+      "no-set": "SA without set-aware",
+      "no-repair": "SA without repair",
+      "no-adaptive": "SA without adaptive time"
+    },
+    "checker": "internal-shapely-f64"
+  },
+  "backend_location": "local PC, loopback:8766",
+  "gateway_auth_required": true,
+  "source_upload": "deploy/vercel only",
+  "quick_tunnel_no_uptime_guarantee": true,
+  "reconnect_script_verified": true,
+  "latest_deploy_replay_terminal_events": 1
+}

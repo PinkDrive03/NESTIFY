@@ -1,0 +1,11 @@
+{
+  "unchanged_files": {
+    "frontend/src/main.tsx": false,
+    "frontend/src/Landing.tsx": true,
+    "frontend/src/style.css": true,
+    "frontend/src/landing.css": true,
+    "frontend/src/brand.css": true,
+    "frontend/index.html": true
+  },
+  "main_tsx_change": "Event-stream failure recovery polls actual job state; no JSX/layout/branding changes."
+}

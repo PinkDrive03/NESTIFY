@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.07-industrial.1",
+  "default_engine": "B2",
+  "candidate": "DA-SA Sparrow",
+  "operators": {
+    "E4": false,
+    "E7": false,
+    "C0": false
+  },
+  "gate_status": "failed-retain-B2"
+}

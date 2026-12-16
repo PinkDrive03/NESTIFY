@@ -1,0 +1,36 @@
+{
+  "dataset": "set_000624.json",
+  "engine": "FINAL",
+  "seed": 42,
+  "budget": 15,
+  "affinity": 4,
+  "wall": 14.372175899974536,
+  "deadline_compliant": true,
+  "forced": false,
+  "exit": 0,
+  "validation": {
+    "valid": true,
+    "complete_sets": 23,
+    "waste_area": 3136063.924604499,
+    "utilization": 0.6515484528217224,
+    "upper_bound": 35,
+    "optimality_gap": 0.34285714285714286,
+    "errors": [],
+    "checked_pairs": 638,
+    "checker": "internal-shapely-f64"
+  },
+  "metrics": {
+    "valid": true,
+    "complete_sets": 23,
+    "waste_area": 3136063.924604499,
+    "utilization": 0.6515484528217224,
+    "upper_bound": 35,
+    "optimality_gap": 0.34285714285714286,
+    "errors": [],
+    "checked_pairs": 638,
+    "checker": "internal-shapely-f64",
+    "runtime": 9.222764000005554
+  },
+  "input_sha256": "f71e724fa0109bca501cc1b911ca21ac25e178830940b0ff9451a9619929264c",
+  "output_sha256": "db1528d3b1b269e1297c34421eedc2f32ec70d7e116733d9d1401f9361e59813"
+}

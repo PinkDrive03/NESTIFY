@@ -1,0 +1,281 @@
+{
+  "frontend": "https://nestify-murex.vercel.app",
+  "health": {
+    "release_version": "2026.12.06-final.1",
+    "production_engine": "B2",
+    "gate_status": "failed-retain-B2",
+    "status": "ok",
+    "engine": true,
+    "methods": {
+      "M0": "Bounding Box Packing",
+      "M1": "Bottom-Left Fill",
+      "M2": "Original Sparrow adapter",
+      "M3": "PackingSolver",
+      "M4": "SA-Sparrow",
+      "no-set": "SA without set-aware",
+      "no-repair": "SA without repair",
+      "no-adaptive": "SA without adaptive time"
+    },
+    "checker": "internal-shapely-f64"
+  },
+  "upload": {
+    "id": "import-1a4113287a5b.json",
+    "summary": {
+      "L": 6000,
+      "W": 1500,
+      "area_set": 254953.74240850005,
+      "upper_bound": 35,
+      "pieces_per_set": 15,
+      "features": [
+        {
+          "id": "piece0",
+          "quantity": 2,
+          "area": 13795.555657000004,
+          "bbox": [
+            0.0,
+            0.0,
+            129.487,
+            138.704
+          ],
+          "centroid": [
+            69.74020849369347,
+            73.61315467069997
+          ],
+          "convexity": 0.9186682123698585,
+          "vertices": 47,
+          "kind": "polygon"
+        },
+        {
+          "id": "piece1",
+          "quantity": 1,
+          "area": 852.5197860000002,
+          "bbox": [
+            0.0,
+            0.0,
+            15.486,
+            55.051
+          ],
+          "centroid": [
+            7.742999999999999,
+            27.5255
+          ],
+          "convexity": 1.0000000000000002,
+          "vertices": 8,
+          "kind": "polygon"
+        },
+        {
+          "id": "piece2",
+          "quantity": 1,
+          "area": 7119.057614000003,
+          "bbox": [
+            0.0,
+            0.0,
+            63.478,
+            354.358
+          ],
+          "centroid": [
+            24.877929515862224,
+            177.17994458519402
+          ],
+          "convexity": 0.417460169919257,
+          "vertices": 89,
+          "kind": "polygon"
+        },
+        {
+          "id": "piece3",
+          "quantity": 3,
+          "area": 16757.001499500002,
+          "bbox": [
+            0.0,
+            0.0,
+            165.21,
+            165.196
+          ],
+          "centroid": [
+            83.93617344673366,
+            72.47866090664058
+          ],
+          "convexity": 0.8408763767993277,
+          "vertices": 57,
+          "kind": "polygon"
+        },
+        {
+          "id": "piece4",
+          "quantity": 2,
+          "area": 64200.416831000024,
+          "bbox": [
+            0.0,
+            0.0,
+            464.672,
+            208.595
+          ],
+          "centroid": [
+            217.57688244280268,
+            98.9363994149681
+          ],
+          "convexity": 0.8765586165940686,
+          "vertices": 74,
+          "kind": "polygon"
+        },
+        {
+          "id": "piece5",
+          "quantity": 4,
+          "area": 1530.0091834999996,
+          "bbox": [
+            0.0,
+            0.0,
+            66.249,
+            56.055
+          ],
+          "centroid": [
+            31.92857695149862,
+            28.383525123605793
+          ],
+          "convexity": 0.9987119017582919,
+          "vertices": 36,
+          "kind": "polygon"
+        },
+        {
+          "id": "piece6",
+          "quantity": 2,
+          "area": 17299.5894,
+          "bbox": [
+            0.0,
+            0.0,
+            430.647,
+            40.439
+          ],
+          "centroid": [
+            215.32137680112456,
+            20.218040103039677
+          ],
+          "convexity": 0.999953556343781,
+          "vertices": 8,
+          "kind": "polygon"
+        }
+      ]
+    }
+  },
+  "job": "37aaa1e42a634a39bf98ffee4c1a9f80",
+  "metrics": {
+    "valid": true,
+    "complete_sets": 24,
+    "waste_area": 2881110.1821959987,
+    "utilization": 0.6798766464226668,
+    "upper_bound": 35,
+    "optimality_gap": 0.3142857142857143,
+    "errors": [],
+    "checked_pairs": 647,
+    "checker": "internal-shapely-f64",
+    "runtime": 9.311043800029438,
+    "validation_seconds": 1.8717922000214458,
+    "method": "M4",
+    "seed": 42,
+    "time_limit": 10.0,
+    "stopped": false,
+    "deadline_reached": false,
+    "engine_error": null,
+    "official_checker": false,
+    "production_engine": "B2",
+    "supervised": true
+  },
+  "validation": {
+    "valid": true,
+    "complete_sets": 24,
+    "waste_area": 2881110.1821959987,
+    "utilization": 0.6798766464226668,
+    "upper_bound": 35,
+    "optimality_gap": 0.3142857142857143,
+    "errors": [],
+    "checked_pairs": 647,
+    "checker": "internal-shapely-f64"
+  },
+  "event_types": [
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "progress",
+    "best",
+    "progress",
+    "progress",
+    "progress",
+    "done",
+    "job-end",
+    "job-end"
+  ],
+  "export_sha256": "2f7dd0b9edc82c8932635506f27ddf7dc222e8510a095043d6e01c101ba43252",
+  "public_export_matches_local_bytes": true,
+  "cancellation": {
+    "job": "8322101e5b3a403e8365817542998fd9",
+    "status": "stopped",
+    "validation": {
+      "valid": true,
+      "complete_sets": 23,
+      "waste_area": 3136063.924604499,
+      "utilization": 0.6515484528217224,
+      "upper_bound": 35,
+      "optimality_gap": 0.34285714285714286,
+      "errors": [],
+      "checked_pairs": 596,
+      "checker": "internal-shapely-f64"
+    }
+  },
+  "invalid_input_422": true
+}

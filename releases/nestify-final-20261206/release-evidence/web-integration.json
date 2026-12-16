@@ -1,0 +1,38 @@
+{
+  "job": "1f20e2d3011f40758681d23e0816a566",
+  "uploaded_dataset": "import-83e96931920e.json",
+  "status": "complete",
+  "metrics": {
+    "valid": true,
+    "complete_sets": 21,
+    "waste_area": 3645971.409421499,
+    "utilization": 0.5948920656198334,
+    "upper_bound": 35,
+    "optimality_gap": 0.4,
+    "errors": [],
+    "checked_pairs": 515,
+    "checker": "internal-shapely-f64",
+    "runtime": 9.53691979998257,
+    "method": "M4",
+    "seed": 42,
+    "time_limit": 10.0,
+    "stopped": false,
+    "deadline_reached": true,
+    "engine_error": null,
+    "official_checker": false,
+    "supervised": true
+  },
+  "validation": {
+    "valid": true,
+    "complete_sets": 21,
+    "waste_area": 3645971.409421499,
+    "utilization": 0.5948920656198334,
+    "upper_bound": 35,
+    "optimality_gap": 0.4,
+    "errors": [],
+    "checked_pairs": 515,
+    "checker": "internal-shapely-f64"
+  },
+  "engine_selection": "B2 from release configuration; early checkpoint metadata may omit label",
+  "front_page_status": 200
+}

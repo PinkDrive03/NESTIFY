@@ -1,0 +1,11 @@
+{
+  "algorithm_changes": [],
+  "changes": [
+    "backend effective-engine metadata label",
+    "frontend real-state polling recovery on event disconnect; layout and branding unchanged",
+    "local authenticated gateway and Vercel server-side relay; duplicate terminal event removed",
+    "packaging, integrity verification, reconnect/deploy scripts and operational documentation",
+    "2026-12-07 UI-only: landing copy, self-hosted Be Vietnam Pro, sidebar, workspace result hierarchy and repeated skippable onboarding; protected engine/backend/validator files unchanged"
+  ],
+  "candidate_rebenchmarked": false
+}

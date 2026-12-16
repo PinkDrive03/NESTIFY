@@ -1,0 +1,35 @@
+{
+  "dataset": "complex256.json",
+  "engine": "B2",
+  "seed": 42,
+  "budget": 5,
+  "affinity": 2,
+  "wall": 4.650010299985297,
+  "deadline_compliant": true,
+  "forced": false,
+  "exit": 0,
+  "validation": {
+    "valid": true,
+    "complete_sets": 0,
+    "waste_area": 180000.0,
+    "utilization": 0.0,
+    "upper_bound": 19,
+    "optimality_gap": 1.0,
+    "errors": [],
+    "checked_pairs": 0,
+    "checker": "internal-shapely-f64"
+  },
+  "metrics": {
+    "valid": true,
+    "complete_sets": 0,
+    "waste_area": 180000.0,
+    "utilization": 0.0,
+    "upper_bound": 19,
+    "optimality_gap": 1.0,
+    "errors": [],
+    "checked_pairs": 0,
+    "checker": "internal-shapely-f64"
+  },
+  "input_sha256": "23ae9062cd62bdbf5a537cc3c99df05322edcaf1782b1b445a879f903e09f368",
+  "output_sha256": "b1b1ba9f3d21081238cdd860f56bd67c5f1db21b6deb58d9c32cbb86457b0acb"
+}

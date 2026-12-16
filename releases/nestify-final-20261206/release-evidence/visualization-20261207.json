@@ -1,0 +1,46 @@
+{
+  "scope": "Visualization only; result/settings layout unchanged",
+  "engine": "B2",
+  "protected_source_changes": [],
+  "candidate_lock_unchanged": true,
+  "tests": {
+    "passed": 6,
+    "command": "node --test frontend/tests/layout-data.test.mjs",
+    "real_fixture": "BTC624 input and actual public-export JSON"
+  },
+  "local_browser_checks": {
+    "actual_sets": 24,
+    "actual_placements": 360,
+    "selected_set": 1,
+    "highlighted": 15,
+    "dimmed": 345,
+    "waste_mask_uses_all_placements": 360,
+    "component_rows": 7,
+    "all_set_rows": 24,
+    "click_piece_id": "piece1",
+    "area_mm2": 852.5197860000002,
+    "rotation_display": "0.02 degrees, inferred from ordered vertices",
+    "mobile_horizontal_overflow": false,
+    "console_errors": []
+  },
+  "production_browser_checks": {
+    "url": "https://nestify-murex.vercel.app",
+    "actual_run": "bb5ed29c125e4640a24daa01610b3b3b",
+    "placements": 200,
+    "sets": 8,
+    "selected_set_pieces": 25,
+    "dimmed": 175,
+    "waste_mask_shapes": 200,
+    "component_rows": 13,
+    "component_status": "complete",
+    "inspector_example": {
+      "piece_id": "piece10",
+      "set_id": 1,
+      "area_display_mm2": "58289.37",
+      "rotation_display_degrees": "96.44"
+    },
+    "export_while_filtering_matches_original_bytes": true,
+    "export_sha256": "158ea1e5ca5d19b0edef32c9589d70c57cef36698e1df0bd33c4a4f46a31003c",
+    "console_errors": []
+  }
+}

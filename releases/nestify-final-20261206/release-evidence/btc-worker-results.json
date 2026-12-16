@@ -1,0 +1,482 @@
+[
+  {
+    "output": "set_000043-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 20,
+        "WA": 2838601.283239982,
+        "util": 0.6845998574177797,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000043-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 20,
+        "WA": 2838601.283239982,
+        "util": 0.6845998574177797,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000286-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 24,
+        "WA": 2407038.369156002,
+        "util": 0.7325512923159998,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000286-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 23,
+        "WA": 2681745.103774503,
+        "util": 0.702028321802833,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000458-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 16,
+        "WA": 2666196.0469040135,
+        "util": 0.703755994788443,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000458-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 16,
+        "WA": 2666196.0469040135,
+        "util": 0.703755994788443,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000548-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 8,
+        "WA": 3019970.9583039917,
+        "util": 0.6644476712995565,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000548-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 8,
+        "WA": 3019970.9583039917,
+        "util": 0.6644476712995565,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000563-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 4,
+        "WA": 3599159.7738419985,
+        "util": 0.6000933584620002,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000563-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 5,
+        "WA": 2248949.7173024984,
+        "util": 0.7501166980775001,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000624-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 25,
+        "WA": 2626156.439787508,
+        "util": 0.7082048400236102,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000624-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 25,
+        "WA": 2626156.439787508,
+        "util": 0.7082048400236102,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000680-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 13,
+        "WA": 2616039.8643625043,
+        "util": 0.7093289039597217,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000680-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 13,
+        "WA": 2616039.8643625043,
+        "util": 0.7093289039597217,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000837-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 16,
+        "WA": 2329361.258232002,
+        "util": 0.7411820824186665,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000837-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 15,
+        "WA": 2746276.1795925032,
+        "util": 0.6948582022674996,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000881-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 30,
+        "WA": 2550222.240674982,
+        "util": 0.7166419732583353,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000881-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 30,
+        "WA": 2550222.240674982,
+        "util": 0.7166419732583353,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000936-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 9,
+        "WA": 2739713.5741185183,
+        "util": 0.695587380653498,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000936-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 9,
+        "WA": 2739713.5741185183,
+        "util": 0.695587380653498,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000987-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 9,
+        "WA": 2250364.377001499,
+        "util": 0.7499595136665002,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000987-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 8,
+        "WA": 3000323.890667999,
+        "util": 0.6666306788146668,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000990-B2.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 13,
+        "WA": 2910273.290829992,
+        "util": 0.6766363010188898,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  },
+  {
+    "output": "set_000990-FINAL.json",
+    "exit": 0,
+    "result": {
+      "checker": "BTC publicly served web analysis worker + rigidity adapter",
+      "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+      "official_submission_checker": false,
+      "seq": 1,
+      "result": {
+        "valid": true,
+        "n": 13,
+        "WA": 2910273.290829992,
+        "util": 0.6766363010188898,
+        "errorCount": 0,
+        "errorIndices": [],
+        "errorUids": [],
+        "firstErrors": []
+      }
+    }
+  }
+]

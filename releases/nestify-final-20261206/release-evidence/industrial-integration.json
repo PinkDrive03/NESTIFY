@@ -1,0 +1,146 @@
+{
+  "actual_runs": [
+    {
+      "mode": "competition",
+      "job": "5dc3bcc7d84a46209724ee0b88b9311d",
+      "input_dimensions": [
+        6000,
+        1500
+      ],
+      "metrics": {
+        "valid": true,
+        "complete_sets": 16,
+        "waste_area": 4920740.121463999,
+        "utilization": 0.45325109761511123,
+        "upper_bound": 35,
+        "optimality_gap": 0.5428571428571428,
+        "errors": [],
+        "checked_pairs": 384,
+        "checker": "internal-shapely-f64",
+        "runtime": 4.8287918999558315,
+        "method": "M4",
+        "seed": 42,
+        "time_limit": 5.0,
+        "stopped": false,
+        "deadline_reached": true,
+        "engine_error": null,
+        "official_checker": false,
+        "supervised": true,
+        "production_engine": "B2"
+      },
+      "validation": {
+        "valid": true,
+        "complete_sets": 16,
+        "waste_area": 4920740.121463999,
+        "utilization": 0.45325109761511123,
+        "upper_bound": 35,
+        "optimality_gap": 0.5428571428571428,
+        "errors": [],
+        "checked_pairs": 384,
+        "checker": "internal-shapely-f64"
+      },
+      "trace": {
+        "points": [
+          {
+            "seconds": 2.4436105999629945,
+            "sets": 10
+          },
+          {
+            "seconds": 3.854354999959469,
+            "sets": 11
+          },
+          {
+            "seconds": 4.325641200004611,
+            "sets": 13
+          }
+        ],
+        "time_to_first_feasible": 2.4436105999629945,
+        "time_to_best": null,
+        "source": "Recorded validated best events, supervisor monotonic wall_elapsed",
+        "includes_final_best": false
+      }
+    },
+    {
+      "mode": "industrial",
+      "job": "6021f0c0d5a04d648863318c9e4bdd16",
+      "input_dimensions": [
+        3000,
+        1500
+      ],
+      "metrics": {
+        "valid": true,
+        "complete_sets": 12,
+        "waste_area": 1440555.0910979994,
+        "utilization": 0.6798766464226668,
+        "upper_bound": 17,
+        "optimality_gap": 0.29411764705882354,
+        "errors": [],
+        "checked_pairs": 324,
+        "checker": "internal-shapely-f64",
+        "runtime": 7.526932900014799,
+        "method": "M4",
+        "seed": 42,
+        "time_limit": 8.0,
+        "stopped": false,
+        "deadline_reached": true,
+        "engine_error": null,
+        "official_checker": false,
+        "supervised": true,
+        "production_engine": "B2"
+      },
+      "validation": {
+        "valid": true,
+        "complete_sets": 12,
+        "waste_area": 1440555.0910979994,
+        "utilization": 0.6798766464226668,
+        "upper_bound": 17,
+        "optimality_gap": 0.29411764705882354,
+        "errors": [],
+        "checked_pairs": 324,
+        "checker": "internal-shapely-f64"
+      },
+      "trace": {
+        "points": [
+          {
+            "seconds": 3.256645000015851,
+            "sets": 5
+          },
+          {
+            "seconds": 3.803610800008755,
+            "sets": 6
+          },
+          {
+            "seconds": 4.0234299000003375,
+            "sets": 7
+          },
+          {
+            "seconds": 4.123545099981129,
+            "sets": 8
+          },
+          {
+            "seconds": 4.244771300000139,
+            "sets": 9
+          },
+          {
+            "seconds": 4.40783579996787,
+            "sets": 10
+          },
+          {
+            "seconds": 4.679516599979252,
+            "sets": 11
+          },
+          {
+            "seconds": 6.244898999982979,
+            "sets": 12
+          }
+        ],
+        "time_to_first_feasible": 3.256645000015851,
+        "time_to_best": 6.244898999982979,
+        "source": "Recorded validated best events, supervisor monotonic wall_elapsed",
+        "includes_final_best": true
+      }
+    }
+  ],
+  "original_dataset_unchanged": true,
+  "unsupported_constraints_rejected": true
+}

@@ -1,0 +1,109 @@
+{
+  "seed": 42,
+  "budget": 120,
+  "known_inputs": [
+    "set_000286.json",
+    "set_000548.json",
+    "set_000624.json",
+    "set_000680.json",
+    "set_000837.json",
+    "set_000881.json"
+  ],
+  "held_out": [
+    "set_000987.json",
+    "set_000936.json",
+    "set_000043.json",
+    "set_000458.json",
+    "set_000990.json",
+    "set_000563.json"
+  ],
+  "held_out_features": [
+    {
+      "name": "set_000987.json",
+      "types": 6,
+      "pieces": 16,
+      "vertices": 89,
+      "concavity": 0.09289440364753887,
+      "aspect": 3.86963748997323,
+      "area": 0.0833288348518333,
+      "stratum": "few-types"
+    },
+    {
+      "name": "set_000936.json",
+      "types": 16,
+      "pieces": 40,
+      "vertices": 89,
+      "concavity": 0.08380137289897283,
+      "aspect": 19.225080385852092,
+      "area": 0.0772874867392778,
+      "stratum": "many-pieces"
+    },
+    {
+      "name": "set_000043.json",
+      "types": 7,
+      "pieces": 18,
+      "vertices": 96,
+      "concavity": 0.23012380576874636,
+      "aspect": 5.478315589667409,
+      "area": 0.03422999287088888,
+      "stratum": "concave"
+    },
+    {
+      "name": "set_000458.json",
+      "types": 12,
+      "pieces": 26,
+      "vertices": 89,
+      "concavity": 0.034587799515542805,
+      "aspect": 28.11927207148127,
+      "area": 0.04398474967427778,
+      "stratum": "slender"
+    },
+    {
+      "name": "set_000990.json",
+      "types": 16,
+      "pieces": 34,
+      "vertices": 96,
+      "concavity": 0.10205561952489783,
+      "aspect": 21.34187512711003,
+      "area": 0.05204894623222222,
+      "stratum": "vertex-complexity"
+    },
+    {
+      "name": "set_000563.json",
+      "types": 11,
+      "pieces": 31,
+      "vertices": 89,
+      "concavity": 0.10070151941911953,
+      "aspect": 21.91932725199544,
+      "area": 0.15002333961550002,
+      "stratum": "large-set-area"
+    }
+  ],
+  "tune_on_held_out": false,
+  "rounds": "one focused preflight then one locked final acceptance",
+  "affinities": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "order": "alternating B2/FINAL per input, same affinity within pair",
+  "checker": "unchanged internal-shapely-f64 plus public BTC web worker post-run",
+  "official_submission_checker": false,
+  "preflight": [
+    {
+      "input": "research/upgrades/stress/thin-offset.json",
+      "budget": 15
+    },
+    {
+      "input": "research/upgrades/stress/complex256.json",
+      "budget": 5
+    },
+    {
+      "input": "vendor/ITHackathon/train/set_000624.json",
+      "budget": 15
+    }
+  ],
+  "source_root": "C:\\Users\\lenovo\\OneDrive\\Ta\u0300i li\u00ea\u0323u\\ChatGPT\\IT HACKATHON",
+  "selected_from_metadata_only": true
+}

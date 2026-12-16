@@ -1,0 +1,130 @@
+{
+  "utc": "2026-12-06T16:33:13.920202+00:00",
+  "passed": false,
+  "conditions": {
+    "all_outputs_valid": true,
+    "all_commands_within_120": true,
+    "no_worker_errors": true,
+    "strictly_more_total_sets": false,
+    "aggregate_utilization_improved": false,
+    "aggregate_waste_reduced": false,
+    "no_dataset_set_regression": false
+  },
+  "summary": {
+    "B2": {
+      "runs": 12,
+      "complete_sets": 187,
+      "utilization": 0.6985824307735833,
+      "waste_m2": 32.553097476453004,
+      "mean_wall": 118.64766244167792,
+      "max_wall": 119.24266829999397,
+      "valid": 12,
+      "on_time": 12,
+      "errors": 0
+    },
+    "FINAL": {
+      "runs": 12,
+      "complete_sets": 185,
+      "utilization": 0.6977364019485277,
+      "waste_m2": 32.644468589559004,
+      "mean_wall": 118.54048103334208,
+      "max_wall": 119.35413429996697,
+      "valid": 12,
+      "on_time": 12,
+      "errors": 0
+    }
+  },
+  "pairs": [
+    {
+      "dataset": "set_000286.json",
+      "held_out": false,
+      "delta_sets": -1,
+      "B2": 24,
+      "FINAL": 23
+    },
+    {
+      "dataset": "set_000548.json",
+      "held_out": false,
+      "delta_sets": 0,
+      "B2": 8,
+      "FINAL": 8
+    },
+    {
+      "dataset": "set_000624.json",
+      "held_out": false,
+      "delta_sets": 0,
+      "B2": 25,
+      "FINAL": 25
+    },
+    {
+      "dataset": "set_000680.json",
+      "held_out": false,
+      "delta_sets": 0,
+      "B2": 13,
+      "FINAL": 13
+    },
+    {
+      "dataset": "set_000837.json",
+      "held_out": false,
+      "delta_sets": -1,
+      "B2": 16,
+      "FINAL": 15
+    },
+    {
+      "dataset": "set_000881.json",
+      "held_out": false,
+      "delta_sets": 0,
+      "B2": 30,
+      "FINAL": 30
+    },
+    {
+      "dataset": "set_000987.json",
+      "held_out": true,
+      "delta_sets": -1,
+      "B2": 9,
+      "FINAL": 8
+    },
+    {
+      "dataset": "set_000936.json",
+      "held_out": true,
+      "delta_sets": 0,
+      "B2": 9,
+      "FINAL": 9
+    },
+    {
+      "dataset": "set_000043.json",
+      "held_out": true,
+      "delta_sets": 0,
+      "B2": 20,
+      "FINAL": 20
+    },
+    {
+      "dataset": "set_000458.json",
+      "held_out": true,
+      "delta_sets": 0,
+      "B2": 16,
+      "FINAL": 16
+    },
+    {
+      "dataset": "set_000990.json",
+      "held_out": true,
+      "delta_sets": 0,
+      "B2": 13,
+      "FINAL": 13
+    },
+    {
+      "dataset": "set_000563.json",
+      "held_out": true,
+      "delta_sets": 1,
+      "B2": 4,
+      "FINAL": 5
+    }
+  ],
+  "wins": 1,
+  "ties": 8,
+  "losses": 3,
+  "worst_case": -1,
+  "default": "B2",
+  "held_out_tuning": false,
+  "official_submission_checker": false
+}

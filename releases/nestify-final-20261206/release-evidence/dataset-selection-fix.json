@@ -1,0 +1,24 @@
+{
+  "observed_user_bundle": "index-BcbndeZf.js",
+  "current_bundle": "index-Vlo7ndIa.js",
+  "api_dataset_status": 200,
+  "changes": [
+    "immediate pending-selection feedback",
+    "cancel superseded dataset requests",
+    "15-second client timeout and visible error",
+    "avoid dataset switch silence while a job is active",
+    "no-store entry page headers"
+  ],
+  "core_unchanged": true,
+  "production_engine": "B2",
+  "verified_on_user_chrome": {
+    "new_bundle_loaded": "index-Vlo7ndIa.js",
+    "loading_message_visible": "\u0110ang t\u1ea3i B\u1ed9 r\u1eadp 000005\u2026",
+    "rapid_selection_final_dataset": "set_000006.json",
+    "final_piece_types": 6,
+    "loading_cleared": true,
+    "restored_original_dataset": "set_000003.json",
+    "restored_saved_run": "d0530c23cd484510873fa770def79e51",
+    "original_run_complete_sets": 14
+  }
+}

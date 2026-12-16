@@ -1,0 +1,13 @@
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 142778.8957724711, "utilization": 0.20678391237516056, "upper_bound": 4, "optimality_gap": 0.75, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 2.196119300031569}
+{"elapsed": 0.7661185, "phase": "exploration", "target_sets": 1, "type": "progress", "wall_elapsed": 2.198586600017734}
+{"elapsed": 0.7989988, "intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 2.2128040000097826}
+{"elapsed": 0.8140705, "phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 2.2335454000276513}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 105557.7915449422, "utilization": 0.4135678247503211, "upper_bound": 4, "optimality_gap": 0.5, "errors": [], "checked_pairs": 42, "checker": "internal-shapely-f64"}, "wall_elapsed": 2.2834292000043206}
+{"elapsed": 0.8523051, "phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 2.2835403999779373}
+{"elapsed": 1.1955677, "intermediate_valid": false, "iteration": 5, "loss": 9496.984375, "phase": "separation", "type": "progress", "wall_elapsed": 2.6099605999770574}
+{"elapsed": 1.1959282, "intermediate_valid": false, "loss": 9496.984375, "operator": "continuous-rotation", "phase": "repair", "selected": 6, "type": "progress", "wall_elapsed": 2.6100270000169985}
+{"elapsed": 1.4927247000000001, "phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 2.908054900006391}
+{"elapsed": 1.6045074000000001, "intermediate_valid": false, "iteration": 1, "loss": 19616.671875, "phase": "separation", "type": "progress", "wall_elapsed": 3.018269899999723}
+{"elapsed": 1.9825781999999998, "intermediate_valid": false, "iteration": 6, "loss": 7353.01318359375, "phase": "separation", "type": "progress", "wall_elapsed": 3.396395099989604}
+{"elapsed": 1.9826999, "intermediate_valid": false, "loss": 7353.01318359375, "operator": "bottleneck", "phase": "repair", "selected": 6, "type": "progress", "wall_elapsed": 3.3964578000013717}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 105557.7915449422, "utilization": 0.4135678247503211, "upper_bound": 4, "optimality_gap": 0.5, "errors": [], "checked_pairs": 42, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 3.5456567999790423}

@@ -1,0 +1,15 @@
+{
+  "method": "B0",
+  "case": "gardeyn4_c",
+  "budget": 60,
+  "seed": 42,
+  "runtime": 59.87377910001669,
+  "hard_stop": true,
+  "peak_memory_bytes": 28442624,
+  "affinity": 6,
+  "engine_sha256": "6fff36e1634c6a23f99dc53f583253e87e8916ac9c2fd089a0e53466721d886c",
+  "strip_width": null,
+  "density": null,
+  "error": "No final native JSON within wall deadline",
+  "deadline_compliant": true
+}

@@ -1,0 +1,3 @@
+{"type": "best", "metrics": {"valid": true, "complete_sets": 40, "waste_area": 62869.02664470767, "utilization": 0.3713097335529233, "upper_bound": 107, "optimality_gap": 0.6261682242990654, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 2.1439966000034474}
+{"phase": "exploration", "target_sets": 41, "type": "progress", "wall_elapsed": 2.1979124999488704}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 40, "waste_area": 62869.02664470767, "utilization": 0.3713097335529233, "upper_bound": 107, "optimality_gap": 0.6261682242990654, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 3.5589526999974623}

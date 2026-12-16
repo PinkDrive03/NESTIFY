@@ -1,0 +1,68 @@
+{
+  "source_hashes": {
+    "dam_solver.py": "0c0f63a2124871b47e83a32c0cddf35c95612d733a0d1c8eab39861dec811715",
+    "sa_sparrow\\upgrade_worker.py": "77fb2b063e68ac4a6b202deac61458556cc0d4abd79c6418fa3c700990a26565",
+    "sa_sparrow\\prepared_validator.py": "9360f8c63a0a58da6bc0db9c68c2f493058cead4263d4d7ec6e993c771941413",
+    "sa_sparrow\\validator.py": "1c5aea143ccf4625ae929f2ea3f0454d5b20664f9b12c171082b454355f13a70",
+    "sa_sparrow\\runner.py": "8720c12ec792814af9006ba8aa73dc8dde92c4aac7f19d8f07a6795b30f01a7e",
+    "sa_sparrow\\model.py": "c9a9df574bf6c2e6b8b5166406faa65418caa47c2d050f2f5119c89db8e236d1",
+    "sa_sparrow\\packingsolver_adapter.py": "5e093c2718727346c7a2ea6d35a77936eee5613687e8afef545c386350587178",
+    "scripts\\benchmark_upgrades.py": "54da3d812068304242da120de7dde95819899a380c133cb2e0a1b0d2d9b04604",
+    "engine-upgrades\\src\\controller.rs": "4cc11c9065cb841aa51cbb80d708900dd458c924a52ff5bfba421e6ebd3618bb",
+    "engine-upgrades\\src\\main.rs": "15eb8f6fe2fd82f1c31e93326ba06b94a92772d9d7318efa8450fdad44a33d72",
+    "engine-upgrades\\src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "engine-upgrades\\src\\proposals.rs": "3bf44be6cdd7156ebd3ec4d421b78472f884e9c9cf982e4d3dc0318bbc4219ec",
+    "engine-baseline\\src\\controller.rs": "0ad29d437c7607ec364506bede04ebe2e0beca65648cf4ba9fe2c258b7b9bbd4",
+    "engine-baseline\\src\\main.rs": "ce791b38610825f75254afcf4d69b2eb8fe2395508ebf1b0384b8eb8ca0c5aa0",
+    "engine-baseline\\src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "target\\release\\dam-sparrow-snapshot.exe": "3d38576e43377f0211548d00fefd204e7aceac23e4ddec5437047be7ab3a156a",
+    "target\\release\\dam-sparrow.exe": "7fb7c721f78d286b96a622b1c3dee517f0f73d771ace1ff55911ad8c7066acea",
+    "target\\release\\sa-sparrow.exe": "8ce1ec274001e10f64e7380273a8c78c6137b5495735da84366af2b5d2e5203e",
+    "target\\release\\sparrow-iu-baseline.exe": "af949dff39159052a031b79eaf24a7bf5bdf33d1b70c58688939f89f19ee87fa",
+    "target\\release\\sparrow-original.exe": "6fff36e1634c6a23f99dc53f583253e87e8916ac9c2fd089a0e53466721d886c"
+  },
+  "inputs": {
+    "vendor\\ITHackathon\\train\\set_000286.json": "09bef25c222c8096d7b27b1e6fd7752c2285e3142e141c363acc630377eac1e9"
+  },
+  "methods": [
+    "B1",
+    "B2",
+    "B3",
+    "D0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8-trial",
+    "B2-cache"
+  ],
+  "budgets": [
+    5,
+    15,
+    30,
+    60,
+    120
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "split": "development",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "start_utc": "2026-12-06T08:54:42.045421+00:00",
+  "clock_origin": "external benchmark controller before interpreter/process launch",
+  "binary_source_map": {
+    "target/release/dam-sparrow.exe": "research/upgrades/baselines/D0-v3",
+    "target/release/dam-sparrow-snapshot.exe": "engine-upgrades"
+  }
+}

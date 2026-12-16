@@ -1,0 +1,12 @@
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 146514.8106943484, "utilization": 0.18602882947584234, "upper_bound": 5, "optimality_gap": 0.8, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 2.183403000002727}
+{"elapsed": 0.7530663, "phase": "exploration", "target_sets": 1, "type": "progress", "wall_elapsed": 2.183849100023508}
+{"elapsed": 0.8419317, "intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 2.2462223999900743}
+{"elapsed": 0.8487345, "phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 2.262593800027389}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 113029.62138869676, "utilization": 0.3720576589516847, "upper_bound": 5, "optimality_gap": 0.6, "errors": [], "checked_pairs": 42, "checker": "internal-shapely-f64"}, "wall_elapsed": 2.3831740000168793}
+{"elapsed": 0.9492461, "phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 2.3833726000157185}
+{"elapsed": 1.3046657, "intermediate_valid": false, "iteration": 2, "loss": 16339.2080078125, "phase": "separation", "type": "progress", "wall_elapsed": 2.7099591000005603}
+{"elapsed": 1.3050333, "intermediate_valid": false, "loss": 16339.2080078125, "operator": "continuous-rotation", "phase": "repair", "selected": 6, "type": "progress", "wall_elapsed": 2.7101161000318825}
+{"elapsed": 1.6423628, "phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 3.048423200030811}
+{"elapsed": 1.6703428, "intermediate_valid": false, "iteration": 0, "loss": 62645.42578125, "phase": "separation", "type": "progress", "wall_elapsed": 3.074492599989753}
+{"elapsed": 2.0694298, "intermediate_valid": false, "iteration": 2, "loss": 18061.794921875, "phase": "separation", "type": "progress", "wall_elapsed": 3.4737742000143044}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 113029.62138869676, "utilization": 0.3720576589516847, "upper_bound": 5, "optimality_gap": 0.6, "errors": [], "checked_pairs": 42, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 3.527370100026019}

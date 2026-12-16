@@ -1,0 +1,11 @@
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 146514.8106943484, "utilization": 0.18602882947584234, "upper_bound": 5, "optimality_gap": 0.8, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.71990409999853}
+{"phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 1.7452169999596663}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 113029.62138869676, "utilization": 0.3720576589516847, "upper_bound": 5, "optimality_gap": 0.6, "errors": [], "checked_pairs": 17, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.7642987999715842}
+{"phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 1.7788827999611385}
+{"intermediate_valid": false, "iteration": 11, "loss": 9797.4150390625, "phase": "separation", "type": "progress", "wall_elapsed": 2.2421679999679327}
+{"phase": "repair", "type": "progress", "wall_elapsed": 2.3945519999833778}
+{"intermediate_valid": false, "iteration": 12, "loss": 6259.28466796875, "phase": "separation", "type": "progress", "wall_elapsed": 2.749520399956964}
+{"elapsed": 1.5327898, "phase": "exploration", "type": "progress", "wall_elapsed": 3.008104199951049}
+{"intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 3.2522171000018716}
+{"elapsed": 1.8810613, "phase": "compression", "type": "progress", "wall_elapsed": 3.3564340999582782}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 113029.62138869676, "utilization": 0.3720576589516847, "upper_bound": 5, "optimality_gap": 0.6, "errors": [], "checked_pairs": 17, "checker": "internal-shapely-f64"}, "telemetry": {"native_searches": 602, "partial": true, "portfolio": {"accepted_into_native_sample_pool": 217, "automatic_disable": false, "motifs": 2, "proposed": 10284}, "sample_evaluations": 163904, "sample_evaluations_per_second": 137233.87304811768, "sample_search_seconds": 1.1943407, "snapshot_elapsed": 1.5198966, "type": "telemetry"}, "wall_elapsed": 3.5318617000011727}

@@ -1,0 +1,15 @@
+{
+  "method": "B0",
+  "case": "albano",
+  "budget": 60,
+  "seed": 42,
+  "runtime": 59.83528470003512,
+  "hard_stop": true,
+  "peak_memory_bytes": 10076160,
+  "affinity": 0,
+  "engine_sha256": "6fff36e1634c6a23f99dc53f583253e87e8916ac9c2fd089a0e53466721d886c",
+  "strip_width": null,
+  "density": null,
+  "error": "No final native JSON within wall deadline",
+  "deadline_compliant": true
+}

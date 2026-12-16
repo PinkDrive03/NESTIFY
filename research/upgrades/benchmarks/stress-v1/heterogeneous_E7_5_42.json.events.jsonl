@@ -1,0 +1,10 @@
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 142778.8957724711, "utilization": 0.20678391237516056, "upper_bound": 4, "optimality_gap": 0.75, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.7940373999881558}
+{"phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 1.810473199991975}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 105557.7915449422, "utilization": 0.4135678247503211, "upper_bound": 4, "optimality_gap": 0.5, "errors": [], "checked_pairs": 25, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.843624799977988}
+{"phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 1.861530700000003}
+{"intermediate_valid": false, "iteration": 22, "loss": 6469.2177734375, "phase": "separation", "type": "progress", "wall_elapsed": 2.2970614999649115}
+{"elapsed": 1.0109718, "phase": "exploration", "type": "progress", "wall_elapsed": 2.4856063000042923}
+{"intermediate_valid": false, "iteration": 1, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 2.798494699993171}
+{"elapsed": 1.7027964, "phase": "compression", "type": "progress", "wall_elapsed": 3.1793344999896362}
+{"intermediate_valid": false, "iteration": 0, "loss": 533.5082397460938, "phase": "separation", "type": "progress", "wall_elapsed": 3.3043960999930277}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 105557.7915449422, "utilization": 0.4135678247503211, "upper_bound": 4, "optimality_gap": 0.5, "errors": [], "checked_pairs": 25, "checker": "internal-shapely-f64"}, "telemetry": {"native_searches": 295, "partial": true, "portfolio": {"accepted_into_native_sample_pool": 85, "automatic_disable": false, "motifs": 0, "proposed": 2316}, "sample_evaluations": 80182, "sample_evaluations_per_second": 136515.0872820078, "sample_search_seconds": 0.587349, "snapshot_elapsed": 0.9921176, "type": "telemetry"}, "wall_elapsed": 3.5179303999757394}

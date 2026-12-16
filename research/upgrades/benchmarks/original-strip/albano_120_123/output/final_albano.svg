@@ -1,0 +1,169 @@
+<svg viewBox="-553.7703 -298.90005 11104.945 5497.8" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g id="container_0">
+<path d="M0,0 L9997.404,0 L9997.404,4900 L0,4900 z" fill="#D3D3D3" stroke="black" stroke-width="24.990002"/>
+<title>container, bbox: [x_min: 0.000, y_min: 0.000, x_max: 9997.404, y_max: 4900.000]</title>
+</g>
+<g id="items">
+<defs>
+<g id="item_0_0">
+<path d="M0,86 L966,142 L1983,0 L2185,238 L2734,217 L3000,767 L2819,900 L2819,1360 L3000,1493 L2734,2043 L2185,2022 L1983,2260 L966,2118 L0,2174 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_0">
+<path d="M0,86 L966,142 L1983,0 L2185,238 L2734,217 L3000,767 L2819,900 L2819,1360 L3000,1493 L2734,2043 L2185,2022 L1983,2260 L966,2118 L0,2174 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_6">
+<path d="M56,73 L1066,143 L1891,0 L2186,288 L2573,241 L2676,926 L2594,1366 L0,1366 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_6">
+<path d="M56,73 L1066,143 L1891,0 L2186,288 L2573,241 L2676,926 L2594,1366 L0,1366 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_7">
+<path d="M0,0 L2499,0 L2705,387 L2622,934 L2148,967 L1920,1152 L1061,1059 L0,1125 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_7">
+<path d="M0,0 L2499,0 L2705,387 L2622,934 L2148,967 L1920,1152 L1061,1059 L0,1125 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_2">
+<path d="M0,173 L1761,0 L2183,650 L2183,1010 L1761,1660 L0,1487 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_2">
+<path d="M0,173 L1761,0 L2183,650 L2183,1010 L1761,1660 L0,1487 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_1">
+<path d="M0,0 L3034,0 L3034,261 L0,261 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_1">
+<path d="M0,0 L3034,0 L3034,261 L0,261 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_4">
+<path d="M0,0 L411,65 L800,0 L1189,65 L1600,0 L1500,368 L800,286 L100,368 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_4">
+<path d="M0,0 L411,65 L800,0 L1189,65 L1600,0 L1500,368 L800,286 L100,368 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_5">
+<path d="M0,0 L936,0 L936,659 L0,659 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_5">
+<path d="M0,0 L936,0 L936,659 L0,659 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="item_0_3">
+<path d="M74,0 L870,119 L1666,0 L1740,125 L870,305 L0,125 z" fill="#7A7A7A" fill-opacity="0.5" fill-rule="nonzero" stroke="black" stroke-width="12.495001"/>
+</g>
+<g id="cd_shape_0_3">
+<path d="M74,0 L870,119 L1666,0 L1740,125 L870,305 L0,125 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+</defs>
+<use href="#item_0_0" transform="translate(9997.327 2260.433), rotate(-180)">
+<title>item, id: 0, transf: [reflected: false, r: -180.000°, t: (9997.327, 2260.433)]</title>
+</use>
+<use href="#item_0_0" transform="translate(1.7982178 1952.4949), rotate(0)">
+<title>item, id: 0, transf: [reflected: false, r: 0.000°, t: (1.798, 1952.495)]</title>
+</use>
+<use href="#item_0_6" transform="translate(2989.5747 1639.3693), rotate(0)">
+<title>item, id: 6, transf: [reflected: false, r: 0.000°, t: (2989.575, 1639.369)]</title>
+</use>
+<use href="#item_0_6" transform="translate(7030.5425 1366.1104), rotate(-180)">
+<title>item, id: 6, transf: [reflected: false, r: -180.000°, t: (7030.542, 1366.110)]</title>
+</use>
+<use href="#item_0_7" transform="translate(3017.2493 3016.5273), rotate(0)">
+<title>item, id: 7, transf: [reflected: false, r: 0.000°, t: (3017.249, 3016.527)]</title>
+</use>
+<use href="#item_0_7" transform="translate(8124.575 4899.917), rotate(-180)">
+<title>item, id: 7, transf: [reflected: false, r: -180.000°, t: (8124.575, 4899.917)]</title>
+</use>
+<use href="#item_0_2" transform="translate(9997.374 3890.4912), rotate(-180)">
+<title>item, id: 2, transf: [reflected: false, r: -180.000°, t: (9997.374, 3890.491)]</title>
+</use>
+<use href="#item_0_2" transform="translate(2197.3284 1670.4167), rotate(-180)">
+<title>item, id: 2, transf: [reflected: false, r: -180.000°, t: (2197.328, 1670.417)]</title>
+</use>
+<use href="#item_0_2" transform="translate(7814.341 3761.7566), rotate(-180)">
+<title>item, id: 2, transf: [reflected: false, r: -180.000°, t: (7814.341, 3761.757)]</title>
+</use>
+<use href="#item_0_2" transform="translate(2203.085 0.5203247), rotate(0)">
+<title>item, id: 2, transf: [reflected: false, r: 0.000°, t: (2203.085, 0.520)]</title>
+</use>
+<use href="#item_0_1" transform="translate(3466.3333 4638.762), rotate(-180)">
+<title>item, id: 1, transf: [reflected: false, r: -180.000°, t: (3466.333, 4638.762)]</title>
+</use>
+<use href="#item_0_1" transform="translate(456.5791 4638.8286), rotate(0)">
+<title>item, id: 1, transf: [reflected: false, r: 0.000°, t: (456.579, 4638.829)]</title>
+</use>
+<use href="#item_0_4" transform="translate(1600.0366 2006.143), rotate(-180)">
+<title>item, id: 4, transf: [reflected: false, r: -180.000°, t: (1600.037, 2006.143)]</title>
+</use>
+<use href="#item_0_4" transform="translate(9997.362 4235.2813), rotate(-180)">
+<title>item, id: 4, transf: [reflected: false, r: -180.000°, t: (9997.362, 4235.281)]</title>
+</use>
+<use href="#item_0_4" transform="translate(1482.758 1574.2124), rotate(0)">
+<title>item, id: 4, transf: [reflected: false, r: 0.000°, t: (1482.758, 1574.212)]</title>
+</use>
+<use href="#item_0_4" transform="translate(7224.6426 2124.702), rotate(-180)">
+<title>item, id: 4, transf: [reflected: false, r: -180.000°, t: (7224.643, 2124.702)]</title>
+</use>
+<use href="#item_0_5" transform="translate(9997.191 4895.858), rotate(-180)">
+<title>item, id: 5, transf: [reflected: false, r: -180.000°, t: (9997.191, 4895.858)]</title>
+</use>
+<use href="#item_0_5" transform="translate(9060.901 4894.4917), rotate(-180)">
+<title>item, id: 5, transf: [reflected: false, r: -180.000°, t: (9060.901, 4894.492)]</title>
+</use>
+<use href="#item_0_5" transform="translate(4483.403 4234.0874), rotate(0)">
+<title>item, id: 5, transf: [reflected: false, r: 0.000°, t: (4483.403, 4234.087)]</title>
+</use>
+<use href="#item_0_5" transform="translate(4482.968 4778.3496), rotate(-180)">
+<title>item, id: 5, transf: [reflected: false, r: -180.000°, t: (4482.968, 4778.350)]</title>
+</use>
+<use href="#item_0_3" transform="translate(4311.1587 1372.4014), rotate(0)">
+<title>item, id: 3, transf: [reflected: false, r: 0.000°, t: (4311.159, 1372.401)]</title>
+</use>
+<use href="#item_0_3" transform="translate(1801.6686 4377.684), rotate(-180)">
+<title>item, id: 3, transf: [reflected: false, r: -180.000°, t: (1801.669, 4377.684)]</title>
+</use>
+<use href="#item_0_3" transform="translate(7070.037 1771.7405), rotate(-180)">
+<title>item, id: 3, transf: [reflected: false, r: -180.000°, t: (7070.037, 1771.740)]</title>
+</use>
+<use href="#item_0_3" transform="translate(3545.4053 4376.9575), rotate(-180)">
+<title>item, id: 3, transf: [reflected: false, r: -180.000°, t: (3545.405, 4376.958)]</title>
+</use>
+</g>
+<g id="quality_zones"/>
+<g id="optionals">
+<g id="highlight_cd_shapes">
+<use href="#cd_shape_0_0" transform="translate(9997.327 2260.433), rotate(-180)"/>
+<use href="#cd_shape_0_0" transform="translate(1.7982178 1952.4949), rotate(0)"/>
+<use href="#cd_shape_0_6" transform="translate(2989.5747 1639.3693), rotate(0)"/>
+<use href="#cd_shape_0_6" transform="translate(7030.5425 1366.1104), rotate(-180)"/>
+<use href="#cd_shape_0_7" transform="translate(3017.2493 3016.5273), rotate(0)"/>
+<use href="#cd_shape_0_7" transform="translate(8124.575 4899.917), rotate(-180)"/>
+<use href="#cd_shape_0_2" transform="translate(9997.374 3890.4912), rotate(-180)"/>
+<use href="#cd_shape_0_2" transform="translate(2197.3284 1670.4167), rotate(-180)"/>
+<use href="#cd_shape_0_2" transform="translate(7814.341 3761.7566), rotate(-180)"/>
+<use href="#cd_shape_0_2" transform="translate(2203.085 0.5203247), rotate(0)"/>
+<use href="#cd_shape_0_1" transform="translate(3466.3333 4638.762), rotate(-180)"/>
+<use href="#cd_shape_0_1" transform="translate(456.5791 4638.8286), rotate(0)"/>
+<use href="#cd_shape_0_4" transform="translate(1600.0366 2006.143), rotate(-180)"/>
+<use href="#cd_shape_0_4" transform="translate(9997.362 4235.2813), rotate(-180)"/>
+<use href="#cd_shape_0_4" transform="translate(1482.758 1574.2124), rotate(0)"/>
+<use href="#cd_shape_0_4" transform="translate(7224.6426 2124.702), rotate(-180)"/>
+<use href="#cd_shape_0_5" transform="translate(9997.191 4895.858), rotate(-180)"/>
+<use href="#cd_shape_0_5" transform="translate(9060.901 4894.4917), rotate(-180)"/>
+<use href="#cd_shape_0_5" transform="translate(4483.403 4234.0874), rotate(0)"/>
+<use href="#cd_shape_0_5" transform="translate(4482.968 4778.3496), rotate(-180)"/>
+<use href="#cd_shape_0_3" transform="translate(4311.1587 1372.4014), rotate(0)"/>
+<use href="#cd_shape_0_3" transform="translate(1801.6686 4377.684), rotate(-180)"/>
+<use href="#cd_shape_0_3" transform="translate(7070.037 1771.7405), rotate(-180)"/>
+<use href="#cd_shape_0_3" transform="translate(3545.4053 4376.9575), rotate(-180)"/>
+<path d="M0,0 L9997.404,0 L9997.404,4900 L0,4900 z" fill="none" stroke="black" stroke-dasharray="12.495001 24.990002" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3" stroke-width="6.2475004"/>
+</g>
+<g id="surrogates">
+<defs/>
+</g>
+<g id="collision_lines"/>
+</g>
+<text font-family="monospace" font-size="122.5" font-weight="500" x="0" y="-61.25">
+h: 4900.000 | w: 9997.404 | d: 87.077% | final_albano
+</text>
+</g>
+</svg>

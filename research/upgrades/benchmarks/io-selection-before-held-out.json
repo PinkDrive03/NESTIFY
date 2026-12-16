@@ -1,0 +1,57 @@
+{
+  "selected": null,
+  "criteria": {
+    "IO0": {
+      "eligible": false,
+      "total_set_delta": 25,
+      "stages": {
+        "development": {
+          "pairs": 20,
+          "mean_set_delta": -0.05,
+          "worst_set_delta": -1,
+          "reliable": true
+        },
+        "validation": {
+          "pairs": 10,
+          "mean_set_delta": 0.4,
+          "worst_set_delta": 0,
+          "reliable": true
+        },
+        "stress": {
+          "pairs": 40,
+          "mean_set_delta": 0.55,
+          "worst_set_delta": -3,
+          "reliable": true
+        }
+      }
+    },
+    "IO1": {
+      "eligible": false,
+      "total_set_delta": 28,
+      "stages": {
+        "development": {
+          "pairs": 20,
+          "mean_set_delta": 0,
+          "worst_set_delta": -1,
+          "reliable": true
+        },
+        "validation": {
+          "pairs": 10,
+          "mean_set_delta": 0.6,
+          "worst_set_delta": 0,
+          "reliable": true
+        },
+        "stress": {
+          "pairs": 40,
+          "mean_set_delta": 0.55,
+          "worst_set_delta": -3,
+          "reliable": true
+        }
+      }
+    }
+  },
+  "locked_before_held_out": true,
+  "utc": "2026-12-06T08:48:44.958569+00:00",
+  "held_out_used": false,
+  "tie_policy": "IO0 is simpler if total quality ties"
+}

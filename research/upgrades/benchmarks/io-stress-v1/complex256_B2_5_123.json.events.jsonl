@@ -1,0 +1,1 @@
+{"type": "done", "metrics": {"valid": true, "complete_sets": 0, "waste_area": 180000.0, "utilization": 0.0, "upper_bound": 19, "optimality_gap": 1.0, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 3.54726020002272}

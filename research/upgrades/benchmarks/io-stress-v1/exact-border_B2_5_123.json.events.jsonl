@@ -1,0 +1,3 @@
+{"elapsed": 0.0072348, "phase": "exploration", "target_sets": 1, "type": "progress", "wall_elapsed": 0.8585781999863684}
+{"elapsed": 0.007313, "phase": "complete", "search_sets": 0, "type": "progress", "upper_bound": 1, "wall_elapsed": 0.8587514000246301}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 0, "waste_area": 10000.0, "utilization": 0.0, "upper_bound": 1, "optimality_gap": 1.0, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 0.8773746999795549}

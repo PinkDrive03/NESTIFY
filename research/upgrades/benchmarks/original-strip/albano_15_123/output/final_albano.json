@@ -1,0 +1,674 @@
+{
+  "name": "albano",
+  "min_item_separation": 0.0,
+  "items": [
+    {
+      "id": 0,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            0.0,
+            86.0
+          ],
+          [
+            966.0,
+            142.0
+          ],
+          [
+            1983.0,
+            0.0
+          ],
+          [
+            2185.0,
+            238.0
+          ],
+          [
+            2734.0,
+            217.0
+          ],
+          [
+            3000.0,
+            767.0
+          ],
+          [
+            2819.0,
+            900.0
+          ],
+          [
+            2819.0,
+            1360.0
+          ],
+          [
+            3000.0,
+            1493.0
+          ],
+          [
+            2734.0,
+            2043.0
+          ],
+          [
+            2185.0,
+            2022.0
+          ],
+          [
+            1983.0,
+            2260.0
+          ],
+          [
+            966.0,
+            2118.0
+          ],
+          [
+            0.0,
+            2174.0
+          ],
+          [
+            0.0,
+            86.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 2
+    },
+    {
+      "id": 1,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            3034.0,
+            0.0
+          ],
+          [
+            3034.0,
+            261.0
+          ],
+          [
+            0.0,
+            261.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 2
+    },
+    {
+      "id": 2,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            0.0,
+            173.0
+          ],
+          [
+            1761.0,
+            0.0
+          ],
+          [
+            2183.0,
+            650.0
+          ],
+          [
+            2183.0,
+            1010.0
+          ],
+          [
+            1761.0,
+            1660.0
+          ],
+          [
+            0.0,
+            1487.0
+          ],
+          [
+            0.0,
+            173.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 4
+    },
+    {
+      "id": 3,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            74.0,
+            0.0
+          ],
+          [
+            870.0,
+            119.0
+          ],
+          [
+            1666.0,
+            0.0
+          ],
+          [
+            1740.0,
+            125.0
+          ],
+          [
+            870.0,
+            305.0
+          ],
+          [
+            0.0,
+            125.0
+          ],
+          [
+            74.0,
+            0.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 4
+    },
+    {
+      "id": 4,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            411.0,
+            65.0
+          ],
+          [
+            800.0,
+            0.0
+          ],
+          [
+            1189.0,
+            65.0
+          ],
+          [
+            1600.0,
+            0.0
+          ],
+          [
+            1500.0,
+            368.0
+          ],
+          [
+            800.0,
+            286.0
+          ],
+          [
+            100.0,
+            368.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 4
+    },
+    {
+      "id": 5,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            936.0,
+            0.0
+          ],
+          [
+            936.0,
+            659.0
+          ],
+          [
+            0.0,
+            659.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 4
+    },
+    {
+      "id": 6,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            56.0,
+            73.0
+          ],
+          [
+            1066.0,
+            143.0
+          ],
+          [
+            1891.0,
+            0.0
+          ],
+          [
+            2186.0,
+            288.0
+          ],
+          [
+            2573.0,
+            241.0
+          ],
+          [
+            2676.0,
+            926.0
+          ],
+          [
+            2594.0,
+            1366.0
+          ],
+          [
+            0.0,
+            1366.0
+          ],
+          [
+            56.0,
+            73.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 2
+    },
+    {
+      "id": 7,
+      "orientation": {
+        "rotation": {
+          "mode": "discrete",
+          "angles": [
+            0.0,
+            180.0
+          ]
+        }
+      },
+      "shape": {
+        "type": "simple_polygon",
+        "data": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2499.0,
+            0.0
+          ],
+          [
+            2705.0,
+            387.0
+          ],
+          [
+            2622.0,
+            934.0
+          ],
+          [
+            2148.0,
+            967.0
+          ],
+          [
+            1920.0,
+            1152.0
+          ],
+          [
+            1061.0,
+            1059.0
+          ],
+          [
+            0.0,
+            1125.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "min_quality": null,
+      "demand": 2
+    }
+  ],
+  "strip_height": 4900.0,
+  "solution": {
+    "strip_width": 9923.653,
+    "layout": {
+      "container_id": 0,
+      "placed_items": [
+        {
+          "item_id": 0,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              5064.762,
+              3662.4155
+            ]
+          }
+        },
+        {
+          "item_id": 0,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              5066.7715,
+              925.1887
+            ]
+          }
+        },
+        {
+          "item_id": 6,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              2210.088,
+              3533.8481
+            ]
+          }
+        },
+        {
+          "item_id": 6,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              9923.592,
+              1366.2812
+            ]
+          }
+        },
+        {
+          "item_id": 7,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              2202.5022,
+              304.12872
+            ]
+          }
+        },
+        {
+          "item_id": 7,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              7733.881,
+              4269.459
+            ]
+          }
+        },
+        {
+          "item_id": 2,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              9919.468,
+              4240.7686
+            ]
+          }
+        },
+        {
+          "item_id": 2,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              2202.965,
+              4899.3447
+            ]
+          }
+        },
+        {
+          "item_id": 2,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              1.1865234,
+              41.82379
+            ]
+          }
+        },
+        {
+          "item_id": 2,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              0.27734375,
+              1702.4536
+            ]
+          }
+        },
+        {
+          "item_id": 1,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              4988.7607,
+              4270.2515
+            ]
+          }
+        },
+        {
+          "item_id": 1,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              2001.7104,
+              30.297394
+            ]
+          }
+        },
+        {
+          "item_id": 4,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              9570.027,
+              2266.6274
+            ]
+          }
+        },
+        {
+          "item_id": 4,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              8025.0557,
+              4899.859
+            ]
+          }
+        },
+        {
+          "item_id": 4,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              8312.817,
+              2236.5913
+            ]
+          }
+        },
+        {
+          "item_id": 4,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              4908.998,
+              4531.423
+            ]
+          }
+        },
+        {
+          "item_id": 5,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              8987.333,
+              4159.773
+            ]
+          }
+        },
+        {
+          "item_id": 5,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              8051.3203,
+              4240.922
+            ]
+          }
+        },
+        {
+          "item_id": 5,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              7245.021,
+              923.0385
+            ]
+          }
+        },
+        {
+          "item_id": 5,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              4908.078,
+              346.25116
+            ]
+          }
+        },
+        {
+          "item_id": 3,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              9854.397,
+              1725.4924
+            ]
+          }
+        },
+        {
+          "item_id": 3,
+          "transformation": {
+            "rotation": 0.0,
+            "translation": [
+              5058.8115,
+              18.6445
+            ]
+          }
+        },
+        {
+          "item_id": 3,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              9841.599,
+              1536.5259
+            ]
+          }
+        },
+        {
+          "item_id": 3,
+          "transformation": {
+            "rotation": -180.0,
+            "translation": [
+              9879.633,
+              1915.3785
+            ]
+          }
+        }
+      ],
+      "density": 0.8772443
+    },
+    "density": 0.8772443,
+    "run_time_sec": 11
+  }
+}

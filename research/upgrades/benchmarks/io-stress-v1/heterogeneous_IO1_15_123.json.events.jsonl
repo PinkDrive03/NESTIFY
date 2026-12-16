@@ -1,0 +1,41 @@
+{"type": "configuration", "ablation": "IO1", "native_flags": "snapshot", "prepared_validation": false, "nonblocking_native_incumbent": true, "external_archive_gate": "serialized-original-f64"}
+{"phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 0.8849702999577858}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 142778.8957724711, "utilization": 0.20678391237516056, "upper_bound": 4, "optimality_gap": 0.75, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 0.8888656999915838}
+{"phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 0.9051218999666162}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 105557.7915449422, "utilization": 0.4135678247503211, "upper_bound": 4, "optimality_gap": 0.5, "errors": [], "checked_pairs": 24, "checker": "internal-shapely-f64"}, "wall_elapsed": 0.9117558999569155}
+{"phase": "exploration", "target_sets": 4, "type": "progress", "wall_elapsed": 1.2045233999961056}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 3, "waste_area": 68336.6873174133, "utilization": 0.6203517371254816, "upper_bound": 4, "optimality_gap": 0.25, "errors": [], "checked_pairs": 74, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.211912399972789}
+{"intermediate_valid": false, "iteration": 6, "loss": 59008.65625, "phase": "separation", "type": "progress", "wall_elapsed": 1.4210169999860227}
+{"elapsed": 1.0836854, "phase": "exploration", "type": "progress", "wall_elapsed": 1.8433825999964029}
+{"intermediate_valid": false, "iteration": 12, "loss": 533.5408935546875, "phase": "separation", "type": "progress", "wall_elapsed": 1.9387157000019215}
+{"intermediate_valid": false, "iteration": 3, "loss": 621.8809814453125, "phase": "separation", "type": "progress", "wall_elapsed": 2.4217218999983743}
+{"intermediate_valid": false, "iteration": 105, "loss": 434.7030029296875, "phase": "separation", "type": "progress", "wall_elapsed": 2.923391999967862}
+{"elapsed": 2.254363, "phase": "compression", "type": "progress", "wall_elapsed": 3.016775299969595}
+{"intermediate_valid": false, "iteration": 62, "loss": 623.9297485351562, "phase": "separation", "type": "progress", "wall_elapsed": 3.4241797999711707}
+{"phase": "exploration", "target_sets": 4, "type": "progress", "wall_elapsed": 3.661613399977796}
+{"intermediate_valid": false, "iteration": 7, "loss": 62218.93359375, "phase": "separation", "type": "progress", "wall_elapsed": 3.9614183999947272}
+{"intermediate_valid": false, "iteration": 20, "loss": 61546.28515625, "phase": "separation", "type": "progress", "wall_elapsed": 4.4547573999734595}
+{"elapsed": 4.1079824, "phase": "exploration", "type": "progress", "wall_elapsed": 4.8677728999755345}
+{"intermediate_valid": false, "iteration": 30, "loss": 678.8387451171875, "phase": "separation", "type": "progress", "wall_elapsed": 4.973043599980883}
+{"intermediate_valid": false, "iteration": 106, "loss": 678.8387451171875, "phase": "separation", "type": "progress", "wall_elapsed": 5.484091299993452}
+{"intermediate_valid": false, "iteration": 171, "loss": 678.8387451171875, "phase": "separation", "type": "progress", "wall_elapsed": 5.996651399997063}
+{"elapsed": 5.4817815, "phase": "compression", "type": "progress", "wall_elapsed": 6.244331799971405}
+{"intermediate_valid": false, "iteration": 54, "loss": 270.0899658203125, "phase": "separation", "type": "progress", "wall_elapsed": 6.47764959995402}
+{"intermediate_valid": false, "iteration": 27, "loss": 386.41375732421875, "phase": "separation", "type": "progress", "wall_elapsed": 6.985823999973945}
+{"phase": "exploration", "target_sets": 4, "type": "progress", "wall_elapsed": 6.985909899987746}
+{"intermediate_valid": false, "iteration": 14, "loss": 62947.65234375, "phase": "separation", "type": "progress", "wall_elapsed": 7.504729299980681}
+{"intermediate_valid": false, "iteration": 27, "loss": 62947.65234375, "phase": "separation", "type": "progress", "wall_elapsed": 8.015339299978223}
+{"intermediate_valid": false, "iteration": 41, "loss": 61615.43359375, "phase": "separation", "type": "progress", "wall_elapsed": 8.544173199974466}
+{"elapsed": 8.0595971, "phase": "exploration", "type": "progress", "wall_elapsed": 8.819341700000223}
+{"intermediate_valid": false, "iteration": 62, "loss": 404.7522888183594, "phase": "separation", "type": "progress", "wall_elapsed": 9.054272299981676}
+{"intermediate_valid": false, "iteration": 121, "loss": 404.7522888183594, "phase": "separation", "type": "progress", "wall_elapsed": 9.576936899975408}
+{"intermediate_valid": false, "iteration": 184, "loss": 404.7522888183594, "phase": "separation", "type": "progress", "wall_elapsed": 10.101905199990142}
+{"elapsed": 9.6331608, "phase": "compression", "type": "progress", "wall_elapsed": 10.395579000003636}
+{"intermediate_valid": false, "iteration": 30, "loss": 657.8230590820312, "phase": "separation", "type": "progress", "wall_elapsed": 10.581805099966004}
+{"intermediate_valid": false, "iteration": 95, "loss": 657.8230590820312, "phase": "separation", "type": "progress", "wall_elapsed": 11.099601699970663}
+{"phase": "exploration", "target_sets": 4, "type": "progress", "wall_elapsed": 11.240152499987744}
+{"intermediate_valid": false, "iteration": 10, "loss": 60851.66796875, "phase": "separation", "type": "progress", "wall_elapsed": 11.62543979997281}
+{"intermediate_valid": false, "iteration": 23, "loss": 60851.66796875, "phase": "separation", "type": "progress", "wall_elapsed": 12.158915799984243}
+{"intermediate_valid": false, "iteration": 37, "loss": 60851.66796875, "phase": "separation", "type": "progress", "wall_elapsed": 12.672963999968488}
+{"intermediate_valid": false, "iteration": 50, "loss": 60851.66796875, "phase": "separation", "type": "progress", "wall_elapsed": 13.194481799961068}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 3, "waste_area": 68336.6873174133, "utilization": 0.6203517371254816, "upper_bound": 4, "optimality_gap": 0.25, "errors": [], "checked_pairs": 74, "checker": "internal-shapely-f64"}, "telemetry": {"native_searches": 9030, "partial": true, "portfolio": {"accepted_into_native_sample_pool": 0, "automatic_disable": false, "motifs": 0, "proposed": 0}, "sample_evaluations": 2439400, "sample_evaluations_per_second": 329227.8509648654, "sample_search_seconds": 7.4094582, "snapshot_elapsed": 8.0581421, "type": "telemetry"}, "wall_elapsed": 13.545028599968646}

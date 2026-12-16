@@ -1,0 +1,13 @@
+{"type": "configuration", "ablation": "IO1", "native_flags": "snapshot", "prepared_validation": false, "nonblocking_native_incumbent": true, "external_archive_gate": "serialized-original-f64"}
+{"phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 1.0648418999626301}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 146514.8106943484, "utilization": 0.18602882947584234, "upper_bound": 5, "optimality_gap": 0.8, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.0694975999649614}
+{"phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 1.0881589999771677}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 113029.62138869676, "utilization": 0.3720576589516847, "upper_bound": 5, "optimality_gap": 0.6, "errors": [], "checked_pairs": 21, "checker": "internal-shapely-f64"}, "wall_elapsed": 1.0964572000084445}
+{"intermediate_valid": false, "iteration": 27, "loss": 5640.6796875, "phase": "separation", "type": "progress", "wall_elapsed": 1.5608881000080146}
+{"elapsed": 0.7468629, "phase": "exploration", "type": "progress", "wall_elapsed": 1.7056135999737307}
+{"intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 2.092899999988731}
+{"intermediate_valid": false, "iteration": 1, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 2.5632158999796957}
+{"elapsed": 1.9212444, "phase": "compression", "type": "progress", "wall_elapsed": 2.8830091999843717}
+{"intermediate_valid": false, "iteration": 30, "loss": 393.1211853027344, "phase": "separation", "type": "progress", "wall_elapsed": 3.0638625000137836}
+{"phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 3.518276099988725}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 2, "waste_area": 113029.62138869676, "utilization": 0.3720576589516847, "upper_bound": 5, "optimality_gap": 0.6, "errors": [], "checked_pairs": 21, "checker": "internal-shapely-f64"}, "telemetry": {"native_searches": 626, "partial": true, "portfolio": {"accepted_into_native_sample_pool": 0, "automatic_disable": false, "motifs": 0, "proposed": 0}, "sample_evaluations": 161578, "sample_evaluations_per_second": 285797.3177029026, "sample_search_seconds": 0.5653587, "snapshot_elapsed": 0.7453896, "type": "telemetry"}, "wall_elapsed": 3.549135799985379}

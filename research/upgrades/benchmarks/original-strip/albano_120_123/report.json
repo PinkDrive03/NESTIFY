@@ -1,0 +1,19 @@
+{
+  "method": "B0",
+  "case": "albano",
+  "budget": 120,
+  "seed": 123,
+  "runtime": 118.68907790002413,
+  "hard_stop": false,
+  "peak_memory_bytes": 9961472,
+  "affinity": 2,
+  "engine_sha256": "6fff36e1634c6a23f99dc53f583253e87e8916ac9c2fd089a0e53466721d886c",
+  "quantity_correct": true,
+  "max_boundary_violation": 0.0,
+  "max_overlap_area": 0.0,
+  "checker": "strip-original-f64-diagnostic",
+  "official_checker": false,
+  "strip_width": 9997.404,
+  "density": 0.87077284,
+  "deadline_compliant": true
+}

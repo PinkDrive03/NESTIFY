@@ -1,0 +1,16 @@
+{
+  "seed": 20261206,
+  "files": [
+    "exact-border",
+    "circle-border",
+    "circle-fabric-line",
+    "exact-clearance",
+    "mixed-cavity",
+    "thin-offset",
+    "repeat",
+    "heterogeneous",
+    "complex256",
+    "demand-skew"
+  ],
+  "purpose": "geometry stress, independent of official held-out data"
+}

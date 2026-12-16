@@ -1,0 +1,29 @@
+{
+  "python_test_report": "tests-release.xml",
+  "rust_test_report": "rust-tests-release.txt",
+  "python_tests": 46,
+  "rust_tests": 4,
+  "benchmarks": 1192,
+  "exported_IU_stress_JSONs_revalidated": 1162,
+  "strict_primary_runs": 130,
+  "strict_primary_invalid": 0,
+  "strict_primary_late": 0,
+  "strict_primary_worker_errors": 0,
+  "frontend_source_unchanged": {
+    "frontend/src/main.tsx": true,
+    "frontend/src/style.css": true
+  },
+  "original_precontest_archive_unchanged": true,
+  "baseline_integrity_ok": true,
+  "operational_source_changes": [
+    "solver.py",
+    "dam_solver.py",
+    "ablation_solver.py",
+    "sa_sparrow/runner.py",
+    "sa_sparrow/upgrade_worker.py"
+  ],
+  "cli_release": "cli-release.json",
+  "web_release": "web-release.json",
+  "public_web_worker": "web-checker-release-default.json",
+  "official_submission_checker": false
+}

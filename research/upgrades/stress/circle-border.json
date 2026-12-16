@@ -1,0 +1,11 @@
+{
+  "L": 100,
+  "W": 100,
+  "pieces": [
+    {
+      "id": "disc",
+      "quantity": 1,
+      "radius": 50
+    }
+  ]
+}

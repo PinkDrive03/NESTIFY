@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-06",
+  "tests": {
+    "count": 20,
+    "passed": 20,
+    "warning": "Starlette TestClient deprecates httpx in favor of httpx2",
+    "junit": "research/tests.xml"
+  },
+  "frontend_build": {
+    "typescript": "passed",
+    "vite_production": "passed"
+  },
+  "geometry_cases": [
+    "polygon rigidity",
+    "reflection",
+    "scaling",
+    "vertex count/order",
+    "boundary contact",
+    "clearance at 1mm and epsilon",
+    "circle-circle",
+    "circle-polygon",
+    "concave cavity",
+    "nonfinite coordinates",
+    "impossible shape"
+  ],
+  "cli": {
+    "default_python_invocation": "passed, local venv auto-selection",
+    "offline_core": "No network APIs in solve path; offline replay test still separate from network isolation enforcement",
+    "circle_concave_example_complete_sets": 14,
+    "bbox_example_complete_sets": 11,
+    "impossible_complete_sets": 0,
+    "default_120_second_run": {
+      "wall_seconds": 115.0670457,
+      "exit_code": 0,
+      "default_time_limit": 120,
+      "python_network_guard": true,
+      "metrics": {
+        "valid": true,
+        "complete_sets": 24,
+        "waste_area": 2407038.369156,
+        "utilization": 0.732551292316,
+        "upper_bound": 32,
+        "optimality_gap": 0.25,
+        "errors": [],
+        "checked_pairs": 1232,
+        "checker": "internal-shapely-f64",
+        "runtime": 113.00646390003385,
+        "validation_seconds": 6.200782399973832,
+        "method": "M4",
+        "seed": 42,
+        "time_limit": 119.0,
+        "stopped": false,
+        "deadline_reached": true,
+        "engine_error": null,
+        "official_checker": false
+      },
+      "cli_wall_seconds": 114.37375359999714,
+      "watchdog_stopped": false
+    }
+  },
+  "web": {
+    "url": "http://127.0.0.1:8765",
+    "http_status": 200,
+    "run_complete": {
+      "dataset": "set_000286.json",
+      "time_limit": 6,
+      "sets": 16
+    },
+    "stop_kept_sets": 23,
+    "export_json_download": "passed and independently validated",
+    "set_color": "passed",
+    "zoom_reset": "passed",
+    "console_errors_observed": 0,
+    "import_api": "passed",
+    "browser_file_import": "not fully verified: extension file URL access disabled",
+    "default_run_port": 8765,
+    "download_validation_sets": 16,
+    "stop_metrics_source": "runs/*/report.json",
+    "completed_job": "01630be58c38439987e09f3d839e7f06",
+    "stopped_job": "8118dbed5ec9400ea51495d0066f49b6",
+    "benchmark_ui_rows": 48,
+    "benchmark_csv_download_rows": 48,
+    "industrial_estimate": {
+      "dataset": "set_000286.json",
+      "baseline": "M1",
+      "seed": 123,
+      "time_limit": 10,
+      "baseline_sets": 19,
+      "M4_sets": 21,
+      "demand_sets": 1000,
+      "sheets_before": 53,
+      "sheets_after": 48,
+      "saved_m2": 45,
+      "unit_price_vnd_per_m2": 80000,
+      "estimated_saving_vnd": 3600000,
+      "classification": "scenario estimate, not measured industrial saving"
+    }
+  },
+  "checker": {
+    "internal": "Shapely f64 / analytic circle",
+    "web_worker_sample": "research/web-checker-sample.json",
+    "official_submission_checker": false
+  },
+  "packages": {
+    "shapely": "2.2.0",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pytest": "9.2.0",
+    "httpx": "0.29.0",
+    "packingsolver": "0.1.1411",
+    "psutil": "7.2.2"
+  }
+}

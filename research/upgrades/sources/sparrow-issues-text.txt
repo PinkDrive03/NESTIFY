@@ -1,0 +1,1931 @@
+193 Sample reflected poses when an item allows reflection
+jagua-rs models reflection (`reflection_axes`, `AllowedOrientations::rotations_after_reflection`, `DTransformation::reflected`), but sparrow only samples the unreflected rotations, so a reflection axis currently has no effect on the result (#157). This makes the optimizer explore the reflected poses as well:
+
+- `allowed_poses()` lists the allowed (reflected, rotation) poses of an item, unreflected ones first; the sampler and the strip width lower bound both use it;
+- `UniformBBoxSampler` builds one entry per allowed pose and samples reflected poses like upright ones;
+- `convert_sample_to_closest_feasible` keeps the reflection bit when the item allows it and maps the rotation onto the rotations allowed after reflection;
+- coordinate descent carries the bit, and `dtransfs_are_similar` never treats a reflected and an upright sample as similar;
+- the strip width lower bound takes the minimum over reflected poses too, so it stays a valid lower bound.
+
+Items without a reflection axis get exactly the same sampler entries as before (same order and length), so their runs are unchanged.
+
+The `swim_reflections` integration test runs the full optimization with a reflection axis on every item. It checks that every final pose is allowed and that some items end up reflected, and that none do without the axis.
+
+192 Feature request: anchor/bias placements to a sheet corner or edge (sparse layouts currently float near the middle)
+Summary
+There is currently no way to tell the engine where on the sheet a layout should sit.
+With a sheet much larger than the job, parts are placed somewhere near the bottom /
+middle of the sheet and are not aligned to any corner or edge. Screenshot-wise this
+looks like "the nesting ignored the sheet" even though the layout is perfectly valid.
+I dug through the request schema to check whether an option already exists — as far as
+I can tell it does not (details below). Would you consider adding a placement
+anchor/bias?
+Environment
+Engine: nestbolt_wasm built from main around 2026-11-16 (workspace version still
+0.2.0-alpha.1), wasm-bindgen glue, called from a browser Worker.
+API entry point used: nest(library_json, request_json, seconds, seed, repeatable, live_interval_s, progress)
+Also relevant: export_sheet(library_json, request_json, layout_json, sheet_id, "svg" | "dxf" | "lbrn2", sheet_outline)
+rustc fingerprint in the wasm: 48a229ceaefd4985c50990b14116b6d856af0985
+Note: I'm on a build from ~Nov 16; happy to re-test against current main if the
+schema changed since.
+No existing option (schema evidence)
+The engine rejects unknown fields with a precise expected one of ... list, so the
+full request surface can be enumerated. It is exactly:
+root:     name, quick_start, parts, sheets, spacing_mm, common_line, lead_in,
+          edge_spacing_mm, mode
+parts[]:  id, quantity, rotations, allow_mirror, priority
+sheets[]: id, from_import, width_mm, height_mm, count, margins_mm,
+          defects_mm, outline_mm, outline_tolerance_mm
+margins:  left, right, bottom, top
+
+There is no anchor, gravity, prefer, bias, align or similar field, and
+mode (all / fill_area / fill_priority) only selects which solution ranks
+best — it does not affect the position of a solution on the sheet.
+Reproduction
+Two simple rectangles, one big sheet, plenty of free space:
+// library
+import_files(JSON.stringify([
+  { name: "part-0.svg", text: '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,0 L100,100 L0,100 Z"/></svg>' },
+  { name: "part-1.svg", text: '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60"><path d="M0,0 L80,0 L80,60 L0,60 Z"/></svg>' },
+]), 0, 1.0);
+
+// request
+{
+  "parts": [
+    { "id": "part-0-1", "quantity": 1, "rotations": { "kind": "list", "degrees": [0, 90, 180, 270] }, "allow_mirror": false },
+    { "id": "part-1-1", "quantity": 1, "rotations": { "kind": "list", "degrees": [0, 90, 180, 270] }, "allow_mirror": false }
+  ],
+  "sheets": [{
+    "id": "sheet-0",
+    "width_mm": 1000, "height_mm": 1000, "count": 1,
+    "margins_mm": { "left": 10, "right": 10, "bottom": 10, "top": 10 }
+  }],
+  "spacing_mm": 2,
+  "edge_spacing_mm": 0,
+  "mode": "all"
+}
+
+nest(..., seconds = 1, seed = 1, repeatable = false) returns:
+part-0-1  translation ≈ [989.85, 110.02]  rotation 270°
+part-1-1  translation ≈ [887.83,  10.17]  rotation 180°
+
+So on a 1000 × 1000 sheet the job ends up hugging the right edge but sits ~110 mm
+away from the bottom — i.e. it is not anchored to a corner, it is wherever the
+search happened to leave it. With a single 100 × 100 part on a 400 × 300 sheet the
+translation came out as [289.97, 110.0], which is a 100 mm-tall part sitting
+vertically centred in a 280 mm usable height: nothing like a corner alignment.
+Different seeds move the cluster around in the same "floating" band, so this is not a
+deterministic corner bias that could be compensated for on the consumer side.
+What I would like
+An optional, opt-in placement preference on the request (default = current behaviour),
+something like:
+{
+  "placement_anchor": "bottom-left"   // none | bottom-left | bottom-right | top-left | top-right | center
+}
+
+Semantics I would expect (please pick whatever fits your model best):
+It is a tie-breaker, not a new hard constraint: area/sheet-count optimality must
+not regress just to satisfy the anchor. Among solutions of equivalent quality, prefer
+the one whose occupied bounding box hugs the requested edge/corner.
+Per-sheet, applied after the packing is fixed: a rigid translation of the whole
+placed set inside the margins is enough — layout.placements / export_sheet
+output should all agree, and validate must still pass.
+Multi-sheet jobs: each sheet is anchored independently (or anchored per
+sheets[] entry, which would also allow different corners for different stock).
+Exposed in the same way for CLI / MCP / wasm, and documented in the request schema.
+A cheaper variant that would already solve my case: a boolean/enum that only affects
+where the first sheet's cluster is translated to, since I can do the rest myself.
+Why not just post-process on my side
+I can translate the exported layout myself (that is what I do today as a workaround),
+but doing it in the engine would be better because:
+export_sheet bakes coordinates; translating afterwards means we have to patch three
+separate coordinate spaces (cut paths, artwork/bitmap overlay, per-part transforms) and
+keep them in sync — error prone.
+Any consumer of nest (CLI, MCP, other UIs) gets the same behaviour for free.
+The engine already knows the margins/edge_spacing and the true occupied bounds, so it
+can do it exactly instead of approximately.
+Extra context (not a bug report)
+Packing quality itself is fine, and common_line / lead_in / quick_start all work
+as documented.
+This is on SVG parts imported via import_files; stock is a plain rectangle from
+sheets[], no outline/remnant.
+If this is already possible through some combination of fields I missed, please point
+me at it — I would rather use the supported path than patch around it.
+Thanks for the engine, it is genuinely fast and the deterministic seed/repeatable
+option is a big win.
+
+191 Update jiff requirement from 0.2 to 1.0
+Updates the requirements on [jiff](https://github.com/BurntSushi/jiff) to permit the latest version.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a href="https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md">jiff's changelog</a>.</em></p>
+<blockquote>
+<h1>1.0.1 (2026-11-17)</h1>
+<p>Bug fixes:</p>
+<ul>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/713">#713</a>:
+<code>%Z</code> in <code>Timestamp::strftime</code> should format as <code>UTC</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/714">#714</a>:
+Parsing a timestamp could produce an out of bounds value.</li>
+</ul>
+<h1>1.0.0 (2026-11-15)</h1>
+<p>This marks the Jiff 1.0 release. Barring some unforeseen major problem with the
+API, this release marks an indefinite commitment to 1.x.y. Consumers of this
+library should feel confident about putting Jiff types into their public API.
+New major versions of Jiff will not be made lightly.</p>
+<p>The most significant breaking change in this release large but simple: the
+<code>Zoned</code> type has been renamed to <code>ZonedDateTime</code>. This also impacts APIs like
+<code>Timestamp::to_zoned</code>, which are now called <code>Timestamp::to_zoned_datetime</code>. The
+remaining breaking changes are pretty minor and shouldn't impact most users.</p>
+<p>Enhancements:</p>
+<ul>
+<li><a href="https://github.com/BurntSushi/jiff/commit/3211f23a7f87eceffda70031c2954a2359cb370c">3211f23</a>:
+Bump MSRV to Rust 1.85.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/262">#262</a>:
+Use <code>core::error::Error</code> in lieu of <code>std::error::Error</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/314">#314</a>:
+<strong>BREAKING</strong>: Make <code>Zoned::iso_week_date</code> take <code>&amp;self</code> instead of <code>self</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/624">#624</a>:
+Make more methods take <code>&amp;self</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/471">#471</a>:
+Turn <code>Custom</code> into a trait object.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/499">#499</a>:
+<strong>BREAKING</strong>: Make <code>Offset::saturating_add</code> fallible.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/629">#629</a>, <a href="https://redirect.github.com/BurntSushi/jiff/issues/626">#626</a>:
+<strong>BREAKING</strong>: Make <code>impl Sub for Timestamp</code> return a <code>SignedDuration</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/436">#436</a>:
+<strong>BREAKING</strong>: Seal the <code>ToSpan</code> trait.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/463">#463</a>:
+Provide an accessor for an underlying <code>std::io::Error</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/467">#467</a>:
+<strong>BREAKING</strong>: Make conversions from <code>Timestamp</code> to <code>SystemTime</code> fallible.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/374">#374</a>:
+<strong>BREAKING</strong>: Rename <code>Zoned</code> to <code>ZonedDateTime</code>.</li>
+<li><a href="https://redirect.github.com/BurntSushi/jiff/issues/618">#618</a>:
+<strong>BREAKING</strong>: Make <code>jiff_tzdb::VERSION</code> required.</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/c03581f405955ed4bbebfda0ae28e03120c289fa">c03581f</a>:
+Add <code>Span::to_friendly</code> routine as a convenience for <code>format(&quot;{:#}&quot;, span)</code>.</li>
+</ul>
+<!-- raw HTML omitted -->
+</blockquote>
+<p>... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a href="https://github.com/BurntSushi/jiff/commit/1672f050f3cd55fa47349acb5a30a10742a8944e"><code>1672f05</code></a> chore(release): 1.0.1</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/96328ae32db8ca2a33f6d50e22b7da3db51310e7"><code>96328ae</code></a> fix: parsing a timestamp could produce an out of bounds value (<a href="https://redirect.github.com/BurntSushi/jiff/issues/714">#714</a>)</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/ed52eef61f8b1f44de30c19a9072a090388c8e66"><code>ed52eef</code></a> chore: fix crate publish order</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/c4197fc445d7a9414632a8ceab009d098106adf6"><code>c4197fc</code></a> fix: <code>%Z</code> in <code>Timestamp::strftime</code> should format as <code>UTC</code> (<a href="https://redirect.github.com/BurntSushi/jiff/issues/713">#713</a>)</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/3b1bdf9d787e23ae840cf32e765caac32b7ad8ee"><code>3b1bdf9</code></a> chore(release): 1.0.0</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/9aa3b3874f3ae897e809ef2ab657bc33ff4ec3f9"><code>9aa3b38</code></a> chore: reference commit in CHANGELOG when issue/PR number is unavailable</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/3c46481cbd7dabeb338a1ec62895d88d3a8003e1"><code>3c46481</code></a> chore: tweak README for 1.0 release</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/c03581f405955ed4bbebfda0ae28e03120c289fa"><code>c03581f</code></a> feat: add <code>Span::to_friendly</code> routine as a convenience for `format(&quot;{:#}&quot;, sp...</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/6f615f7035fa1a1c88d0cdbc184336fc686f3bd3"><code>6f615f7</code></a> chore(docs): fix RFC reference</li>
+<li><a href="https://github.com/BurntSushi/jiff/commit/efe2a6691130967db84600d52af74bc8474d3c1d"><code>efe2a66</code></a> docs: clarify the use of the propleptic Gregorian calendar (<a href="https://redirect.github.com/BurntSushi/jiff/issues/630">#630</a>)</li>
+<li>Additional commits viewable in <a href="https://github.com/BurntSushi/jiff/compare/jiff-icu-0.2.0...1.0.1">compare view</a></li>
+</ul>
+</details>
+<br />
+
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+
+</details>
+
+190 Cap GLS weights to keep weighted losses finite
+Fixes #188.
+
+## Problem
+
+`CollisionTracker::update_weights` multiplies the weight of a colliding pair by 1.2–2.0 every iteration. It has a floor of 1.0 but no ceiling, and weights carry over between strikes. On long runs where a strip stays infeasible, one stubborn pair can overflow `f32` to `inf` (after ~128 iterations at ×2.0, ~487 at ×1.2). As soon as that pair stops colliding, its weighted loss becomes `inf * 0.0 = NaN`. From there every total and comparison is poisoned: debug builds panic in `move_item`, and release builds keep searching with NaN losses.
+
+## Fix
+
+Clamp the weight to a new `GLS_WEIGHT_MAX = 1e10` instead of only flooring it at 1.0.
+
+#188 suggested a cap of 1e25. That would fix the overflow of the weight itself, but losses scale with the instance's units (roughly an area). With large coordinates (losses around 1e10) and many colliding pairs, `1e25 * loss` summed over all pairs can still overflow `f32::MAX ≈ 3.4e38`. 1e10 leaves plenty of room in those sums. It's also already far more weight than the search needs to treat a pair as the top priority.
+
+## Behaviour below the cap
+
+The clamp only differs from the old `max(1.0)` when a weight would go above 1e10, so runs that never get there are bit-identical. To check how close normal runs come, I logged the largest weight reached during 2-minute runs (seed 0, 3 workers):
+
+| instance | max weight |
+|---|---|
+| swim | 26 |
+| shirts | 54 |
+| trousers | 22 |
+| jakobs1 | 32 |
+
+That's eight orders of magnitude below the cap.
+
+## Tests
+
+`cargo test --workspace` passes.
+
+
+189 `debug_assert`s on weighted loss and coordinate descent fire in long runs
+Three heuristic checks panic in debug builds during long (≥ 10 min) runs, while the search itself is fine:
+- `worker.rs` `move_item`: weighted loss of the moved item should never increase;
+- `separator.rs` `separate`: `w_loss <= w_loss_before * 1.001` — its message also prints the arguments swapped
+  (after → before);
+- `sample/coord_descent.rs` `refine_coord_desc`: `n_evals < 1000`.
+
+They look like heuristics rather than invariants (the first one is also checked against the 1.001 slack in one
+place but not the other). We turned them into counters + `warn!` in our vendored copy. Would you consider making
+them warnings, or documenting them as expected to fire?
+
+Related: #66 (closed). All three checks are still on `main` (`67bfaf8`).
+
+(Found while vendoring sparrow at `9ef4567` with jagua-rs 0.8.1.)
+
+188 GLS pair weights can overflow f32 to `inf`, making weighted losses NaN
+`CollisionTracker::update_weights` (`quantify/tracker.rs`) multiplies a colliding entry's weight by at least
+`GLS_WEIGHT_MIN_INC_RATIO` (1.2) per iteration, with no upper bound, and `restore_but_keep_weights` carries weights
+across strikes. A pair that keeps colliding for ~487 consecutive iterations reaches `1.2^487 ≈ 3.4e38 = f32::MAX`
+and becomes `inf`. From then on `CTEntry::weighted_loss` returns `inf * 0.0 = NaN` for that entry once the pair
+stops colliding, so total weighted losses become NaN and every comparison on them is false.
+
+We hit it in a long (1 h) run on a hard, narrow strip that stayed infeasible for thousands of iterations: debug
+builds panic in `worker.rs` (`should be colliding, but has no weighted loss: NaN`, preceded by `inf -> NaN` in the
+weighted-loss check); release builds silently search with NaN losses.
+
+Suggested fix: clamp the weight (`e.weight = (e.weight * multiplier).clamp(1.0, CAP)` with e.g. `CAP = 1e25`, far
+enough from `f32::MAX` that `weight * loss` and the sums stay finite). Below the cap behaviour is unchanged: with a
+deterministic terminator we got bit-identical layouts on `shirts` and `swim` with and without the cap. On the run
+that used to overflow, the cap was hit ~10k times in 1 h with no panic and a feasible final layout.
+
+Still present on `main` (`67bfaf8`): `update_weights` has no upper bound. Related but different: #160/#161 handled an overflow of the accumulated loss in the bounded evaluator; here it is the pair weight itself that becomes `inf`.
+
+(Found while vendoring sparrow at `9ef4567` with jagua-rs 0.8.1.)
+
+187 feature request: can you add the support for empty closed spaces?
+feature request: can you add the support for filling  empty closed spaces ?
+iin other industy as wood or metal
+for the empty space inside O D A B P Q R
+
+Best
+D.
+
+186 Add a simple library entry point and crates.io documentation
+Using sparrow as a library used to mean wiring up jagua-rs's importer, an RNG, a listener, a terminator and `optimize` by hand. This adds a small entry point at the crate root, plus documentation aimed at library users.
+
+## Entry point
+
+```rust
+let instance = sparrow::read_instance("swim.json")?;
+let config = SparrowConfig::default().with_time_limit(Duration::from_secs(60));
+let solution = sparrow::solve(&instance, &config)?;
+```
+
+| | File | In memory |
+|---|---|---|
+| Read an instance | `read_instance(path)` | `parse_instance(json)` |
+| Read a solution | `read_solution(path)` | `parse_solution(json)` |
+| Write a solution | `write_solution(path, &i, &s)` | `to_json(&i, &s)` |
+| Draw a solution | | `to_svg(&i, &s)` |
+
+- `solve(&instance, &config)` runs the full heuristic; `solve_from(&instance, &initial, &config)` warm-starts from an existing solution. Both go through one private `run`.
+- `ExtSPInstance` and `ExtSPSolution` are re-exported, so simple use needs no direct jagua-rs dependency.
+- Solution files use the same format the CLI writes, so CLI output can be warm-started from the library and the other way around.
+- `optimize` and everything else stay public for experimentation.
+
+## Configuration
+
+- `SparrowConfig` gains `Default`, `with_time_limit(total)` (the CLI's 80/20 split) and `with_early_termination()` (the CLI's `-x`).
+- The plain CLI and the TUI now use these helpers instead of each carrying its own copy of that logic.
+- `SparrowConfig`, `ExplorationConfig`, `CompressionConfig`, `SeparatorConfig` and `SampleConfig` and their fields are documented, with the paper's algorithm numbers.
+
+## Documentation
+
+- `README.crates.md` is the crates.io page (`readme` in `Cargo.toml`) and is included as the crate-level docs, so its examples are compile-checked as doctests.
+- crates.io's renderer strips the `,no_run` from code block annotations, so they render as normal Rust.
+- The GitHub README keeps a short pointer to it instead of repeating it.
+- Its input section no longer pins a jagua-rs version.
+- Bare paper URLs in doc comments are now links.
+
+## Checks
+
+- `cargo build --workspace --all-targets` passes with no warnings, as does the TUI build.
+- `cargo test --workspace --all-targets` and the doctests pass.
+- `cargo doc -p sparrow --no-deps` passes with `-D warnings`.
+- The wasm library build passes.
+- `cargo publish -p sparrow --dry-run` succeeds.
+- A scratch crate depending only on `sparrow` ran the README examples on swim: solve, write and read a solution file, warm start, and in-memory round trips through `to_json`/`parse_solution` that match the file versions byte for byte. It also checked the error messages for missing files, instance-only input and invalid JSON.
+
+
+185 Port to jagua-rs 2.0.0
+Follows JeroenGar/sparrow#184.
+
+Ports sparrow to jagua-rs 2.0.0, which replaces the quadtree in the collision engine with a bounding-box index and removes surrogate piers. See the [2.0.0 release notes](https://github.com/JeroenGar/jagua-rs/blob/v2.0.0/docs/releases/2.0.0.md).
+
+## Changes
+
+- `Cargo.toml`: `jagua-rs = "=2.0.0"` from crates.io.
+- `DEFAULT_SPARROW_CONFIG`: the CDE config drops `quadtree_depth`, `cd_threshold` and `n_ff_piers`.
+- `DRAW_OPTIONS`: drops the `quadtree` flag.
+- `tracker_matches_layout` uses the renamed `layout_cde_matches_fresh`.
+
+No other API used by sparrow changed, and the instance and solution JSON formats are the same.
+
+## Checks
+
+- `cargo test --workspace --all-targets` passes.
+- `cargo build --workspace --all-targets --features simd` builds without warnings.
+- `cargo build -p sparrow-cli --features tui` builds.
+- `cargo build --target wasm32-unknown-unknown -p sparrow --lib` builds.
+- `cargo publish -p sparrow --dry-run` packages and verifies.
+
+## Benchmarks
+
+[PR benchmark gate](https://github.com/JeroenGar/sparrow/actions/runs/42305477751) on 939be37, 16 runs × 1200 s per instance, self-hosted Apple M3 Max (4 concurrent runs).
+
+| instance | worst | median | avg | best | stddev |
+|---|---:|---:|---:|---:|---:|
+| swim | 77.584% | 78.482% | 78.514% | 79.120% | 0.467 |
+| trousers | 91.342% | 91.904% | 91.926% | 92.288% | 0.247 |
+| shirts | 89.140% | 89.951% | 89.933% | 90.820% | 0.378 |
+
+A shorter comparison against #184 (one 30 s run per instance, seed 0) showed exploration throughput going up by 12% to 23%:
+
+| instance | evals/s before | evals/s after |
+|---|---:|---:|
+| swim | 2.66 M | 3.28 M |
+| shirts | 3.00 M | 3.36 M |
+| trousers | 3.66 M | 4.09 M |
+| albano | 3.43 M | 4.23 M |
+
+
+
+184 Split the CLI into its own workspace crate
+Closes JeroenGar/sparrow#183.
+
+Library users no longer compile the dependencies that only the binaries need. Instead of a `cli` feature, the binaries move to their own crate in a Cargo workspace, so nothing CLI-related can be pulled in by feature unification.
+
+## Layout
+
+- **`sparrow`** (repository root): the library only. Ready to publish on crates.io: license, repository, readme, keywords and categories are set, and `include` limits the package to `src/`, the README, LICENSE and CITATION.cff.
+- **`sparrow-cli`** (`cli/`, `publish = false`): the `sparrow` and `bench` binaries, the TUI, `MainCli` (now `cli/src/args.rs`), the fern logger and `CtrlCTerminator` (both under `cli/src/cli/`). The `live_svg`, `only_final_svg` and `simd` features are passed through to the library; `tui` lives here.
+
+## Dependencies
+
+- clap, fern, jiff, num_cpus, ctrlc, crossterm and ratatui are now CLI-only.
+- test-case is now a dev-dependency.
+- The library's normal dependency tree drops from 111 to 83 packages.
+
+## Compatibility
+
+- `default-members` covers both packages, so `cargo run --release -- …`, `cargo run --features tui`, `cargo run --bin bench` and `cargo test` keep working from the repository root. The README commands and the bench workflow need no changes.
+- `CtrlCTerminator` and `MainCli` are no longer part of the library's public API.
+- CI now tests with `--workspace`, and the wasm job builds `-p sparrow --lib`.
+
+## Checks
+
+- `cargo test --workspace --all-targets` passes.
+- `cargo test -p sparrow-cli --features tui` passes.
+- `cargo test --workspace --all-targets --features=simd --no-run` builds.
+- `cargo build --target wasm32-unknown-unknown -p sparrow --lib` builds.
+- `cargo publish -p sparrow --dry-run` packages and verifies 39 files.
+
+
+183 Make CLI-only dependencies optional for library users
+When sparrow is used as a library, Cargo still compiles the dependencies that only the binaries use. In a build I measured, 27 compiled packages come only from these:
+
+- `clap`: `cli.rs`, `tui.rs` and the arguments struct in `util/io.rs`
+- `ctrlc`: `util/ctrlc_terminator.rs` (brings in `windows-sys` on Windows)
+- `fern` and `jiff`: logger setup in `util/io.rs`
+- `num_cpus`: `bench.rs`
+- `test-case`: only `tests/tests.rs`
+
+None of them end up in a library user's final binary (I checked the symbols), so this only affects build time and dependency surface.
+
+One possible shape: a default `cli` feature that gates these crates, the binaries (`required-features = ["cli"]`) and the `util::io` / `ctrlc_terminator` modules, with `test-case` moved to `[dev-dependencies]`. Library users could then set `default-features = false`, and nothing changes for CLI users.
+
+If you're open to it, I can prepare the PR.
+
+
+182 Publish sparrow on crates.io (the name `sparrow` is taken)
+Hi! I use sparrow as a library, currently as a Git dependency. Would you consider publishing it on crates.io? Besides versioned releases, it would let crates that depend on sparrow be published there too, since crates.io doesn't accept Git-only dependencies.
+
+A few things I noticed while checking what it would take:
+
+- **Name:** `sparrow` on crates.io belongs to an unrelated crate ("A lightweight in-memory database", 0.1.0, 2020), so it would need another name (`sparrow-nesting` is just an example). Downstream code wouldn't need to change: `sparrow = { version = "…", package = "<new-name>" }` keeps `use sparrow::…` working.
+- **License metadata:** `Cargo.toml` has no `license` field (the repository is MIT), and crates.io requires `license` or `license-file`. `repository` is missing too.
+- **Package size:** with `data/` included, the packaged crate would be above crates.io's 10 MB limit: the zip files in `data/experiments/gardeyn_results` alone add up to about 13.6 MB. With `exclude = ["data/*"]` it's about 60 KB.
+- **`test-case`** is only used in `tests/tests.rs` but is listed under `[dependencies]`, so every downstream build compiles it. It could move to `[dev-dependencies]`.
+
+I'm happy to open a PR with the manifest changes (license, repository, exclude, test-case) if that helps. Thanks for sparrow and jagua-rs!
+
+
+181 Restore gardeyn benchmark results
+The archives in `data/experiments/gardeyn_results` were committed as empty files in 07bfb26.
+
+This replaces the `gardeyn0`–`gardeyn9` archives with the original GitHub Actions artifacts. These are 10x5 runs of 1200s each, the runs used for the paper's new-instance figures.
+
+The archives for the continuous variants (`gardeyn0_c`–`gardeyn9_c`) are removed. Only two of their results were kept, so none are included instead of an incomplete set.
+
+
+180 Feature request: items pinned to a strip edge (cut-on-fold pieces on folded fabric)
+Hi Jeroen,
+
+Thanks for sparrow. I've been benchmarking it for Seamly2D (open-source pattern making) as a possible layout engine, and it's the clearest winner in our tests.
+
+**Use case.** In garment cutting, fabric is often spread folded in half lengthwise. The strip is then half the fabric width, and one long edge is the fold. Some pieces are "cut on fold": a shirt back or yoke is drawn as one half, and its straight centre line goes on the fold, so it opens into one symmetric piece after cutting. Every other piece is placed freely as usual, and cuts a mirrored pair through both layers.
+
+**What's needed.** Today a strip edge is just a boundary, and there's no way to say that a given item must sit on it. For a fold item we need:
+
+1. **On the fold.** One straight edge of the item (its fold line, given in the input) lies exactly on the strip's bottom edge, which is the fold.
+2. **Free along it.** The item can still move freely in x, so the optimizer places it wherever it fits best along the fold.
+3. **Touching is allowed.** Contact with the strip boundary along the fold line is legal, including when `min_item_separation` is set (the container is deflated by half the separation, which would push the item off the fold).
+
+Orientations need nothing new: each item's allowed rotations and reflections already come from the input. For a fold item those are 0° plus its mirror across the local vertical axis, or 0° only on fabric with a nap or pile (velvet, mohair), where every piece must point the same way. The constraint just has to hold for whichever ones are allowed. With the reflections in jagua-rs 1.0 (#157), the fold is the only thing still missing for folded spreads.
+
+**Why the existing options don't cover it.** #121 (fixed items) pins an item to one position, which is too strict: a fold piece has to slide along the fold. Using rotation alone to keep the edge down doesn't work either, because the samplers still move the item in y.
+
+**Evidence that it fits the algorithm.** I hacked this into a local clone (branch `fold-edge`, about 60 lines):
+- items with `"fold": true` get a fixed y and rotation 0;
+- `UniformBBoxSampler` collapses the y range to that value;
+- `CoordinateDescent` gets no vertical steps for them;
+- `convert_sample_to_closest_feasible` snaps y back, which covers the swap moves.
+
+Nothing else changed, and the constraint held in every phase. With 150 cm fabric folded to 75 cm and grain kept (0/180°):
+
+| Instance | Items (on fold) | sparrow + fold | NFP bottom-left + annealing (our prototype) |
+|---|---|---|---|
+| Shirt ×1 | 17 (2) | 169.5 cm, 86.2% | 172.4 cm |
+| Shirt ×4 | 68 (8) | 675.8 cm, 86.5% | 695.1 cm |
+
+All fold items stayed on the fold, with no overlaps.
+
+**The prototype isn't PR-ready, and I don't intend to send it as one.** It reads the fold ids into a global and works around jagua-rs instead of through it. It also cheats on point 3: it lifts the item 0.01 mm off the edge, because touching the container counts as a collision. I suspect you'd want this as an optional per-item property in the jagua-rs input format, the way reflections were added, which the samplers then respect. An allowed set of positions per item would also cover #121 (a single point) and, later, stripe and plaid matching, where pieces may only sit at multiples of the fabric's repeat.
+
+Would you be open to this? If you can sketch where it should live, I'm happy to implement it that way and send a PR.
+
+
+179 Update README wordmark and badge layout
+Replace the README title and floated icon with the SVG wordmark and vertically center the wordmark, DOI, CI, and traffic badges using `align="middle"`. Set an explicit wordmark width for GitHub rendering, add a gap before the badges and a line break before the introduction, carry over the heading cleanup, and remove the unused old icon SVG. Preserve the wordmark's original SVG bounds.
+
+Validation: GitHub's Markdown renderer preserves the alignment and spacing; SVG XML validation and `git diff --check` pass. No Rust tests were run because this only changes documentation and an image.
+
+
+177 Port sparrow to jagua-rs 1.1.0
+Closes #176
+
+Ports sparrow to the published jagua-rs 1.1.0, which includes JeroenGar/jagua-rs#119: polygon simplification no longer grows an item's bounding box, so items that fit the strip keep fitting after simplification.
+
+## Changes
+
+- `HazardEntity` is now `BasicHazardEntity` (the name `HazardEntity` is the trait).
+- `collect_poly_collisions(_until)` and `collect_surrogate_collisions(_until)` take an explicit filter. All call sites pass `NoFilter`. Collectors still skip hazards they already hold, so the separation evaluator keeps pre-inserting the moving item's hazard as before.
+- `SeparationEvaluator::new` looks up the moving item's hazard key with `haz_key(&entity)`, replacing `haz_key_from_pi_key`. The lookup cost is unchanged.
+- `s_layout_to_svg` takes the container ID, `0` for the strip.
+- Release builds use a single codegen unit (`codegen-units = 1`), so each crate is optimized whole before fat LTO merges them.
+
+## Performance
+
+Measured with a fixed amount of work: shirts, seed 1, `-x -e 600 -c 0`, so exploration ends after the same search on every build. All builds reach the same width (60.791).
+
+- jagua-rs 1.1.0 alone changes instruction counts by under 1%, and the sign depends on the target CPU: +0.7% on an M1 Pro, −0.5% on an M3 Max. Function-level profiles of main and this branch are indistinguishable.
+- A single codegen unit cuts cycles by 3% on main (M3 Max). On this branch it cuts them by 1.4%, which leaves it about 2% faster than main with the current settings.
+
+## Validation
+
+- `cargo test --all-targets`, with and without `--features=simd`, and `cargo build --target wasm32-unknown-unknown --lib` pass.
+- The reproduction from #176 (`notched_block.json`, `-t 1 -s 1`) now solves. It used to fail with `could not construct an initial placement for item 0`.
+
+
+
+
+176 LBF construction fails on items that fit the strip: polygon simplification makes them taller
+### Summary
+
+With the default `poly_simpl_tolerance: Some(0.001)`, an item that fits the strip can end up taller than the strip after simplification. If its orientation is locked, LBF never finds a placement. On older versions it panicked with `strip-width is running away (>…), item N does not seem to fit into the strip`. On current `main` (3be9158) it returns `could not construct an initial placement for item 0`.
+
+The item below is 970 mm tall, the strip is 1000 mm, and rotation is fixed at 0°. It's a rectangle with a 30 mm deep V-notch in its bottom edge.
+
+### Reproduce
+
+`notched_block.json`:
+
+```json
+{"name": "notched_block", "items": [{"id": 0, "demand": 1, "orientation": {"rotation": {"mode": "discrete", "angles": [0]}}, "shape": {"type": "simple_polygon", "data": [[0, 0], [15, 0], [30, 30], [45, 0], [557.3, 0], [557.3, 970], [0, 970]]}}], "strip_height": 1000.0}
+```
+
+```sh
+cargo run --release -- -i notched_block.json -t 1 -s 1
+```
+
+```
+[INFO] [PS] simplified from 7 to 6 edges with 0.042% area difference
+Error: could not construct an initial placement for item 0
+```
+
+The result is the same for every seed I tried (1–5).
+
+### What I found
+
+- With `poly_simpl_tolerance: None` it solves fine. Setting `narrow_concavity_cutoff_ratio: None` doesn't change anything.
+- It fails exactly when `item height + notch depth >= strip height`, for notch depths of 10, 30 and 60 mm. With depth 30: h = 969.5 works, h = 970 fails.
+- The same rectangle without the notch still works at h = 999.
+- Narrow items (w = 200) work. There the 0.1 % area budget is too small for the simplification to fire.
+
+I think this is a `ConvexConvex` candidate in jagua-rs `simplify_shape`: the corner at (0,0) and the notch corner at (15,0) are replaced by the point where the left edge, extended downward, meets the notch flank (30,30)→(15,0), extended downward. That point is (0,-30). The triangle (0,0),(0,-30),(15,0) has area 225 mm², which is 0.042 % of the item and matches the log line. The simplified shape still contains the original, but its bounding box grows by the notch depth, so it no longer fits the strip.
+
+### Why it matters for us
+
+Garment markers have a lot of these: fabric-wide blocks (fusing/interfacing blocks) and long panels that span almost the full fabric width, with V-notches on the edge and rotation locked by grain. The extra height a simplification can add is roughly the notch depth, which is often larger than the vertical slack.
+
+Possible fixes: reject simplification candidates that grow the bounding box, or at least ones that make a fixed-orientation item taller than the strip. Another option is to fall back to the unsimplified shape for items that no longer fit.
+
+
+175 Update six records (gardeyn0/2/4/5/6, shapes0) with refined layouts
+As suggested in #174, this replaces six files in `data/records` with the refined layouts posted there. Strip heights are unchanged and every layout is shorter than the stored one.
+
+| instance | height | old length | new length | change |
+|---|---|---|---|---|
+| gardeyn0 | 20000 | 48681.078 | 48629.967 | -0.105% |
+| gardeyn2 | 10000 | 47382.848 | 47305.935 | -0.162% |
+| gardeyn4 | 1500 | 4733.340 | 4724.856 | -0.179% |
+| gardeyn5 | 2000 | 4322.151 | 4301.942 | -0.468% |
+| gardeyn6 | 3990 | 17061.811 | 17037.131 | -0.145% |
+| shapes0 | 40.004 | 57.012 | 56.996 | -0.028% |
+
+Each file was rewritten from the existing record, so it keeps the same SVG structure: the same item `defs` (original polygons), item ids, styling and use order. Only the item transforms and titles, the `highlight_cd_shapes` transforms, the container width, the `viewBox` and the footer text (width, density) change. Rotations stay within each item's allowed set and use the existing `-180/-90/0/90` notation. shapes0 is only valid at the stored height of 40.004, which is kept.
+
+Checks, run on each new file after parsing it back:
+- the container path gives exactly the new length and the old height
+- item count and ids match the old record and the input demands
+- placed polygons (both the SVG `defs` and the `data/input` polygons) are inside the strip with no interior overlaps (Shapely, zero tolerance); the minimum pair distance is about 1e-6 to 2e-6
+- an exact rational containment/overlap checker accepts all six with pair clearance of at least 1e-6
+
+Transforms are written at full f64 precision. The layouts sit about 1e-6 apart, so rounding the gardeyn transforms to f32 introduces tiny overlaps; read them as f64.
+
+These are refinements of the stored layouts made with extra computation, not new Sparrow runs, and make no claim of optimality. AI assistance was used: the refinements and checks were developed with Codex/GPT-6 and GPT-6 Pro, and this PR was prepared with Claude Code (Claude Opus 5.5).
+
+
+173 Report the external item ID in construction errors
+Since 0.3.0 (jagua-rs 1.0), item IDs may be non-consecutive, so `ConstructionError`'s internal `item_idx` no longer matches anything in the user's input.
+
+- `ConstructionError { item_idx: usize }` → `ConstructionError { external_id: u64 }`, taken from `instance.item(item_idx).external_id()`.
+- The message now names the input ID: `could not construct an initial placement for item 42`.
+
+Public field rename on `ConstructionError`; no other callers in the repository.
+
+Validation: `cargo build --release --all-targets`, `cargo test --release` (all pass). Manual check with an instance whose item `id: 42` (index 1) is taller than the strip: the CLI now reports item 42 instead of 1.
+
+171 Track unique clones and views with README badges
+GitHub's traffic API only keeps the last 14 days, so this adds a daily workflow that archives clone and view stats and shows the totals as README badges.
+
+## How it works
+- `.github/workflows/traffic.yml` runs daily (and on manual dispatch). It fetches `/traffic/clones` and `/traffic/views`, then merges them by day into `clones-history.json` / `views-history.json` on an orphan `traffic` branch. The branch is created on the first run.
+- It also writes `clones.json` / `views.json` in shields.io endpoint format. These hold the sum of daily unique clones/views.
+- Two badges in the README read those files from `raw.githubusercontent.com`.
+
+## Setup needed before merging
+Add a repo secret `TRAFFIC_TOKEN`: a fine-grained PAT scoped to this repo with **Administration: read**. The default `GITHUB_TOKEN` can't read traffic data. After merging, trigger the workflow once manually so the badges show up right away.
+
+## Caveats
+- Counting only starts when the workflow is first run. History older than 14 days can't be recovered.
+- The total is a sum of *daily* uniques, so the same person on two different days counts twice.
+- CI checkouts (including this workflow's own) count as clones. Using uniques keeps that inflation small.
+
+170 Migrate bundled inputs to jagua-rs 1.0 orientation format
+Migrate the 34 bundled JSON instances to jagua-rs 1.0's explicit `orientation.rotation` format. Discrete angles retain their permissions; inputs with omitted or null legacy orientations explicitly select continuous rotation. Empty legacy angle lists become the fixed zero-degree orientation.
+
+This PR contains only input files. The dependency and Rust consumer changes are in #164, stacked on this branch. Merge the two together when adopting jagua-rs 1.0.
+
+Validation: parsed all 34 JSON files and checked all 1,029 items against main. Geometry, demands, IDs, item order, and rotation permissions are preserved. The combined stack has exactly the same Git tree as #164 before this split.
+
+
+168 Holes: fixed obstacles items are pushed out of, alongside items and the strip edge
+The collision loss and the tracker match on `PlacedItem` and `Exterior` and end in `unimplemented!()` for anything else — a `HazardEntity::Hole` registered on the layout panics the first time an item touches it.
+
+This teaches sparrow holes:
+
+- `CollisionTracker` gets a `hole_collisions` table beside `container_collisions` — one summed loss and one weight per item — joined into `update_weights`, `get_loss`, `get_weighted_loss`, `get_total_loss` and the snapshot restore, so the guided-local-search weighting learns to push items out of holes exactly as it does off the strip edge.
+- `CollisionLossEvaluator` looks a hole's shape up once per evaluation (holes never move) and scores it with the item–item quantifier (SIMD and scalar paths).
+- `tracker_matches_layout` checks the hole loss the way it checks the container's.
+- `optimize()` and `LBFBuilder::new` take `extra_hazards: &[Hazard]`, registered before the construction heuristic places anything and, on a warm start, after `restore` (a snapshot made with them already carries them; nothing is registered twice). Existing callers pass `&[]`.
+
+Use case: strip-packing one group of pieces into the free space an earlier group left. Depends on `Layout::register_hazard` — PR on JeroenGar/jagua-rs from the same branch name; until that lands this builds with a `[patch.crates-io]` to that fork.
+
+`cargo test` passes.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+165 Update jagua-rs to 0.8.3 for robust clearance buffering
+Require jagua-rs 0.8.3 so Sparrow uses the repaired polygon buffer and concise geometry errors from JeroenGar/jagua-rs#102. This fixes clearance initialization failures such as gardeyn2 with a 2 mm gap.
+
+Validation: stable tests, nightly SIMD tests, and the WASM library build. Performance benchmarks are excluded from the merge criteria for this dependency update at the maintainer's request.
+
+
+164 Prepare compatibility with jagua-rs 1.0.0
+Prepare sparrow 0.3.0 for jagua-rs 1.0.0, pinned to the published crates.io release. The version bump marks the breaking input-format change. This PR is stacked on #170, which contains the bundled JSON input migration.
+
+Use shared items carried by placements and the library's protected-state accessors. Remove redundant instance plumbing from workers, listeners, and exporters. Preserve sparse external IDs, read minimum separation from the input instance, and propagate warm-start import errors.
+
+Construct resized containers once, before shifting items. Keep the strip-width lower bound explicit and log failed resize attempts. Report aggregate exploration evaluations per second at phase end. sparrow remains rotation-only.
+
+Validation: release/native/SIMD build checks and the existing release test suite, including TUI tests and optimization/import/export integration tests on swim, shirts, and trousers. The published jagua-rs source differs from the previously pinned Git revision only by one rustdoc clarification; no solver or collision code changed with the dependency switch.
+
+
+162 Stop search at a conservative minimum strip width
+Stop each optimization phase before its proposed shrink crosses a conservative strip-width lower bound. For #160, a 51-unit square makes the proposed 50.965-unit strip impossible; previously the search repeatedly increased collision weights while trying to resolve unavoidable exterior collisions.
+
+Compute the bound once per phase from the collision shapes and usable container dimensions, including configured spacing. Combine total area divided by usable height with each fixed/discrete-rotation item's narrowest width among orientations that fit the height. Continuous rotations contribute only to the area bound because sampled angles cannot prove impossibility. Allow relative floating-point slack near exact fits.
+
+Both phases use the same rule: stop if the next width is below the bound or does not reduce the current width. Exploration hands off to compression, and compression returns its best feasible solution. There is no clamping or special attempt at the bound; the existing shrink schedule and compression helper are preserved.
+
+This deliberately stops with the best solution already found. Smaller shrink steps might still yield improvements near the bound, so early termination can leave a slightly wider result. This is not a general packing-infeasibility detector.
+
+Validation:
+- Default and SIMD `cargo test --all-targets` passed.
+- WebAssembly library build passed.
+- Local checks covered fixed/discrete rotations, height restrictions and exact fits, demand-weighted area, continuous-rotation fallback, spacing, both compression schedules, stopping without an attempt below the bound, and preserving the feasible solution.
+- All eight seeds of the #160 job completed in 0.02–0.53 seconds with a 20-second budget, with both phases stopping before crossing the bound. All exported layouts passed feasibility checks.
+
+Stacked on #161; the diff contains only the shrink changes. No new test files are included.
+
+Related to #160.
+
+
+161 Fix unbounded collision evaluation after loss overflow
+An exterior collision can overflow the accumulated loss to infinity. With no finite upper bound, subtracting that loss produced NaN; the next item collision was then rejected as `Invalid`. If the strip is too narrow to generate random samples, rejecting the current placement leaves the search empty and panics in `SeparatorWorker`.
+
+Keep the remaining budget infinite whenever the original bound is infinite. Weight escalation is unchanged.
+
+The reported input is valid: shrinking below the square's approximately 51-unit minimum width creates an unavoidable exterior collision, whose repeated weight increases trigger the overflow. This patch restores the evaluator's unbounded-search behavior; it does not stabilize the weights themselves.
+
+Validation performed before removing the temporary regression test:
+- `cargo test --all-targets`
+- `cargo test --all-targets --features simd`
+- `cargo build --target wasm32-unknown-unknown --lib`
+- During the investigation, the unchanged code panicked on all eight tested seeds; the proposed fix completed all eight and a separate 20-second run. The regression failed before the fix and passed after it.
+
+Reporter verification: run the attached job from #160 with `cargo run --release --bin sparrow -- -i job.json -t 20`, using the same compiler and machine as the original report.
+
+Fixes #160.
+
+
+160 v0.2.0 panics with `search_placement should always return a sample` when a collision weight overflows to f32::INFINITY
+### Summary
+
+On some jobs, v0.2.0 aborts with
+
+```
+thread '<unnamed>' panicked at src/optimizer/worker.rs:59:51:
+search_placement should always return a sample
+```
+
+The same job completes normally on `961ec31`. With unmodified release builds of both, same compiler and machine: **8/8 seeds panic on v0.2.0, 0/8 on `961ec31`.** The panic happens after ~70 ms.
+
+Short version: the early-termination work in #149 (`a2c10cc`, "sparrow now stops collision evaluation once a sample cannot beat its current bound") reports a sample as `SampleEval::Invalid` in the one case where there is no bound to fail — when `loss_bound` is `+inf`. `src/eval/collision_loss.rs` is unchanged on `main`, so this is still there.
+
+### Reproduction
+
+Two items (a 51x51 square and a 91x40 part), demand 2 each, `allowed_orientations [0, 90]`, `strip_height 680`:
+
+<details>
+<summary>job.json (2.7 KB)</summary>
+
+```json
+{"name":"job","strip_height":680,"items":[{"id":0,"demand":2,"shape":{"type":"simple_polygon","data":[[34.2844009,40.5815659],[-16.7155972,40.5815659],[-16.7155972,-10.4184322],[34.2844009,-10.4184322]]},"allowed_orientations":[0,90]},{"id":1,"demand":2,"shape":{"type":"simple_polygon","data":[[92.0745597,117.5048118],[94.1468446,117.8021962],[96.176686,118.314565],[98.1418501,119.0363068],[100.0208112,119.9595029],[101.7929735,121.0740513],[103.4314831,122.3618834],[103.8668394,122.7538823],[103.9215964,122.8039118],[104.37771,123.173276],[104.8604735,123.4867807],[105.3733582,123.7481144],[105.9107463,123.9543987],[106.4667628,124.1033798],[107.0353013,124.1934324],[107.6232299,124.2242432],[154.7865606,124.2242432],[155.4529695,124.2591671],[156.1250323,124.365609],[156.7822837,124.5417176],[157.4175283,124.7855655],[158.0238107,125.0944765],[158.5944668,125.4650689],[159.1232604,125.8932735],[159.6044104,126.3744151],[160.0326251,126.9032112],[160.4032275,127.4738779],[160.7121308,128.0801536],[160.9559773,128.7153943],[161.1320932,129.3726426],[161.2385439,130.0447082],[161.273468,130.71112],[161.273468,144.1373297],[161.2385439,144.8037415],[161.1320942,145.4758013],[160.9559947,146.1330499],[160.7121466,146.7682948],[160.4032426,147.3745799],[160.0326393,147.9452398],[159.6044298,148.4740295],[159.1232976,148.9551782],[158.5944987,149.3833952],[158.0238254,149.7539964],[157.4175589,150.0628994],[156.7823169,150.3067463],[156.1250686,150.4828623],[155.453003,150.5893129],[154.7865911,150.6242371],[107.6119695,150.6242371],[107.5414123,150.6247551],[106.9557981,150.6639848],[106.388637,150.7623016],[105.834848,150.9193602],[105.3005184,151.1334361],[104.7914893,151.4021949],[104.3133496,151.7226842],[103.8512034,152.108196],[102.2636959,153.4324326],[100.5246967,154.5980569],[98.6733906,155.5755134],[96.7300516,156.3541135],[94.7159704,156.9253128],[92.6532162,157.2828503],[90.5643886,157.4228134],[88.4723755,157.3436684],[86.4000906,157.0462762],[84.3702518,156.533908],[82.4050859,155.8121813],[80.5261241,154.8889692],[78.7539625,153.7744291],[77.1080064,152.4807363],[75.6062949,151.0220872],[74.265284,149.4144612],[73.0996525,147.6754788],[72.1221869,145.82417],[71.3435942,143.8808223],[70.7723953,141.8667348],[70.4148579,139.8039885],[70.2748948,137.7151685],[70.3540397,135.6231407],[70.6514242,133.5508631],[71.1637929,131.5210302],[71.8855346,129.5558506],[72.808731,127.6768966],[73.9232792,125.9047346],[75.2169637,124.258779],[76.6756132,122.757067],[78.2832401,121.4160553],[80.022238,120.2504241],[81.8735455,119.2729591],[83.8168852,118.4943665],[85.8309656,117.9231674],[87.8937198,117.5656299],[89.9825474,117.4256668]]},"allowed_orientations":[0,90]}]}
+```
+
+</details>
+
+```
+cargo build --release --bin sparrow
+sparrow -i job.json -t 20
+```
+
+Neither `-x` nor a fixed seed is needed. Environment: Windows 11, rustc 1.98.1, host `x86_64-pc-windows-gnu`, `--release`, default features (no `simd`).
+
+### What actually happens
+
+I instrumented a release build at the point where `search_placement` is about to hand back `None`, and where the loss is accumulated:
+
+```
+DIAG exterior blowup: raw=2844.731 weight=inf product=inf
+DIAG empty best_samples after 1 evals: clear=0 coll=0 inv_surr=1 inv_prec=0
+     first_bound=inf last_bound=inf | stop_none=1 stop_over=0
+     last_remaining=NaN last_loss=inf blowup=[NONFINITE extra_loss=inf from Exterior]
+```
+
+The chain:
+
+**1. The weight overflows to `+inf` — and that part is not new.**
+
+`CollisionTracker::update_weights` escalates weights multiplicatively with no cap:
+
+```rust
+e.weight = (e.weight * multiplier).max(1.0);
+```
+
+On this job the container weight runs away, so `raw_loss * weight` overflows `f32` to `+inf`. `src/quantify/tracker.rs` is byte-identical between `961ec31` and `v0.2.0`, and instrumenting `961ec31` on this same job counts **1,148,329** infinite `loss * weight` products (weight ~1.66e35) with **no panic**. So the overflow predates #149 and was harmless before it.
+
+**2. `+inf` loss plus an absent bound gives `NaN`.**
+
+`CollisionLossEvaluator::add`:
+
+```rust
+let remaining = self.loss_bound - self.loss;
+let Some(extra_loss) = self.calc_weighted_loss_bounded(hazard, shape, remaining) else {
+    return true;   // "stop: this sample cannot beat the bound"
+};
+```
+
+With `loss_bound == f32::INFINITY` and `self.loss` already `+inf`, `remaining` is `NaN`.
+
+**3. `NaN` is then read as "dominated".**
+
+For the `Exterior` hazard the bound is not consulted, so `self.loss` becomes `+inf` first; on the next hazard `calc_weighted_loss_bounded` compares against `max_loss = NaN`, every `<=` is `false`, it returns `None`, `add` returns `true`, and `evaluate_sample` maps that to `SampleEval::Invalid`.
+
+The key point: `loss_bound` is `+inf` **exactly when there is no bound yet**. `BestSamples::upper_bound()` returns `SampleEval::Invalid` while the set is not full, and `evaluate_sample` maps that to `f32::INFINITY`. So the sample is rejected for failing a bound that does not exist.
+
+**4. Nothing can then be accepted.**
+
+`SampleEval::Invalid` is the maximum of the `Ord` impl, and `BestSamples::report` accepts only `eval < self.upper_bound()`. On an empty set the bound is `Invalid` itself, and `Invalid < Invalid` is false. `best()` returns `None`, `search_placement` returns `(None, _)`, and `worker.rs:59` unwraps it.
+
+**5. Why `961ec31` survives the same input.**
+
+There, `SpecializedHazardCollector::calc_weighted_loss` had no bound check at all; `early_terminate` evaluated `inf > inf` -> `false`, and the sample came back as `SampleEval::Collision { loss: inf }`. That is orderable, `report` accepts it, and the search always returns something. The `.expect` sits on the same line 59 of `worker.rs` in both versions, so the panic site did not change — only the value reaching it did.
+
+One detail from the instrumentation: in the failing search only a single sample was evaluated (`n_evals = 1`) before the search gave up. But the `Invalid` conversion in step 3 applies to every sample, so more samples would not have helped.
+
+### Possible fixes
+
+Whichever fits your design:
+
+- In `CollisionLossEvaluator::add`, treat a non-finite `remaining` as "no bound" rather than "stop".
+- Separate "stopped early because dominated" from "no usable loss", so `Invalid` is only produced when a real, finite bound was exceeded.
+- Cap the weight escalation in `CollisionTracker::update_weights` so `loss * weight` cannot overflow.
+- Defensively, have `SeparatorWorker::move_items` leave the item in place when `search_placement` returns `None`, instead of `expect`.
+
+Found while evaluating v0.2.0 for [SheetNest](https://github.com/ManuelMRosa/SheetNest), which runs `sparrow` as a bundled solver. Happy to test a patch — I have both builds and the failing job on hand.
+
+
+159 Return typed initialization errors and leave logging limits to consumers
+A fixed-rotation 100 × 60 rectangle in a strip of height 60 currently panics at `lbf.rs:74`, for both demand one and demand two. Construction now returns a typed error when it exhausts the existing strip growth limit. This addresses the initialization panic reported in the comments on #158 and prepares sparrow/studio to remove its vendored solver patches.
+
+- Return `Result<_, ConstructionError>` from `LBFBuilder::construct` and `optimize`; propagate errors through CLI, TUI, and benchmark callers before final exports. Library callers must now handle the result.
+- Replace recursive retries with a loop, preserving the 1.2 growth factor and the existing ceiling of twice the demand-weighted sum of item diameters. Check the next width against that ceiling before applying it. Exhausting this heuristic budget does not prove infeasibility.
+- Sample equal finite coordinate bounds directly, retaining the existing half-open distribution for ordinary intervals and rejecting reversed/non-finite ranges. Collision checks still determine whether a candidate is valid. jagua-rs remains the unmodified registry version 0.8.1, including its boundary-contact behavior.
+- Remove `log/release_max_level_info`, allowing consuming applications to select their own logging cap. The CLI retains its runtime logging filters.
+
+Validation:
+
+- Stable `cargo test --locked --all-targets` and nightly `cargo test --locked --all-targets --features simd` passed, including the swim, shirts, and trousers fixtures.
+- TUI-enabled tests passed. Temporary regression checks also passed in release mode for exact-height failures, successful strip expansion, optimizer error propagation, supplied initial solutions, and sampler boundaries/distribution. These checks are not included in the PR.
+- `cargo build --locked --target wasm32-unknown-unknown --lib` passed.
+- `cargo check --locked --release --lib --features log/release_max_level_debug` passed, exercising the feature combination reported in #158.
+- CLI and benchmark reproductions exited with status 1 and an initialization error, without panicking or exporting a final solution.
+
+Closes #158.
+
+
+
+
+158 Avoid enabling log/release_max_level_info unconditionally in the library
+Hey! Thanks for the great crate - we’re using Sparrow for garment texture packing and really appreciate your work :)
+
+We ran into a build conflict when using Sparrow alongside Rerun: Sparrow enables log/release_max_level_info, while Rerun transitively enables release_max_level_debug (see this issue https://github.com/chromeos/cros-codecs/issues/98). Cargo combines both features, and log rejects the conflicting settings.
+
+The [log docs](https://docs.rs/log/latest/log/#compile-time-filters) recommend leaving these features out of libraries:
+Libraries should avoid using the max level features because they’re global and can’t be changed once they’re set.
+
+Would you be open to changing Sparrow’s dependency to just:
+
+```
+log = "0.4"
+```
+
+That fixes the build for us and lets the consuming application choose its logging cap. If the cap is useful for the CLI, it could live behind an optional, non-default feature.
+
+157 Feature request: mirrored (reflected) item variants — standard practice in industrial garment nesting
+Hi, and thank you for sparrow — impressive work.
+
+**Context.** I work on production garment marker-making (textile strip nesting), using sparrow
+through the spyrrow Python binding. In industrial garment nesting, fabric without nap or
+directional print may legally be cut face-up or face-down, so professional nesters routinely
+consider **all four grain-preserving poses** of an asymmetric part — original, mirrored, and
+each at 180° — because for many shapes the pose that interlocks best with a neighbor is a
+reflection, not a rotation.
+
+**The gap.** sparrow's placement model is `DTransformation { rotation, translation }` —
+proper-rigid only. A reflected placement of a shape is unreachable no matter the allowed
+rotations, so this degree of freedom is missing entirely. I searched the issue trackers of
+sparrow and jagua-rs and found no prior discussion of this — I suspect it has simply never
+come up, since the common academic benchmarks (ESICRC-style) disallow reflections, which makes
+the restriction invisible there.
+
+**Suggested design (opt-in, no engine changes).** From reading the source, the least invasive
+approach might not need jagua-rs changes at all:
+
+- Register the original and the mirrored shape as two regular `Item`s, each with its own
+  allowed rotations (e.g. `{0°, 180°}` keeps the fabric grain valid);
+- Introduce a "variant group" that shares **one demand pool** for the group, instead of
+  per-Item demand accounting (`item_demand_qtys`);
+- In the selection layer, upgrade candidate items to groups and evaluate both variants per
+  demand unit, letting the solver choose chirality per copy;
+- To the collision engine a mirrored shape is just another polygon; `DTransformation` stays
+  proper-rigid and serialization is untouched.
+
+This would be strictly opt-in via a variant-group declaration API — default behavior and
+benchmark configurations unchanged.
+
+**Questions.**
+1. Would an opt-in feature along these lines be within scope for sparrow, given the
+   paper-faithful contribution policy?
+2. If not, would you still share any design objections or advice — we are prepared to carry
+   this in a fork either way.
+
+Happy to test a prototype on industrial instances if that would help.
+
+
+156 Prepare sparrow 0.2.0
+Prepare the package for the upcoming 0.2.0 release:
+
+- bump the crate version to `0.2.0`;
+- update `jagua-rs` to `0.8.1`;
+- raise the default `jagua-rs` collision threshold from `16` to `64`, the best shared default from the 17-instance parameter sweep;
+- replace the sparroWASM README links with Sparrow Studio.
+
+The threshold remains a simple static default; no runtime autotuner or additional algorithm complexity is introduced.
+
+## Release-wide performance check
+
+Comparing the February `ejor-snapshot` baseline with this PR head across all 17 repository benchmark instances, exploration throughput improved on every instance. The median gain was **33.6%**, with a **32.3% geometric mean** and a range of **9.7% to 54.0%**.
+
+These were paired 30-second, one-worker runs on Apple Silicon using nightly Rust, SIMD and `-C target-cpu=native`. An eight-instance sample using the default three workers closely reproduced the relative gains (`r = 0.981`, mean absolute difference `2.3` percentage points).
+
+The GitHub release remains an unpublished draft until this PR lands.
+
+
+154 Keep the TUI time label centered
+## Summary
+
+Keep the time progress label centered when the exploration/compression boundary marker does not overlap it. The label only moves aside when necessary to keep the marker visible.
+
+## Verification
+
+- `cargo check --release --features=tui`
+- `cargo test --release --features=tui tui::dashboard::tests`
+
+153 Name the ignored collision baseline
+Records the number of hazards deliberately preloaded into the collector, then uses that baseline to identify collision-free samples.
+
+This replaces the unexplained fixed length check without coupling collision classification to floating-point loss values.
+
+Checks:
+- cargo check --release
+- nightly SIMD cargo check --release
+
+152 sparrow TUI
+## Summary
+
+- add an opt-in `sparrow-tui` binary behind the `tui` feature
+- show search phase, feasibility, dimensions, progress budgets, collision progress, and scrollable structured logs in a ratatui dashboard
+- keep the packing visualization in the lightweight live HTML viewer and link it prominently from the dashboard
+- report separation and compression progress through `SolutionListener`
+- preserve phase interruption with Ctrl-C, support clean exit with `q`/Esc, and export the final SVG and JSON as soon as optimization finishes
+
+## Try it
+
+```bash
+RUSTFLAGS='-C target-cpu=native' RUSTUP_TOOLCHAIN=nightly \
+  cargo run --release --features tui --bin sparrow-tui -- \
+  -i data/input/swim.json
+```
+
+Open `data/live/live_viewer.html` beside the terminal for the live layout visualization.
+
+## Checks
+
+- `cargo test --features tui --bin sparrow-tui`
+- `cargo clippy --features tui --bin sparrow-tui -- -D warnings -A clippy::useless-borrows-in-formatting`
+
+This remains a draft while the dashboard layout and CLI experience are refined.
+
+
+151 Fix truncated minimum-loss logging
+## Summary
+
+- remove the redundant display precision from the already-formatted minimum loss
+- preserve the full three-significant-digit `numfmt` output
+
+## Verification
+
+- `cargo check --release --features=simd,only_final_svg --bin sparrow` on nightly with native CPU flags
+
+150 Update dependencies and replace deprecated itertools API
+## Summary
+
+- Replace deprecated `tuple_combinations` with the equivalent `array_combinations` call.
+- Update the declared minimum versions of `slotmap`, `ordered-float`, `rayon`, `numfmt`, and `clap` to the versions already selected by a fresh Cargo resolution.
+
+Sparrow does not track `Cargo.lock`, so the dependency changes update `Cargo.toml` without adding a generated lockfile.
+
+## Verification
+
+- Warning-free nightly all-target check with SIMD and final-SVG features.
+- Stable all-target tests.
+- Nightly SIMD all-target tests.
+- Nightly WASM library build.
+
+
+149 Speed up collision evaluation with early termination
+# Sparrow collision evaluation update
+
+This PR speeds up Sparrow's collision evaluation and moves collision traversal back onto the native jagua-rs pipeline. Sparrow continues to own loss calculation, sample rejection, and search policy.
+
+## Changes in this PR
+
+### Stop collision evaluation once a sample cannot win
+
+`CollisionLossEvaluator` accumulates weighted collision loss as jagua-rs discovers hazards. Its callback returns `true` once the positive accumulated loss proves that the sample cannot beat its current bound.
+
+Evaluation now follows an explicit two-stage decision:
+
+1. `collect_surrogate_collisions_until` screens the configured fail-fast pole prefix.
+2. If screening completes, `collect_poly_collisions_until` performs the exact polygon query.
+
+A stopped query returns `SampleEval::Invalid`. Its partial collision set and partial loss are discarded. If exact collection completes, Sparrow returns either `Clear` or the complete collision loss.
+
+### Use the native jagua-rs collision pipeline
+
+Sparrow now uses `jagua_rs::BasicHazardCollector` across surrogate screening and exact collection. The moving item's existing hazard is inserted before traversal so the collector's normal duplicate filtering skips self-collision.
+
+This removes Sparrow's custom collision traversal, specialized collector, bit-reversed edge iterator, insertion-index bookkeeping, and loss cache. Collision detection stays in jagua-rs; Sparrow's loss function stays in Sparrow.
+
+### Bound the SIMD collision-loss calculation
+
+The SIMD polygon collision-loss calculation accepts the remaining loss bound and stops when the accumulated non-negative overlap exceeds it. The unbounded function delegates to the same implementation with `f32::INFINITY`, so there is one arithmetic path for bounded and complete evaluation.
+
+### Configure surrogate screening by covered area
+
+Sparrow configures `SPSurrogateConfig::ff_pole_area_ratio` to `0.5`. jagua-rs derives the smallest largest-first pole prefix covering at least half of the polygon area once during surrogate construction, then reuses it for detection and collection.
+
+### Use jagua-rs 0.8.0 from crates.io
+
+The temporary git revision has been replaced by the published `jagua-rs = "0.8.0"` dependency. The `spp` feature remains enabled.
+
+### Add a PR benchmark gate
+
+The expensive benchmark batch runs when a draft PR becomes ready for review or when manually dispatched. Later pushes do not start it again automatically. The jobs run sequentially on a generic self-hosted runner, with no hardware-specific labels.
+
+## Performance
+
+| Measurement | Baseline | This PR | Improvement |
+|---|---:|---:|---:|
+| Direct Sparrow main plus jagua-rs main comparison | `960,705 eval/s` | `1,161,796 eval/s` | `+20.932%` |
+| Fixed-work native-pipeline ABBA comparison | `0.272068 M eval/s` | `0.321289 M eval/s` | `+18.091%` |
+| Early-rejection fixed-work screen | `5.911 M eval/s` | `6.707 M eval/s` | `+13.5%` |
+
+The native-pipeline ABBA comparison processed 2,097,152 fixed samples per run. All runs produced identical clear, collision, and invalid classifications. The early-rejection screen also produced identical classifications across 8.39 million samples.
+
+Configuring the fail-fast pole prefix by area instead of recalculating it during queries measured a further `+0.101%`, with identical evaluation counts.
+
+## Numerical behavior
+
+Accepted evaluations still collect every collision and calculate complete loss. Rejected evaluations may stop at a different floating-point addition prefix than before. Boundary testing found no decision difference at `full_loss.next_up()`; exact equality can differ by one ULP. This tolerance is accepted for the stochastic search process.
+
+Sequential exact-edge traversal can also change floating-point association compared with the removed bit-reversed order. Every exact edge is still checked once, and collision membership does not change.
+
+## Verification
+
+- Nightly SIMD all-target tests pass for `swim`, `trousers`, and `shirts`.
+- Nightly scalar all-target tests pass for the same workloads.
+- The crates.io `jagua-rs 0.8.0` package passes both configurations.
+- Independent fixed-work checks verified self-filtering, duplicate suppression, early-stop propagation, exact-pass completeness, exterior handling, containment, and finite and infinite bounds.
+- No unsafe code, new test fixture, or permanent benchmark instrumentation was added.
+
+
+148 perf: remove scalar SIMD tail with padded poles
+## Summary
+
+- pad the reusable pole SoA buffers to the four-lane SIMD width
+- clear reused padding and represent it as zero-radius circles
+- remove the scalar remainder loop from the overlap proxy
+- prevent `cargo fmt` from rewriting Sparrow's intentionally compact source layout
+
+The SIMD width is defined once for the SIMD module, and the SoA fields are restricted so callers cannot violate the padding invariant. Zero-radius padding contributes exactly zero through `min(r1, 0)`, so the overlap formula is unchanged apart from floating-point reduction order. Existing debug assertions continue to compare SIMD results against the scalar implementation.
+
+## Verification
+
+- `cargo fmt --all -- --check`
+- `RUSTUP_TOOLCHAIN=stable cargo test`
+- `RUSTUP_TOOLCHAIN=nightly RUSTFLAGS='-C target-cpu=native' cargo test --features simd`
+
+Both test configurations pass all three integration tests. A temporary focused padding-reuse test was used during development and removed after verification.
+
+## Performance
+
+Apple M3 Max, nightly release, `target-cpu=native`, `simd,only_final_svg`, seed 0, three workers, 60 seconds exploration per trial.
+
+### Nightly CI benchmark instances
+
+Three trials were run for every instance. The counts below are the three-trial totals (180 seconds per revision and instance).
+
+| Instance | Baseline evals | Padded evals | Change |
+|---|---:|---:|---:|
+| swim | 452,653,272 | 452,945,029 | +0.06% |
+| trousers | 620,749,786 | 620,407,148 | -0.06% |
+| shirts | 516,476,678 | 503,054,706 | -2.60% |
+| **Aggregate** | **1,589,879,736** | **1,576,406,883** | **-0.85%** |
+
+The individual `swim` trials changed by -1.42%, +5.04%, and -3.28%, illustrating the search-path variance; their aggregate is effectively a draw.
+
+### Additional sampled instances
+
+Five inputs were selected with `random.seed(20260818)`:
+
+| Instance | Baseline evals | Padded evals | Change |
+|---|---:|---:|---:|
+| gardeyn8_c | 130,365,078 | 137,003,814 | +5.09% |
+| gardeyn1 | 145,036,028 | 147,418,737 | +1.64% |
+| shapes0 | 166,921,002 | 173,264,528 | +3.80% |
+| gardeyn5 | 72,391,540 | 71,151,244 | -1.71% |
+| gardeyn4_c | 106,322,524 | 102,959,222 | -3.16% |
+| **Aggregate** | **621,036,172** | **631,797,545** | **+1.73%** |
+
+Floating-point reassociation changes the optimizer's search trajectory, so individual one-minute trials are noisy. The nightly-CI group is slightly negative while the five additional instances are positive; this should be treated as broadly performance-neutral, not evidence of a material speedup. A remainder-specific hybrid (scalar for a one-pole tail, padding for two or three) was also tested across seven instances; it was 1.37% slower in aggregate and was not retained.
+
+The configured pole limits are multiples of four, but actual imported surrogate counts often are not: depending on the instance, 8% to 63% of placed items have a non-multiple-of-four pole count.
+
+
+147 add workers and min-item-separation command line overrides
+These are useful for me, adding because I think others could benefit. Let me know if there are any obvious code quality improvements.
+
+146 Update itertools requirement from 0.14 to 0.15
+Updates the requirements on [itertools](https://github.com/rust-itertools/itertools) to permit the latest version.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a href="https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md">itertools's changelog</a>.</em></p>
+<blockquote>
+<h2>0.15.0</h2>
+<h3>Breaking</h3>
+<ul>
+<li>Restructure <code>Position</code> as struct instead of enum (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1042">#1042</a>, <a href="https://redirect.github.com/rust-itertools/itertools/issues/1043">#1043</a>)</li>
+<li>Canonicalize <code>all_equal_value</code>'s error type (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1032">#1032</a>)</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li>Add <code>*_with_hasher</code> adaptors (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1007">#1007</a>)</li>
+<li>Add strip_prefix and strip_prefix_by methods (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1104">#1104</a>)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Remove <code>Clone</code> bounds from <code>tuple_combinations</code> and <code>array_combinations</code>(<a href="https://redirect.github.com/rust-itertools/itertools/issues/1011">#1011</a>)</li>
+<li><code>must_use</code> for <code>collect_vec</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1009">#1009</a>)</li>
+<li>Make <code>izip!</code> temporary friendly (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1021">#1021</a>)</li>
+<li>Add <code>array_combinations_with_replacement</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1033">#1033</a>)</li>
+<li>Implement <code>Debug</code> for remaining public types (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1038">#1038</a>)</li>
+<li>Specialize <code>ExactlyOneError::count</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1046">#1046</a>)</li>
+<li>Implement <code>PeekingNext</code> for more types, in particular <code>vec::IntoIter</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1059">#1059</a>, <a href="https://redirect.github.com/rust-itertools/itertools/issues/1073">#1073</a>)</li>
+<li>Fix <code>PadUsing::next_back</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1082">#1082</a>)</li>
+<li>Introduce <code>[circular_]array_windows</code>, deprecate <code>tuple_windows</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1086">#1086</a>)</li>
+<li>Deprecate <code>tuple_combinations</code> (replaced by <code>array_combinations</code>) (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1085">#1085</a>)</li>
+</ul>
+<h3>Notable Internal Changes</h3>
+<ul>
+<li>Make <code>into_group_map</code> code more idiomatic (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1027">#1027</a>)</li>
+<li>Fix clippy lints (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1017">#1017</a>, <a href="https://redirect.github.com/rust-itertools/itertools/issues/1029">#1029</a>, <a href="https://redirect.github.com/rust-itertools/itertools/issues/1076">#1076</a>, <a href="https://redirect.github.com/rust-itertools/itertools/issues/1099">#1099</a>)</li>
+</ul>
+<h2>0.14.0</h2>
+<h3>Breaking</h3>
+<ul>
+<li>Increased MSRV to 1.63.0 (<a href="https://redirect.github.com/rust-itertools/itertools/issues/960">#960</a>)</li>
+<li>Removed generic parameter from <code>cons_tuples</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/988">#988</a>)</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li>Added <code>array_combinations</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/991">#991</a>)</li>
+<li>Added <code>k_smallest_relaxed</code> and variants (<a href="https://redirect.github.com/rust-itertools/itertools/issues/925">#925</a>)</li>
+<li>Added <code>next_array</code> and <code>collect_array</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/560">#560</a>)</li>
+<li>Implemented <code>DoubleEndedIterator</code> for <code>FilterOk</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/948">#948</a>)</li>
+<li>Implemented <code>DoubleEndedIterator</code> for <code>FilterMapOk</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/950">#950</a>)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Allow <code>Q: ?Sized</code> in <code>Itertools::contains</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/971">#971</a>)</li>
+<li>Improved hygiene of <code>chain!</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/943">#943</a>)</li>
+<li>Improved <code>into_group_map_by</code> documentation (<a href="https://redirect.github.com/rust-itertools/itertools/issues/1000">#1000</a>)</li>
+<li>Improved <code>tree_reduce</code> documentation (<a href="https://redirect.github.com/rust-itertools/itertools/issues/955">#955</a>)</li>
+<li>Improved discoverability of <code>merge_join_by</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/966">#966</a>)</li>
+<li>Improved discoverability of <code>take_while_inclusive</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/972">#972</a>)</li>
+<li>Improved documentation of <code>find_or_last</code> and <code>find_or_first</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/984">#984</a>)</li>
+<li>Prevented exponentially large type sizes in <code>tuple_combinations</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/945">#945</a>)</li>
+<li>Added <code>track_caller</code> attr for <code>asser_equal</code> (<a href="https://redirect.github.com/rust-itertools/itertools/issues/976">#976</a>)</li>
+</ul>
+<!-- raw HTML omitted -->
+</blockquote>
+<p>... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a href="https://github.com/rust-itertools/itertools/commit/37bd72aa6d58e594711d127b52418ca5e58b6091"><code>37bd72a</code></a> Update CHANGELOG.md: strip_prefix[_by]</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/86ec6359258e57a8af391fafc645d6ffab363bff"><code>86ec635</code></a> Use <code>ControlFlow</code> in <code>fold_while</code> implementation</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/d5897f7bb2283a34b736f539a369fe16dc9f6bb4"><code>d5897f7</code></a> refactor(strip_prefix): use try_for_each and drop PartialEq, Eq on StripPrefi...</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/b2a978abca1dc57f929f60e0be16d83e58f9558f"><code>b2a978a</code></a> feat(Itertools): add strip_prefix and strip_prefix_by methods</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/12b6ec6f91eb83eebe4ac150e53aca14365cd894"><code>12b6ec6</code></a> Update CHANGELOG.md for all_equal_value_error's error type</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/121821ed16365a39c015449a3872708fd5dcdfdd"><code>121821e</code></a> AllEqualValueError implements std::error::Error</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/adac44e4278b087033d23408652e540aef5b22f0"><code>adac44e</code></a> Introduce AllEqualValueError</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/5707384b6a3a675c65e12b96e71335e9ce857b16"><code>5707384</code></a> Update CHANGELOG.md</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/df60ff016bf31f5752827808b375d36b0a101e33"><code>df60ff0</code></a> Update CHANGELOG.md</li>
+<li><a href="https://github.com/rust-itertools/itertools/commit/113b850b9d68406dda7c428d31992002c77eebad"><code>113b850</code></a> Update CHANGELOG.md to include with_hasher</li>
+<li>Additional commits viewable in <a href="https://github.com/rust-itertools/itertools/compare/v0.14.0...v0.15.0">compare view</a></li>
+</ul>
+</details>
+<br />
+
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+
+</details>
+
+145 Code quality
+Raising clippy lint level to improve code quality.
+
+Most fixes are automatic and come from `cargo clippy --fix`.
+
+142 bump `jagua-rs` v0.7.1
+
+
+140 Multi-plate support
+For example, let's define surface areas of 2000x2000 and 1000x1000, and a pool, nest them together in the most efficient way possible.
+
+I tried to make something similar by writing a wrapper in Python, but I don't know Rust well enough to submit a PR.
+
+139 bump/jagua-rs
+
+
+138 experiment with a compression phase that does many more shallow attempts
+
+
+137 Fix duplicate orientation in continuous rotation sampling
+Continuous sampling included a duplicate orientation (0 and 2*pi). Rotations are now sampled [0, 2*pi).
+
+136 Fix rotation normalization in `dtransfs_are_similar`
+`% 2.0 * PI` was parsed as `(% 2.0) * PI` instead of `% (2.0 * PI)`, causing incorrect sample similarity detection
+
+135 Python lib
+I'd like to see this great project in Python using tools like Maturin or raw implement
+
+134 replace `rand_xoshiro` with `rand`
+rand 0.10 now includes `rand::rngs::Xoshiro256PlusPlus`
+
+132 rand 0.10 and optimized imports
+
+
+131 Update rand requirement from 0.9 to 0.10
+Updates the requirements on [rand](https://github.com/rust-random/rand) to permit the latest version.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a href="https://github.com/rust-random/rand/blob/master/CHANGELOG.md">rand's changelog</a>.</em></p>
+<blockquote>
+<h2>[0.10.0] - 2026-02-08</h2>
+<h3>Changes</h3>
+<ul>
+<li>The dependency on <code>rand_chacha</code> has been replaced with a dependency on <code>chacha20</code>. This changes the implementation behind <code>StdRng</code>, but the output remains the same. There may be some API breakage when using the ChaCha-types directly as these are now the ones in <code>chacha20</code> instead of <code>rand_chacha</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1642">#1642</a>).</li>
+<li>Rename fns <code>IndexedRandom::choose_multiple</code> -&gt; <code>sample</code>, <code>choose_multiple_array</code> -&gt; <code>sample_array</code>, <code>choose_multiple_weighted</code> -&gt; <code>sample_weighted</code>, struct <code>SliceChooseIter</code> -&gt; <code>IndexedSamples</code> and fns <code>IteratorRandom::choose_multiple</code> -&gt; <code>sample</code>, <code>choose_multiple_fill</code> -&gt; <code>sample_fill</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1632">#1632</a>)</li>
+<li>Use Edition 2024 and MSRV 1.85 (<a href="https://redirect.github.com/rust-random/rand/issues/1653">#1653</a>)</li>
+<li>Let <code>Fill</code> be implemented for element types, not sliceable types (<a href="https://redirect.github.com/rust-random/rand/issues/1652">#1652</a>)</li>
+<li>Fix <code>OsError::raw_os_error</code> on UEFI targets by returning <code>Option&lt;usize&gt;</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1665">#1665</a>)</li>
+<li>Replace fn <code>TryRngCore::read_adapter(..) -&gt; RngReadAdapter</code> with simpler struct <code>RngReader</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1669">#1669</a>)</li>
+<li>Remove fns <code>SeedableRng::from_os_rng</code>, <code>try_from_os_rng</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1674">#1674</a>)</li>
+<li>Remove <code>Clone</code> support for <code>StdRng</code>, <code>ReseedingRng</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1677">#1677</a>)</li>
+<li>Use <code>postcard</code> instead of <code>bincode</code> to test the serde feature (<a href="https://redirect.github.com/rust-random/rand/issues/1693">#1693</a>)</li>
+<li>Avoid excessive allocation in <code>IteratorRandom::sample</code> when <code>amount</code> is much larger than iterator size (<a href="https://redirect.github.com/rust-random/rand/issues/1695">#1695</a>)</li>
+<li>Rename <code>os_rng</code> -&gt; <code>sys_rng</code>, <code>OsRng</code> -&gt; <code>SysRng</code>, <code>OsError</code> -&gt; <code>SysError</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1697">#1697</a>)</li>
+<li>Rename <code>Rng</code> -&gt; <code>RngExt</code> as upstream <code>rand_core</code> has renamed <code>RngCore</code> -&gt; <code>Rng</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1717">#1717</a>)</li>
+</ul>
+<h3>Additions</h3>
+<ul>
+<li>Add fns <code>IndexedRandom::choose_iter</code>, <code>choose_weighted_iter</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1632">#1632</a>)</li>
+<li>Pub export <code>Xoshiro128PlusPlus</code>, <code>Xoshiro256PlusPlus</code> prngs (<a href="https://redirect.github.com/rust-random/rand/issues/1649">#1649</a>)</li>
+<li>Pub export <code>ChaCha8Rng</code>, <code>ChaCha12Rng</code>, <code>ChaCha20Rng</code> behind <code>chacha</code> feature (<a href="https://redirect.github.com/rust-random/rand/issues/1659">#1659</a>)</li>
+<li>Fn <code>rand::make_rng() -&gt; R where R: SeedableRng</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1734">#1734</a>)</li>
+</ul>
+<h3>Removals</h3>
+<ul>
+<li>Removed <code>ReseedingRng</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1722">#1722</a>)</li>
+<li>Removed unused feature &quot;nightly&quot; (<a href="https://redirect.github.com/rust-random/rand/issues/1732">#1732</a>)</li>
+<li>Removed feature <code>small_rng</code> (<a href="https://redirect.github.com/rust-random/rand/issues/1732">#1732</a>)</li>
+</ul>
+<p><a href="https://redirect.github.com/rust-random/rand/issues/1632">#1632</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1632">rust-random/rand#1632</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1642">#1642</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1642">rust-random/rand#1642</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1649">#1649</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1649">rust-random/rand#1649</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1652">#1652</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1652">rust-random/rand#1652</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1653">#1653</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1653">rust-random/rand#1653</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1659">#1659</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1659">rust-random/rand#1659</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1665">#1665</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1665">rust-random/rand#1665</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1669">#1669</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1669">rust-random/rand#1669</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1674">#1674</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1674">rust-random/rand#1674</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1677">#1677</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1677">rust-random/rand#1677</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1693">#1693</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1693">rust-random/rand#1693</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1695">#1695</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1695">rust-random/rand#1695</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1697">#1697</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1697">rust-random/rand#1697</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1717">#1717</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1717">rust-random/rand#1717</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1722">#1722</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1722">rust-random/rand#1722</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1732">#1732</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1732">rust-random/rand#1732</a>
+<a href="https://redirect.github.com/rust-random/rand/issues/1734">#1734</a>: <a href="https://redirect.github.com/rust-random/rand/pull/1734">rust-random/rand#1734</a></p>
+<h2>[0.9.2] - 2025-07-20</h2>
+<h3>Deprecated</h3>
+<ul>
+<li>Deprecate <code>rand::rngs::mock</code> module and <code>StepRng</code> generator (<a href="https://redirect.github.com/rust-random/rand/issues/1634">#1634</a>)</li>
+</ul>
+<!-- raw HTML omitted -->
+</blockquote>
+<p>... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a href="https://github.com/rust-random/rand/commit/acc5f246d3338ffea40aa0f25a46f84d6d19db8d"><code>acc5f24</code></a> Prepare v0.10.0 releases (<a href="https://redirect.github.com/rust-random/rand/issues/1729">#1729</a>)</li>
+<li><a href="https://github.com/rust-random/rand/commit/95c51651c904ca8e77cdec5ebb6f218bb505f18f"><code>95c5165</code></a> Add fn rand::make_rng (<a href="https://redirect.github.com/rust-random/rand/issues/1734">#1734</a>)</li>
+<li><a href="https://github.com/rust-random/rand/commit/146da581490e534332a6018c15d7765b4c16851e"><code>146da58</code></a> CHANGELOG: add PR links (<a href="https://redirect.github.com/rust-random/rand/issues/1738">#1738</a>)</li>
+<li><a href="https://github.com/rust-random/rand/commit/8cacd6da6df9256d13d8ceb499310844227379fd"><code>8cacd6d</code></a> README tweaks (<a href="https://redirect.github.com/rust-random/rand/issues/1737">#1737</a>)</li>
+<li><a href="https://github.com/rust-random/rand/commit/28e3df866fdf2a1892abce84a0832c1eb15511ef"><code>28e3df8</code></a> Update chacha20: use ChaChaCore directly; remove bytes_until_reseed field (<a href="https://redirect.github.com/rust-random/rand/issues/1">#1</a>...</li>
+<li><a href="https://github.com/rust-random/rand/commit/03db3110d0224cf5c9ae7b4462e58f4dca4a5293"><code>03db311</code></a> Replace fn reseed_and_generate with try_to_reseed</li>
+<li><a href="https://github.com/rust-random/rand/commit/b14483e6abd464c2745ed701cebf214a0f6fb374"><code>b14483e</code></a> Apply inline attr to fn generate</li>
+<li><a href="https://github.com/rust-random/rand/commit/fda8f74872f759cf72514c84dec30033c04f60d1"><code>fda8f74</code></a> Remove bytes_until_reseed field</li>
+<li><a href="https://github.com/rust-random/rand/commit/213bb3bd4270df73bdd4885c2bf5682dce73c03d"><code>213bb3b</code></a> Bump chacha20 to 0.10.0-rc.11</li>
+<li><a href="https://github.com/rust-random/rand/commit/72afe1e973fcd83d840cf597888223072bbdb04c"><code>72afe1e</code></a> Minor tweaks; prepare v0.10.0-rc.9 (<a href="https://redirect.github.com/rust-random/rand/issues/1736">#1736</a>)</li>
+<li>Additional commits viewable in <a href="https://github.com/rust-random/rand/compare/rand_core-0.9.1...0.10.0">compare view</a></li>
+</ul>
+</details>
+<br />
+
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+
+</details>
+
+130 Question: How to specify minimal gap allowed between objects?
+Hi, 
+    I want to specify the minimal gap allowed between objects because I find the gap sometimes is a little bit too large for my usecase, but sometimes the gap is too small(two objects is too close and clip together).
+
+Thank you for your work.
+
+129 Update rand_xoshiro requirement from 0.7 to 0.8
+Updates the requirements on [rand_xoshiro](https://github.com/rust-random/rngs) to permit the latest version.
+<details>
+<summary>Commits</summary>
+<ul>
+<li>See full diff in <a href="https://github.com/rust-random/rngs/commits">compare view</a></li>
+</ul>
+</details>
+<br />
+
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+
+</details>
+
+128 Update getrandom requirement from 0.3 to 0.4
+Updates the requirements on [getrandom](https://github.com/rust-random/getrandom) to permit the latest version.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a href="https://github.com/rust-random/getrandom/blob/master/CHANGELOG.md">getrandom's changelog</a>.</em></p>
+<blockquote>
+<h2>[0.4.0] - 2026-02-02</h2>
+<h3>Added</h3>
+<ul>
+<li><code>RawOsError</code> type alias <a href="https://redirect.github.com/rust-random/getrandom/issues/739">#739</a></li>
+<li><code>SysRng</code> behind new feature <code>sys_rng</code> <a href="https://redirect.github.com/rust-random/getrandom/issues/751">#751</a></li>
+<li>WASIp3 support <a href="https://redirect.github.com/rust-random/getrandom/issues/779">#779</a></li>
+<li><code>extern_impl</code> opt-in backend <a href="https://redirect.github.com/rust-random/getrandom/issues/786">#786</a> <a href="https://redirect.github.com/rust-random/getrandom/issues/794">#794</a></li>
+<li>Motor OS support <a href="https://redirect.github.com/rust-random/getrandom/issues/797">#797</a></li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Use Edition 2024 and MSRV 1.85 <a href="https://redirect.github.com/rust-random/getrandom/issues/749">#749</a></li>
+</ul>
+<p><a href="https://redirect.github.com/rust-random/getrandom/issues/739">#739</a>: <a href="https://redirect.github.com/rust-random/getrandom/pull/739">rust-random/getrandom#739</a>
+<a href="https://redirect.github.com/rust-random/getrandom/issues/749">#749</a>: <a href="https://redirect.github.com/rust-random/getrandom/pull/749">rust-random/getrandom#749</a>
+<a href="https://redirect.github.com/rust-random/getrandom/issues/751">#751</a>: <a href="https://redirect.github.com/rust-random/getrandom/pull/751">rust-random/getrandom#751</a>
+<a href="https://redirect.github.com/rust-random/getrandom/issues/779">#779</a>: <a href="https://redirect.github.com/rust-random/getrandom/pull/779">rust-random/getrandom#779</a>
+<a href="https://redirect.github.com/rust-random/getrandom/issues/786">#786</a>: <a href="https://redirect.github.com/rust-random/getrandom/pull/786">rust-random/getrandom#786</a>
+<a href="https://redirect.github.com/rust-random/getrandom/issues/794">#794</a>: <a href="https://redirect.github.com/rust-random/getrandom/pull/794">rust-random/getrandom#794</a></p>
+<h2>[0.3.4] - 2025-10-14</h2>
+<h3>Major change to <code>wasm_js</code> backend</h3>
+<p>Now, when the <code>wasm_js</code> feature is enabled, the <code>wasm_js</code> backend will be used
+by default. Users of <code>wasm32-unknown-unknown</code> targeting JavaScript environments
+like the Web and Node.js will no longer need to specify:</p>
+<pre><code>--cfg getrandom_backend=&quot;wasm_js&quot;
+</code></pre>
+<p>in <code>RUSTFLAGS</code> for the crate to compile. They can now simple enable a feature.</p>
+<p>Note: this should not affect non-JS users of the <code>wasm32-unknown-unknown</code>
+target. Using <code>--cfg getrandom_backend</code> will still override the source of
+randomness <em>even if</em> the <code>wasm_js</code> feature is enabled. This includes
+<code>--cfg getrandom_backend=custom</code> and <code>--cfg getrandom_backend=unsupported</code>.</p>
+<p>For more information, see the discussions in <a href="https://redirect.github.com/rust-random/getrandom/issues/671">#671</a>, <a href="https://redirect.github.com/rust-random/getrandom/issues/675">#675</a>, and <a href="https://redirect.github.com/rust-random/getrandom/issues/730">#730</a>.</p>
+<h3>Added</h3>
+<ul>
+<li><code>unsupported</code> opt-in backend <a href="https://redirect.github.com/rust-random/getrandom/issues/667">#667</a></li>
+<li><code>windows_legacy</code> opt-in backend <a href="https://redirect.github.com/rust-random/getrandom/issues/724">#724</a></li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Implement Memory Sanitizer unpoisoning more precisely <a href="https://redirect.github.com/rust-random/getrandom/issues/678">#678</a></li>
+<li>Relax MSRV for the <code>linux_raw</code> opt-in backend on ARM targets <a href="https://redirect.github.com/rust-random/getrandom/issues/688">#688</a></li>
+<li>Use <code>getrandom</code> syscall on all RISC-V Linux targets <a href="https://redirect.github.com/rust-random/getrandom/issues/699">#699</a></li>
+<li>Replaced <code>wasi</code> dependency with <code>wasip2</code> <a href="https://redirect.github.com/rust-random/getrandom/issues/721">#721</a></li>
+<li>Enable <code>wasm_js</code> backend by default if the <code>wasm_js</code> feature is enabled <a href="https://redirect.github.com/rust-random/getrandom/issues/730">#730</a></li>
+</ul>
+<h3>Removed</h3>
+<!-- raw HTML omitted -->
+</blockquote>
+<p>... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a href="https://github.com/rust-random/getrandom/commit/35fd5af2ed77b4a103b5b9a5248f0b8cd56c7aaa"><code>35fd5af</code></a> Prepare v0.4.0 release (<a href="https://redirect.github.com/rust-random/getrandom/issues/798">#798</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/269bc59fbc42bf43cab144542fa4ccd62aa58763"><code>269bc59</code></a> ci: fix tests.yml (<a href="https://redirect.github.com/rust-random/getrandom/issues/799">#799</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/1fce070f75c5d695372d7f6c5649d74a2f9effaf"><code>1fce070</code></a> Rename <code>extern_item_impls</code> opt-in backend to <code>extern_impl</code> (<a href="https://redirect.github.com/rust-random/getrandom/issues/794">#794</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/887775d2535f3b9048326cd2e06a1afc5fe73b78"><code>887775d</code></a> Add rdrand backend for Motor OS (<a href="https://redirect.github.com/rust-random/getrandom/issues/797">#797</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/2e35077901555d278c54f156626ae5effa39729c"><code>2e35077</code></a> Update license year (<a href="https://redirect.github.com/rust-random/getrandom/issues/795">#795</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/2e15731546515efe9681cce87806bb83ef4f5975"><code>2e15731</code></a> Add <code>extern_item_impls</code> opt-in backend (<a href="https://redirect.github.com/rust-random/getrandom/issues/786">#786</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/698db3b4d2218c202478abe989109e2bcbb33dc8"><code>698db3b</code></a> Bump <code>wasip3</code> to v0.4 (<a href="https://redirect.github.com/rust-random/getrandom/issues/790">#790</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/ebc99b6f5f18484329760255b3c057d0e04b9577"><code>ebc99b6</code></a> readme: fix outdated Windows 10 entry (<a href="https://redirect.github.com/rust-random/getrandom/issues/792">#792</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/56a296181458f8ce8b0c874a51c8c8dddc54e173"><code>56a2961</code></a> Enable lints in Cargo.toml (<a href="https://redirect.github.com/rust-random/getrandom/issues/791">#791</a>)</li>
+<li><a href="https://github.com/rust-random/getrandom/commit/4f596a91886ae8fc31abe3065cde2088c11d712e"><code>4f596a9</code></a> ci: check docs with enabled <code>sys_rng</code> feature (<a href="https://redirect.github.com/rust-random/getrandom/issues/789">#789</a>)</li>
+<li>Additional commits viewable in <a href="https://github.com/rust-random/getrandom/compare/v0.3.0...v0.4.0">compare view</a></li>
+</ul>
+</details>
+<br />
+
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+
+</details>
+
+127 feat/more_comments
+
+
+126 Spyrrow overlap problem
+When the number of items becomes relatively large (e.g., 40–100), Spyrrow frequently produces persistent overlaps and struggles to converge to high-quality solutions.
+
+Are there effective strategies to mitigate this issue, such as modifications to the optimization process, initialization schemes, or constraint handling, to improve performance in high-cardinality settings?
+
+In addition, for instances involving structurally identical items, are there recommended ways to exploit this symmetry—either through grouped optimization, parameter sharing, or specialized initialization—to enable Spyrrow to achieve more stable and higher-quality packing results?
+
+125 (#124) Warm start
+closes #124
+
+123 Prefer swapping colliding items during disruption
+
+
+121 Enable items to remain fixed in a position defined in the input file
+Hello,
+
+I am playing with this library and wanted to run some simulations starting from a case where there were already pieces positioned within the space that could not be moved. 
+
+Is there a parameter in the input file that allows me to do this? 
+Or a quick modification that would allow me to do so?
+
+Thank you.
+
+120 Fix clippy warnings
+Currently, running `cargo clippy` on the main branch generates 30 warnings (24 from the `sparrow` lib and 6 from the `bench` binary).
+
+This PR applies automatic fixes proposed by clippy and manually implements the changes required to fix the remaining warnings.
+
+124 Support for Warm-Start / Resume From Existing Solution in Strip Packing
+Hi, and thanks a lot for the great work on jagua-rs (and spyrrow).
+
+
+🎯 Feature Request: Warm Start / Resume Capability
+
+Currently, StripPackingInstance.solve() always starts the search from scratch with no option to:
+
+provide an initial solution (e.g., a previously found layout),
+
+resume from a partially explored state,
+
+or influence the solver using a known good arrangement as a starting point.
+
+For large item counts (N > 50), this would be extremely useful, because:
+
+most runs converge to similar solutions with the same seed,
+
+improvements become very rare even with long computation times,
+
+a previously found “good but not optimal” solution could guide the solver away from repeatedly exploring the same local minima.
+
+📌 Proposed API Idea (High-Level)
+
+For example:
+
+`fn solve_with_initial(
+    &self,
+    initial_solution: &StripPackingSolution,
+    config: &StripPackingConfig,
+) -> StripPackingSolution`
+
+
+Or on the Python side (spyrrow):
+
+`instance.solve(initial_solution=my_previous_solution, config=cfg)`
+
+
+Alternatively, a resume() function using an exported intermediate state would also work.
+
+
+It would greatly improve solver diversity and final packing quality.
+
+It would allow iterative refinement loops (reduce strip height → resume → refine).
+
+It would reduce total compute time for users exploring stepwise height decreases.
+
+It aligns with workflows in industrial cutting & nesting applications.
+
+
+Would This Be Feasible?
+
+Even minimal support (e.g., seeding the quadtree or initial placement with a user-provided layout) would already provide strong benefits.
+
+I’d be very happy to test early prototypes or contribute minimal helper code if needed.
+
+Thanks again for maintaining this awesome project!
+
+117 Deterministic behavior?
+I compared two runs on the same data, with and without the SIMD feature, with a fixed seed and a single worker. While they start out identical (except the SIMD version is a bit faster), they eventually start to behave differently (observed by printing out improved solutions in a listener).
+
+Is this expected? Does the SIMD implementation uses a different algorithm, or some instructions have different floating-point precision?
+
+It's not a deal-breaker at all, feel free to close the issue. I just thought to report it for curiosity, and for the odd chance it indicates a potential issue/bug.
+
+Thanks a lot for sharing your work, it's always great to see actual code coming with academic research!
+
+113 Poor SIMD version performance.
+I've run a few tests on an AMD Ryzen 7 3800X 8-core CPU and observed a decreased performance with SIMD build. Here are the results for the same input file [trees.json](https://github.com/user-attachments/files/23694579/trees.json), demanding 41 copies of a simple non-convex polygon. All runs were with 7 workers and early termination disabled.
+
+- strip_width 3.8635 achieved in 1 hour with `spyrrow` 
+- strip_width 3.8449 achieved in 2 hours with `spyrrow`
+- strip_width 3.8745 achieved in 1 hour with `--release --features=only_final_svg` 
+- strip_width 3.9133 achieved in 1 hour with `--release --features=simd,only_final_svg` 
+
+For some reason, SIMD version produced the worst result. I successfully installed the nightly build and configured my session with:
+```
+export RUSTFLAGS='-C target-cpu=native'
+export RUSTUP_TOOLCHAIN=nightly
+```
+Is there a way to double-check that SIMD instructions were actually used? My CPU supports up to AVX2 instructions.
+ 
+ 
+
+
+
+ 
+
+
+111 Update ndarray requirement from 0.16 to 0.17
+Updates the requirements on [ndarray](https://github.com/rust-ndarray/ndarray) to permit the latest version.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a href="https://github.com/rust-ndarray/ndarray/releases">ndarray's releases</a>.</em></p>
+<blockquote>
+<h2>0.17.1</h2>
+<p>Version 0.17.1 provides a patch to fix the originally-unsound implementation of the new array reference types.</p>
+<p>The reference types are now all unsized. Practically speaking, this has one major implication: writing functions and traits that accept <code>RawRef</code> and <code>LayoutRef</code> will now need a <code>+ ?Sized</code> bound to work ergonomically with <code>ArrayRef</code>. For example, the release notes for 0.17.0 said</p>
+<blockquote>
+<h4>Reading / Writing Shape: <code>LayoutRef&lt;A, D&gt;</code></h4>
+<p>LayoutRef lets functions view or modify shape/stride information without touching data.
+This replaces verbose signatures like:</p>
+<pre lang="rust"><code>fn alter_view&lt;S&gt;(a: &amp;mut ArrayBase&lt;S, Ix1&gt;)
+where S: Data&lt;Elem = f64&gt;;
+</code></pre>
+<p>Use AsRef / AsMut for best compatibility:</p>
+<pre lang="rust"><code>fn alter_shape&lt;T&gt;(a: &amp;mut T)
+where T: AsMut&lt;LayoutRef&lt;f64&gt;&gt;;
+</code></pre>
+</blockquote>
+<p>However, these functions now need an additional bound to allow for callers to pass in <code>&amp;ArrayRef</code> types:</p>
+<pre lang="rust"><code>fn alter_shape&lt;T&gt;(a: &amp;mut T)
+where T: AsMut&lt;LayoutRef&lt;f64&gt;&gt; + ?Sized; // Added bound here
+</code></pre>
+<p>A huge thank you to Sarah Quiñones (<a href="https://github.com/sarah-quinones"><code>@​sarah-quinones</code></a>) for catching the original unsound bug and helping to fix it. She does truly excellent work with <a href="https://codeberg.org/sarah-quinones/faer"><code>faer-rs</code></a>; check it out!</p>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a href="https://github.com/rust-ndarray/ndarray/blob/master/RELEASES.md">ndarray's changelog</a>.</em></p>
+<blockquote>
+<h1>Version 0.17.1 (2025-11-02)</h1>
+<p>Version 0.17.1 provides a patch to fix the originally-unsound implementation of the new array reference types.</p>
+<p>The reference types are now all unsized.
+Practically speaking, this has one major implication: writing functions and traits that accept <code>RawRef</code> and <code>LayoutRef</code> will now need a <code>+ ?Sized</code> bound to work ergonomically with <code>ArrayRef</code>.
+For example, the release notes for 0.17.0 said</p>
+<blockquote>
+<h4>Reading / Writing Shape: <code>LayoutRef&lt;A, D&gt;</code></h4>
+<p>LayoutRef lets functions view or modify shape/stride information without touching data.
+This replaces verbose signatures like:</p>
+<pre lang="rust"><code>fn alter_view&lt;S&gt;(a: &amp;mut ArrayBase&lt;S, Ix1&gt;)
+where S: Data&lt;Elem = f64&gt;;
+</code></pre>
+<p>Use AsRef / AsMut for best compatibility:</p>
+<pre lang="rust"><code>fn alter_shape&lt;T&gt;(a: &amp;mut T)
+where T: AsMut&lt;LayoutRef&lt;f64&gt;&gt;;
+</code></pre>
+</blockquote>
+<p>However, these functions now need an additional bound to allow for callers to pass in <code>&amp;ArrayRef</code> types:</p>
+<pre lang="rust"><code>fn alter_shape&lt;T&gt;(a: &amp;mut T)
+where T: AsMut&lt;LayoutRef&lt;f64&gt;&gt; + ?Sized; // Added bound here
+</code></pre>
+<p>A huge thank you to Sarah Quiñones (<a href="https://github.com/sarah-quinones"><code>@​sarah-quinones</code></a>) for catching the original unsound bug and helping to fix it.
+She does truly excellent work with <a href="https://codeberg.org/sarah-quinones/faer"><code>faer-rs</code></a>; check it out!</p>
+<h1>Version 0.17.0 (2025-10-14) [YANKED]</h1>
+<p>Version 0.17.0 introduces a new <strong>array reference type</strong> — the preferred way to write functions and extension traits in <code>ndarray</code>.<br />
+This release is fully backwards-compatible but represents a major usability improvement.<br />
+The first section of this changelog explains the change in detail.</p>
+<p>It also includes numerous new methods, math functions, and internal improvements — all credited below.</p>
+<h2>A New Way to Write Functions</h2>
+<h3>TL;DR</h3>
+<p><code>ndarray</code> 0.17.0 adds new reference types for writing functions and traits that work seamlessly with owned arrays and views.</p>
+<p>When writing functions that accept array arguments:</p>
+<ul>
+<li><strong>Use <code>&amp;ArrayRef&lt;A, D&gt;</code></strong> to read elements from any array.</li>
+<li><strong>Use <code>&amp;mut ArrayRef&lt;A, D&gt;</code></strong> to modify elements.</li>
+<li><strong>Use <code>&amp;T where T: AsRef&lt;LayoutRef&lt;A, D&gt;&gt;</code></strong> to inspect shape/stride only.</li>
+<li><strong>Use <code>&amp;mut T where T: AsMut&lt;LayoutRef&lt;A, D&gt;&gt;</code></strong> to modify shape/stride only.</li>
+</ul>
+<p>All existing function signatures continue to work; these new types are fully opt-in.</p>
+<!-- raw HTML omitted -->
+</blockquote>
+<p>... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/66dc0e16a5323408102a8f7c1e5b70183f1a3634"><code>66dc0e1</code></a> chore: Release</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/85e712f65c714888adbd9405e35aed8edbe107b4"><code>85e712f</code></a> Add a changelog for 0.17.1 (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1538">#1538</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/1579da4faaf25cf3375b3201164c1a03fbf0cc2a"><code>1579da4</code></a> Document + ?Sized in a few more places (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1537">#1537</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/dc331a7416e5de32b40b417a5397620f8e918056"><code>dc331a7</code></a> Fix clippy lint <code>cast_slice_from_raw_parts</code> (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1536">#1536</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/7c56e84f04e3f0f29267b952fc252699cd70391a"><code>7c56e84</code></a> Update the docs and examples for the new <code>Sized</code> implementation (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1535">#1535</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/a3b3537788c799025fc7317a15869efbf7ec69e4"><code>a3b3537</code></a> Makes the reference types sound via a DST (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1532">#1532</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/e6bf80445525ded975cef8f456daad3142b09ccc"><code>e6bf804</code></a> Mention the used rand version 0.9 in ndarray-rand (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1533">#1533</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/6cd209bd02a0916b9c418ec4bfd81aa7addb8c4f"><code>6cd209b</code></a> Release ndarray 0.17.0 (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1529">#1529</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/b4e76582d19bf756394eb6e5723889d8995e5306"><code>b4e7658</code></a> Update configurations for cargo-release (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1528">#1528</a>)</li>
+<li><a href="https://github.com/rust-ndarray/ndarray/commit/8a39cadfe80e95b522616ed76d257225411be7d2"><code>8a39cad</code></a> Add a changelog for Version 0.17.0 (<a href="https://redirect.github.com/rust-ndarray/ndarray/issues/1527">#1527</a>)</li>
+<li>Additional commits viewable in <a href="https://github.com/rust-ndarray/ndarray/compare/0.16.0...0.17.1">compare view</a></li>
+</ul>
+</details>
+<br />
+
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+
+</details>
+
+110 how to get absolute position?
+first of all I would like to thank you for the great library and you awesome work!!!
+I would like to use it and I see that the effect is great, but I have a bit of a problem reading the end positions.... Do you know how you could read the absolute position for each element and how to calculate it?
+when I try to apply shifts (json.solution.layout.placed_items.*.transformation.translation), all objects are outside the canvas, Ive test it with multiple different files and all have the same issue... 
+Do I need to perform any additional calculations there?
+
+for example thats part of final_result.json 
+```
+...
+  "strip_height": 3508.0,
+  "solution": {
+    "strip_width": 2494.1934,
+    "layout": {
+      "container_id": 0,
+      "placed_items": [
+        {
+          "item_id": 13,
+          "transformation": {
+            "rotation": -3.1415925,
+            "translation": [
+              2622.968,
+              4474.755
+            ]
+          }
+        },
+        {
+          "item_id": 14,
+          "transformation": {
+            "rotation": -3.1415925,
+            "translation": [
+              2592.957,
+              1514.7656
+            ]
+          }
+        },
+        {
+          "item_id": 12,
+          "transformation": {
+            "rotation": 1.5707964,
+            "translation": [
+              4487.66,
+              0.64038086
+            ]
+          }
+        },
+```
+
+109 Improved handling of edge cases
+closes #108 
+
+108 Support limit cases for items
+I would like some better ( more Result::Err or 0 strip-width) result from sparrow when provided with the following cases:
+
+- "items":[] in JSON -> no items
+- one item with demand at 0
+- one item with demand at 1 -> this one seems the hardest to me, when free rotation is allowed. one needs to find the best rotation. 
+
+It would help with using sparrow as a library #99 
+
+Best Regards, 
+
+Paul
+
+107 Every Algorithm from the paper is referenced to its corresponding function
+
+
+106 Set quadtree_depth to 4 for better average speed across real-world instances
+
+
+105 smallrng replaced with xoshiro to enhance portability
+
+
+104 Add WASM compatibility 
+
+
+103 [jagua-rs] Concavities closing preprocessor enabled
+
+
+100 CLI Time arguments
+Hello, 
+
+When testing spyrrow, I noticed that when you refactored the way your cli code works, the time given by the cli were not taken into account anymore.
+The ratios of Exploration Time and Compression Time didn't add to 1 either. 
+So I propose this simple fix in order to make the cli behave the way one would expect.
+
+Paul Durand-Lupinski
+
+99 Usage as a rust library
+Hello!
+
+Fantastic implementation you have here! 
+
+Are there any plans to make this usable as a library? Instead of using the command line, I would like to use it from another rust project.
+
+Thanks again!
+
+98 jagua-rs bump
+
+
+97 Early termination mechanisms
+fixes #95
+
+96 Provide benchmark to test evals/s `cargo bench`
+
+
+95 Enable termination strategies to be used
+
+
+94 Abstract SolutionExporter and Terminator #93
+
+
+93 Abstract `SolutionExporter` and `Terminator`
+Would enable more flexible use of `sparrow` outside of the CLI desktop environment
+
+92 Experiment with draining the solution pool
+
+
+91 streamline quantify_collision_poly_container
+
+
+90 Support continuous rotation of items
+
+
+89 Support for continuous rotation added
+closes #90 
+
+88 jagua-rs sync
+
+
+87 Exp/75percentile
+
+
+86 further refining the disruption mechanism
+
+
+85 Improve documentation for coordinate descent refinement
+Will not be explained in detail in the paper, so high quality documentation is crucial
+
+84 more robust local minima disruption
+
+
+83 CDEConfig modifications
+
+
+81 assert!(strip_width_is_in_check(...)) is too aggressive
+> Hello,
+> 
+> I noticed a problem which might be connected with the problem at hand.
+> 
+> [rotation_bad.json](https://github.com/user-attachments/files/20566022/rotation_bad.json)
+> Here a rectangle is defined but its initial rotation make it not fit inside the strip but a 90° rotation ( allowed in the instance) make the items able to be nested.
+>  
+
+ _Originally posted by @PaulDL-RS in [#78](https://github.com/JeroenGar/sparrow/issues/78#issuecomment-2934347018)_
+
+80 How to reconstruct the nesting from the json ouput ?
+Hello, 
+
+With the following solution, 
+
+[final_translation_issue.json](https://github.com/user-attachments/files/20566166/final_translation_issue.json)
+
+I have a hard time rebuilding the nesting.
+
+![Image](https://github.com/user-attachments/assets/0552ff57-4390-45b5-9ec8-a5675201a1ed)
+
+In particular, the Y-axis translation range from around -150 to +280 which doesn't fit inside a 130 height strip.
+I assume the issue is with the point used as center for the rotation of the item in the first place.
+ Is it the centroid of the item ? 
+
+The rotation is clearly in radians, wich is also a bit of a coherence issue with the fact that input was in degrees (°).
+
+Can you explain more how to handle the JSON output ? 
+
+Thank you, 
+
+Paul Durand-Lupinski
+
+79 Fixes #78
+
+
+78 Infeasible item rotations
+https://github.com/JeroenGar/sparrow/blob/7ea103996e32cfc321e69ee583033c2c19f264c8/src/optimizer/mod.rs#L173-L179
+
+When swapping two items, `sparrow` does not check if the rotations are feasible with the other item.
+This causes infeasible solutions when multiple types of allowed rotations are present within one instance.
+
+77 significant speed improvements (jagua-rs bump)
+
+
+76 jagua-rs sync
+
+
+75 Panic: no pole present if an item can't fit inside the strip height
+Hello,
+
+With the following instance, I get the following panic
+
+jagua-rs/src/geometry/fail_fast/pole.rs:31:10:
+no pole present
+
+[missing_pole_instance.json](https://github.com/user-attachments/files/20348014/missing_pole_instance.json)
+
+Here you may find picture of the items in the instance:
+
+![Image](https://github.com/user-attachments/assets/57af45c9-472f-46ec-9899-06bbf7d8d86b)
+
+![Image](https://github.com/user-attachments/assets/60a360ef-09ba-418c-b784-c579a1537515)
+
+![Image](https://github.com/user-attachments/assets/a7c795b2-fa50-492c-bd88-7abdd9890951)
+
+Do you know what might cause this ? Is this a known limitation of sparrow ? 
+
+Thank you,
+
+Paul Durand-Lupinski
+
+74 Exposing jagua-rs feature `separation-distance` (enabled by default) …
+…- fixes JeroenGar/jagua-rs#29
+
+72 sync/jagua-rs
+
+
+71 Final solution is now also exported as JSON
+#67

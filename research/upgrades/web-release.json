@@ -1,0 +1,585 @@
+{
+  "health": {
+    "status": "ok",
+    "engine": true,
+    "methods": {
+      "M0": "Bounding Box Packing",
+      "M1": "Bottom-Left Fill",
+      "M2": "Original Sparrow adapter",
+      "M3": "PackingSolver",
+      "M4": "SA-Sparrow",
+      "no-set": "SA without set-aware",
+      "no-repair": "SA without repair",
+      "no-adaptive": "SA without adaptive time"
+    },
+    "checker": "internal-shapely-f64"
+  },
+  "certificate": {
+    "state": {
+      "id": "683b34fd40c64919b557162547f0fefa",
+      "kind": "optimization",
+      "request": {
+        "dataset": "import-af4a632e6f15.json",
+        "method": "M4",
+        "time_limit": 5.0,
+        "seed": 42
+      },
+      "status": "complete",
+      "events": [
+        {
+          "type": "progress",
+          "phase": "initialization",
+          "summary": {
+            "L": 6000,
+            "W": 1500,
+            "area_set": 1767145.8676442585,
+            "upper_bound": 5,
+            "pieces_per_set": 1,
+            "features": [
+              {
+                "id": "circle",
+                "quantity": 1,
+                "area": 1767145.8676442585,
+                "bbox": [
+                  -750,
+                  -750,
+                  750,
+                  750
+                ],
+                "centroid": [
+                  0,
+                  0
+                ],
+                "convexity": 1.0,
+                "vertices": 0,
+                "kind": "circle"
+              }
+            ]
+          },
+          "wall_elapsed": 0.37762809998821467,
+          "seq": 1
+        },
+        {
+          "type": "best",
+          "phase": "validation",
+          "metrics": {
+            "valid": true,
+            "complete_sets": 3,
+            "waste_area": 3698562.3970672246,
+            "utilization": 0.5890486225480862,
+            "upper_bound": 5,
+            "optimality_gap": 0.4,
+            "errors": [],
+            "checked_pairs": 2,
+            "checker": "internal-shapely-f64",
+            "method": "M4",
+            "seed": 42,
+            "time_limit": 4.316170099948067,
+            "certificate": {
+              "method": "C0-certified-boundary",
+              "proof": "circle centers forced onto a line; integer interval upper bound",
+              "certified_upper_bound": 3,
+              "area_upper_bound": 5,
+              "original_geometry": true,
+              "official_submission_checker": false
+            },
+            "runtime": 0.005478500039316714,
+            "certificate_seconds": 0.0004594000056385994,
+            "validation_seconds": null,
+            "first_feasible_seconds": 0.005478800041601062,
+            "best_solution_seconds": 0.005478900042362511,
+            "stopped": false,
+            "deadline_reached": false,
+            "engine_error": null,
+            "official_checker": false
+          },
+          "wall_elapsed": 0.38557240000227466,
+          "seq": 2
+        },
+        {
+          "type": "done",
+          "phase": "complete",
+          "metrics": {
+            "valid": true,
+            "complete_sets": 3,
+            "waste_area": 3698562.3970672246,
+            "utilization": 0.5890486225480862,
+            "upper_bound": 5,
+            "optimality_gap": 0.4,
+            "errors": [],
+            "checked_pairs": 2,
+            "checker": "internal-shapely-f64",
+            "method": "M4",
+            "seed": 42,
+            "time_limit": 5.0,
+            "certificate": {
+              "method": "C0-certified-boundary",
+              "proof": "circle centers forced onto a line; integer interval upper bound",
+              "certified_upper_bound": 3,
+              "area_upper_bound": 5,
+              "original_geometry": true,
+              "official_submission_checker": false
+            },
+            "runtime": 0.4381420999998227,
+            "certificate_seconds": 0.0004594000056385994,
+            "validation_seconds": null,
+            "first_feasible_seconds": 0.005478800041601062,
+            "best_solution_seconds": 0.005478900042362511,
+            "stopped": false,
+            "deadline_reached": false,
+            "engine_error": null,
+            "official_checker": false,
+            "supervised": true
+          },
+          "wall_elapsed": 0.4381420999998227,
+          "seq": 3
+        },
+        {
+          "type": "job-end",
+          "status": "complete",
+          "seq": 4
+        }
+      ],
+      "metrics": {
+        "valid": true,
+        "complete_sets": 3,
+        "waste_area": 3698562.3970672246,
+        "utilization": 0.5890486225480862,
+        "upper_bound": 5,
+        "optimality_gap": 0.4,
+        "errors": [],
+        "checked_pairs": 2,
+        "checker": "internal-shapely-f64",
+        "method": "M4",
+        "seed": 42,
+        "time_limit": 5.0,
+        "certificate": {
+          "method": "C0-certified-boundary",
+          "proof": "circle centers forced onto a line; integer interval upper bound",
+          "certified_upper_bound": 3,
+          "area_upper_bound": 5,
+          "original_geometry": true,
+          "official_submission_checker": false
+        },
+        "runtime": 0.4381420999998227,
+        "certificate_seconds": 0.0004594000056385994,
+        "validation_seconds": null,
+        "first_feasible_seconds": 0.005478800041601062,
+        "best_solution_seconds": 0.005478900042362511,
+        "stopped": false,
+        "deadline_reached": false,
+        "engine_error": null,
+        "official_checker": false,
+        "supervised": true
+      },
+      "rows": [],
+      "seq": 4
+    },
+    "validation": {
+      "valid": true,
+      "complete_sets": 3,
+      "waste_area": 3698562.3970672246,
+      "utilization": 0.5890486225480862,
+      "upper_bound": 5,
+      "optimality_gap": 0.4,
+      "errors": [],
+      "checked_pairs": 2,
+      "checker": "internal-shapely-f64"
+    },
+    "solution": {
+      "placements": [
+        {
+          "set_id": 1,
+          "piece_id": "circle",
+          "center": [
+            750.0,
+            750.0
+          ]
+        },
+        {
+          "set_id": 2,
+          "piece_id": "circle",
+          "center": [
+            2251.0,
+            750.0
+          ]
+        },
+        {
+          "set_id": 3,
+          "piece_id": "circle",
+          "center": [
+            3752.0,
+            750.0
+          ]
+        }
+      ]
+    },
+    "sse": "data: {\"type\": \"progress\", \"phase\": \"initialization\", \"summary\": {\"L\": 6000, \"W\": 1500, \"area_set\": 1767145.8676442585, \"upper_bound\": 5, \"pieces_per_set\": 1, \"features\": [{\"id\": \"circle\", \"quantity\": 1, \"area\": 1767145.8676442585, \"bbox\": [-750, -750, 750, 750], \"centroid\": [0, 0], \"convexity\": 1.0, \"vertices\": 0, \"kind\": \"circle\"}]}, \"wall_elapsed\": 0.37762809998821467, \"seq\": 1}\n\ndata: {\"type\": \"best\", \"phase\": \"validation\", \"metrics\": {\"valid\": true, \"complete_sets\": 3, \"waste_area\": 3698562.3970672246, \"utilization\": 0.5890486225480862, \"upper_bound\": 5, \"optimality_gap\": 0.4, \"errors\": [], \"checked_pairs\": 2, \"checker\": \"internal-shapely-f64\", \"method\": \"M4\", \"seed\": 42, \"time_limit\": 4.316170099948067, \"certificate\": {\"method\": \"C0-certified-boundary\", \"proof\": \"circle centers forced onto a line; integer interval upper bound\", \"certified_upper_bound\": 3, \"area_upper_bound\": 5, \"original_geometry\": true, \"official_submission_checker\": false}, \"runtime\": 0.005478500039316714, \"certificate_seconds\": 0.0004594000056385994, \"validation_seconds\": null, \"first_feasible_seconds\": 0.005478800041601062, \"best_solution_seconds\": 0.005478900042362511, \"stopped\": false, \"deadline_reached\": false, \"engine_error\": null, \"official_checker\": false}, \"wall_elapsed\": 0.38557240000227466, \"seq\": 2}\n\ndata: {\"type\": \"done\", \"phase\": \"complete\", \"metrics\": {\"valid\": true, \"complete_sets\": 3, \"waste_area\": 3698562.3970672246, \"utilization\": 0.5890486225480862, \"upper_bound\": 5, \"optimality_gap\": 0.4, \"errors\": [], \"checked_pairs\": 2, \"checker\": \"internal-shapely-f64\", \"method\": \"M4\", \"seed\": 42, \"time_limit\": 5.0, \"certificate\": {\"method\": \"C0-certified-boundary\", \"proof\": \"circle centers forced onto a line; integer interval upper bound\", \"certified_upper_bound\": 3, \"area_upper_bound\": 5, \"original_geometry\": true, \"official_submission_checker\": false}, \"runtime\": 0.4381420999998227, \"certificate_seconds\": 0.0004594000056385994, \"validation_seconds\": null, \"first_feasible_seconds\": 0.005478800041601062, \"best_solution_seconds\": 0.005478900042362511, \"stopped\": false, \"deadline_reached\": false, \"engine_error\": null, \"official_checker\": false, \"supervised\": true}, \"wall_elapsed\": 0.4381420999998227, \"seq\": 3}\n\ndata: {\"type\": \"job-end\", \"status\": \"complete\", \"seq\": 4}\n\n"
+  },
+  "stop": {
+    "state": {
+      "id": "3bb0ad51b6db49dfb7e5414fcc55ac94",
+      "kind": "optimization",
+      "request": {
+        "dataset": "set_000286.json",
+        "method": "M4",
+        "time_limit": 10.0,
+        "seed": 42
+      },
+      "status": "stopped",
+      "events": [
+        {
+          "type": "progress",
+          "phase": "initialization",
+          "summary": {
+            "L": 6000,
+            "W": 1500,
+            "area_set": 274706.7346185,
+            "upper_bound": 32,
+            "pieces_per_set": 30,
+            "features": [
+              {
+                "id": "piece0",
+                "quantity": 2,
+                "area": 45248.520809,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  382.448,
+                  177.831
+                ],
+                "centroid": [
+                  178.69131893958854,
+                  93.72362817523917
+                ],
+                "convexity": 0.877068989586255,
+                "vertices": 74,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece1",
+                "quantity": 2,
+                "area": 933.6778730000001,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  60.852,
+                  16.056
+                ],
+                "centroid": [
+                  31.378253411931826,
+                  8.291685840882442
+                ],
+                "convexity": 1.0000000000000002,
+                "vertices": 29,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece2",
+                "quantity": 3,
+                "area": 13089.505220500001,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  99.265,
+                  181.918
+                ],
+                "centroid": [
+                  53.04234531538495,
+                  106.48398175054336
+                ],
+                "convexity": 0.9037489219879576,
+                "vertices": 42,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece3",
+                "quantity": 1,
+                "area": 16847.38187,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  165.37,
+                  165.926
+                ],
+                "centroid": [
+                  81.35230453580888,
+                  72.79879156362985
+                ],
+                "convexity": 0.8408780314837272,
+                "vertices": 57,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece4",
+                "quantity": 3,
+                "area": 837.953452,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  58.355,
+                  15.218
+                ],
+                "centroid": [
+                  27.63569817022108,
+                  7.648281237513179
+                ],
+                "convexity": 0.9995408941920536,
+                "vertices": 23,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece5",
+                "quantity": 4,
+                "area": 249.516074,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  22.597,
+                  22.084
+                ],
+                "centroid": [
+                  11.298666666666668,
+                  11.041666666666668
+                ],
+                "convexity": 1.0,
+                "vertices": 4,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece6",
+                "quantity": 3,
+                "area": 1431.1076505,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  31.421,
+                  95.209
+                ],
+                "centroid": [
+                  18.40240669358366,
+                  55.10137972531787
+                ],
+                "convexity": 0.9878053857906374,
+                "vertices": 10,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece7",
+                "quantity": 2,
+                "area": 32057.325956999994,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  404.285,
+                  135.589
+                ],
+                "centroid": [
+                  212.62246011342026,
+                  64.27890101574961
+                ],
+                "convexity": 0.9155738196461392,
+                "vertices": 76,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece8",
+                "quantity": 3,
+                "area": 5218.600917,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  22.088,
+                  332.258
+                ],
+                "centroid": [
+                  11.016066125566791,
+                  166.130002747058
+                ],
+                "convexity": 0.9966865526547107,
+                "vertices": 10,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece9",
+                "quantity": 4,
+                "area": 824.4185835000001,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  56.042,
+                  15.394
+                ],
+                "centroid": [
+                  28.89787329932845,
+                  7.949859434917547
+                ],
+                "convexity": 1.0000000000000002,
+                "vertices": 29,
+                "kind": "polygon"
+              },
+              {
+                "id": "piece10",
+                "quantity": 3,
+                "area": 11784.354373500002,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  364.0,
+                  32.59
+                ],
+                "centroid": [
+                  181.99850139696642,
+                  16.293780376063342
+                ],
+                "convexity": 0.9999670663995919,
+                "vertices": 8,
+                "kind": "polygon"
+              }
+            ]
+          },
+          "wall_elapsed": 0.4604375999770127,
+          "seq": 1
+        },
+        {
+          "elapsed": 0.11177,
+          "phase": "exploration",
+          "target_sets": 1,
+          "type": "progress",
+          "wall_elapsed": 0.5904984999797307,
+          "seq": 2
+        },
+        {
+          "type": "best",
+          "phase": "validation",
+          "metrics": {
+            "valid": true,
+            "complete_sets": 8,
+            "waste_area": 6802346.123052,
+            "utilization": 0.24418376410533332,
+            "upper_bound": 32,
+            "optimality_gap": 0.75,
+            "errors": [],
+            "checked_pairs": 0,
+            "checker": "internal-shapely-f64"
+          },
+          "wall_elapsed": 0.6573860999778844,
+          "seq": 3
+        },
+        {
+          "elapsed": 0.1296792,
+          "phase": "exploration",
+          "target_sets": 2,
+          "type": "progress",
+          "wall_elapsed": 0.6574018999817781,
+          "seq": 4
+        },
+        {
+          "elapsed": 0.1433579,
+          "phase": "exploration",
+          "target_sets": 3,
+          "type": "progress",
+          "wall_elapsed": 0.6574064999585971,
+          "seq": 5
+        },
+        {
+          "elapsed": 0.1664541,
+          "phase": "exploration",
+          "target_sets": 4,
+          "type": "progress",
+          "wall_elapsed": 0.6574093999806792,
+          "seq": 6
+        },
+        {
+          "elapsed": 0.1868992,
+          "phase": "exploration",
+          "target_sets": 5,
+          "type": "progress",
+          "wall_elapsed": 0.6693104999721982,
+          "seq": 7
+        },
+        {
+          "elapsed": 0.2074748,
+          "phase": "exploration",
+          "target_sets": 6,
+          "type": "progress",
+          "wall_elapsed": 0.6927850999636576,
+          "seq": 8
+        },
+        {
+          "elapsed": 0.233189,
+          "phase": "exploration",
+          "target_sets": 7,
+          "type": "progress",
+          "wall_elapsed": 0.7224926999770105,
+          "seq": 9
+        },
+        {
+          "type": "done",
+          "phase": "complete",
+          "metrics": {
+            "valid": true,
+            "complete_sets": 8,
+            "waste_area": 6802346.123052,
+            "utilization": 0.24418376410533332,
+            "upper_bound": 32,
+            "optimality_gap": 0.75,
+            "errors": [],
+            "checked_pairs": 0,
+            "checker": "internal-shapely-f64",
+            "runtime": 0.755920999974478,
+            "method": "M4",
+            "seed": 42,
+            "time_limit": 10.0,
+            "stopped": true,
+            "deadline_reached": true,
+            "engine_error": null,
+            "official_checker": false,
+            "supervised": true
+          },
+          "wall_elapsed": 0.755920999974478,
+          "seq": 10
+        },
+        {
+          "type": "job-end",
+          "status": "stopped",
+          "seq": 11
+        }
+      ],
+      "metrics": {
+        "valid": true,
+        "complete_sets": 8,
+        "waste_area": 6802346.123052,
+        "utilization": 0.24418376410533332,
+        "upper_bound": 32,
+        "optimality_gap": 0.75,
+        "errors": [],
+        "checked_pairs": 0,
+        "checker": "internal-shapely-f64",
+        "runtime": 0.755920999974478,
+        "method": "M4",
+        "seed": 42,
+        "time_limit": 10.0,
+        "stopped": true,
+        "deadline_reached": true,
+        "engine_error": null,
+        "official_checker": false,
+        "supervised": true
+      },
+      "rows": [],
+      "seq": 11
+    },
+    "validation": {
+      "valid": true,
+      "complete_sets": 8,
+      "waste_area": 6802346.123052,
+      "utilization": 0.24418376410533332,
+      "upper_bound": 32,
+      "optimality_gap": 0.75,
+      "errors": [],
+      "checked_pairs": 0,
+      "checker": "internal-shapely-f64"
+    },
+    "sets_observed_before_stop": 8
+  }
+}

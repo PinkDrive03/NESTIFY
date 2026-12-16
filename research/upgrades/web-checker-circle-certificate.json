@@ -1,0 +1,16 @@
+{
+  "checker": "BTC publicly served web analysis worker + rigidity adapter",
+  "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+  "official_submission_checker": false,
+  "seq": 1,
+  "result": {
+    "valid": true,
+    "n": 3,
+    "WA": 3698562.3970672246,
+    "util": 0.5890486225480862,
+    "errorCount": 0,
+    "errorIndices": [],
+    "errorUids": [],
+    "firstErrors": []
+  }
+}

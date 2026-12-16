@@ -1,0 +1,59 @@
+{
+  "source_hashes": {
+    "dam_solver.py": "7fe50a10f50b32d824f4030f5a3945100ce159965b42e66cb9ff53cc3fc48d42",
+    "sa_sparrow\\upgrade_worker.py": "1ffe198e9e1f74a8914373c212a39d8784199382c3e299463d9a6a933fd1806a",
+    "sa_sparrow\\prepared_validator.py": "9360f8c63a0a58da6bc0db9c68c2f493058cead4263d4d7ec6e993c771941413",
+    "sa_sparrow\\validator.py": "1c5aea143ccf4625ae929f2ea3f0454d5b20664f9b12c171082b454355f13a70",
+    "engine-upgrades\\src\\controller.rs": "0ad29d437c7607ec364506bede04ebe2e0beca65648cf4ba9fe2c258b7b9bbd4",
+    "engine-upgrades\\src\\main.rs": "87a3dd5b6a922af178e9544a872cdf129ea5ad77542b292280723b4da79cd3bf",
+    "engine-upgrades\\src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "engine-upgrades\\src\\proposals.rs": "3bf44be6cdd7156ebd3ec4d421b78472f884e9c9cf982e4d3dc0318bbc4219ec",
+    "engine-baseline\\src\\controller.rs": "0ad29d437c7607ec364506bede04ebe2e0beca65648cf4ba9fe2c258b7b9bbd4",
+    "engine-baseline\\src\\main.rs": "ce791b38610825f75254afcf4d69b2eb8fe2395508ebf1b0384b8eb8ca0c5aa0",
+    "engine-baseline\\src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "target\\release\\dam-sparrow.exe": "7fb7c721f78d286b96a622b1c3dee517f0f73d771ace1ff55911ad8c7066acea",
+    "target\\release\\sa-sparrow.exe": "8ce1ec274001e10f64e7380273a8c78c6137b5495735da84366af2b5d2e5203e",
+    "target\\release\\sparrow-iu-baseline.exe": "af949dff39159052a031b79eaf24a7bf5bdf33d1b70c58688939f89f19ee87fa",
+    "target\\release\\sparrow-original.exe": "6fff36e1634c6a23f99dc53f583253e87e8916ac9c2fd089a0e53466721d886c"
+  },
+  "inputs": {
+    "vendor\\ITHackathon\\train\\set_000286.json": "09bef25c222c8096d7b27b1e6fd7752c2285e3142e141c363acc630377eac1e9",
+    "vendor\\ITHackathon\\train\\set_000624.json": "f71e724fa0109bca501cc1b911ca21ac25e178830940b0ff9451a9619929264c"
+  },
+  "methods": [
+    "B1",
+    "B2",
+    "B3",
+    "D0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8-trial",
+    "B2-cache"
+  ],
+  "budgets": [
+    5,
+    15,
+    30,
+    60,
+    120
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "split": "development",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "start_utc": "2026-12-06T06:34:28.989593+00:00"
+}

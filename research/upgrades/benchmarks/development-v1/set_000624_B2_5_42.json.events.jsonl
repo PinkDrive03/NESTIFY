@@ -1,0 +1,16 @@
+{"elapsed": 1.3836151, "phase": "exploration", "target_sets": 1, "type": "progress", "wall_elapsed": 2.8776579000405036}
+{"type": "best", "metrics": {"valid": true, "complete_sets": 10, "waste_area": 6450462.5759149995, "utilization": 0.2832819360094445, "upper_bound": 35, "optimality_gap": 0.7142857142857143, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "wall_elapsed": 3.153537400008645}
+{"elapsed": 1.4274322, "intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 3.1543097000103444}
+{"elapsed": 1.4557179, "phase": "exploration", "target_sets": 2, "type": "progress", "wall_elapsed": 3.1544520999887027}
+{"elapsed": 1.5171836, "phase": "exploration", "target_sets": 3, "type": "progress", "wall_elapsed": 3.158991700038314}
+{"elapsed": 1.6050577000000001, "phase": "exploration", "target_sets": 4, "type": "progress", "wall_elapsed": 3.159225100011099}
+{"elapsed": 1.7176194, "phase": "exploration", "target_sets": 5, "type": "progress", "wall_elapsed": 3.259539799997583}
+{"elapsed": 1.7838564, "intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 3.259651800035499}
+{"elapsed": 1.8309157, "phase": "exploration", "target_sets": 6, "type": "progress", "wall_elapsed": 3.3657290000119247}
+{"elapsed": 1.9242979, "phase": "exploration", "target_sets": 7, "type": "progress", "wall_elapsed": 3.565312399994582}
+{"elapsed": 2.0183759, "phase": "exploration", "target_sets": 8, "type": "progress", "wall_elapsed": 3.565797000017483}
+{"elapsed": 2.1406876, "phase": "exploration", "target_sets": 9, "type": "progress", "wall_elapsed": 3.7257025000290014}
+{"elapsed": 2.2314926, "intermediate_valid": false, "iteration": 0, "loss": 0.0, "phase": "separation", "type": "progress", "wall_elapsed": 3.7258573999861255}
+{"elapsed": 2.2871573, "phase": "exploration", "target_sets": 10, "type": "progress", "wall_elapsed": 3.9689161000424065}
+{"elapsed": 2.4037814, "phase": "exploration", "target_sets": 11, "type": "progress", "wall_elapsed": 3.979654400027357}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 10, "waste_area": 6450462.5759149995, "utilization": 0.2832819360094445, "upper_bound": 35, "optimality_gap": 0.7142857142857143, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 4.400017100037076}

@@ -1,0 +1,1 @@
+{"type": "best", "metrics": {"valid": true, "complete_sets": 1, "waste_area": 8725293.2653815, "utilization": 0.030522970513166665, "upper_bound": 32, "optimality_gap": 0.96875, "errors": [], "checked_pairs": 33, "checker": "internal-shapely-f64"}, "wall_elapsed": 2.2563925000140443}

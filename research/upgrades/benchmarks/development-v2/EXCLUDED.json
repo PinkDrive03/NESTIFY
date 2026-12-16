@@ -1,0 +1,3 @@
+{
+  "reason": "OneDrive checkpoint replacement PermissionError, cp1252 error output crash and final report I/O deadline overrun. Preserved for regression evidence, excluded from acceptance."
+}

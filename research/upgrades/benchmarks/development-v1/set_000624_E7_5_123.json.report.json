@@ -1,0 +1,1 @@
+{"metrics": {"valid": true, "complete_sets": 0, "engine_error": "No validated archive", "runtime": 4.9256548000266775, "time_limit": 5.0, "hard_stop": true, "deadline_compliant": true, "peak_memory_bytes": 60014592, "worker_exit_code": 15, "variant": "E7", "seed": 123, "affinity": [0], "official_checker": false}, "telemetry": {}, "events": []}

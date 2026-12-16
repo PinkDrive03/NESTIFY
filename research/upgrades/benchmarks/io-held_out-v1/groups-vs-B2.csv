@@ -1,0 +1,91 @@
+method,budget,group,inputs,pairs,mean_set_delta,worst_set_delta,dimension
+B2,5.0,11-30,1,2,0.0,0,type_group
+B2,15.0,11-30,1,2,0.0,0,type_group
+B2,30.0,11-30,1,2,0.0,0,type_group
+B2,60.0,11-30,1,2,0.0,0,type_group
+B2,120.0,11-30,1,2,0.0,0,type_group
+IO0,5.0,11-30,1,2,0.0,0,type_group
+IO0,15.0,11-30,1,2,0.0,0,type_group
+IO0,30.0,11-30,1,2,0.5,0,type_group
+IO0,60.0,11-30,1,2,0.0,0,type_group
+IO0,120.0,11-30,1,2,0.0,0,type_group
+IO1,5.0,11-30,1,2,0.0,0,type_group
+IO1,15.0,11-30,1,2,0.5,0,type_group
+IO1,30.0,11-30,1,2,0.5,0,type_group
+IO1,60.0,11-30,1,2,0.0,0,type_group
+IO1,120.0,11-30,1,2,0.0,0,type_group
+B2,5.0,21-40,1,2,0.0,0,piece_group
+B2,15.0,21-40,1,2,0.0,0,piece_group
+B2,30.0,21-40,1,2,0.0,0,piece_group
+B2,60.0,21-40,1,2,0.0,0,piece_group
+B2,120.0,21-40,1,2,0.0,0,piece_group
+IO0,5.0,21-40,1,2,0.0,0,piece_group
+IO0,15.0,21-40,1,2,0.0,0,piece_group
+IO0,30.0,21-40,1,2,0.5,0,piece_group
+IO0,60.0,21-40,1,2,0.0,0,piece_group
+IO0,120.0,21-40,1,2,0.0,0,piece_group
+IO1,5.0,21-40,1,2,0.0,0,piece_group
+IO1,15.0,21-40,1,2,0.5,0,piece_group
+IO1,30.0,21-40,1,2,0.5,0,piece_group
+IO1,60.0,21-40,1,2,0.0,0,piece_group
+IO1,120.0,21-40,1,2,0.0,0,piece_group
+B2,5.0,complex,1,2,0.0,0,complexity_group
+B2,15.0,complex,1,2,0.0,0,complexity_group
+B2,30.0,complex,1,2,0.0,0,complexity_group
+B2,60.0,complex,1,2,0.0,0,complexity_group
+B2,120.0,complex,1,2,0.0,0,complexity_group
+IO0,5.0,complex,1,2,0.0,0,complexity_group
+IO0,15.0,complex,1,2,0.0,0,complexity_group
+IO0,30.0,complex,1,2,0.5,0,complexity_group
+IO0,60.0,complex,1,2,0.0,0,complexity_group
+IO0,120.0,complex,1,2,0.0,0,complexity_group
+IO1,5.0,complex,1,2,0.0,0,complexity_group
+IO1,15.0,complex,1,2,0.5,0,complexity_group
+IO1,30.0,complex,1,2,0.5,0,complexity_group
+IO1,60.0,complex,1,2,0.0,0,complexity_group
+IO1,120.0,complex,1,2,0.0,0,complexity_group
+B2,5.0,mild,1,2,0.0,0,concavity_group
+B2,15.0,mild,1,2,0.0,0,concavity_group
+B2,30.0,mild,1,2,0.0,0,concavity_group
+B2,60.0,mild,1,2,0.0,0,concavity_group
+B2,120.0,mild,1,2,0.0,0,concavity_group
+IO0,5.0,mild,1,2,0.0,0,concavity_group
+IO0,15.0,mild,1,2,0.0,0,concavity_group
+IO0,30.0,mild,1,2,0.5,0,concavity_group
+IO0,60.0,mild,1,2,0.0,0,concavity_group
+IO0,120.0,mild,1,2,0.0,0,concavity_group
+IO1,5.0,mild,1,2,0.0,0,concavity_group
+IO1,15.0,mild,1,2,0.5,0,concavity_group
+IO1,30.0,mild,1,2,0.5,0,concavity_group
+IO1,60.0,mild,1,2,0.0,0,concavity_group
+IO1,120.0,mild,1,2,0.0,0,concavity_group
+B2,5.0,at least 2,1,2,0.0,0,repetition_group
+B2,15.0,at least 2,1,2,0.0,0,repetition_group
+B2,30.0,at least 2,1,2,0.0,0,repetition_group
+B2,60.0,at least 2,1,2,0.0,0,repetition_group
+B2,120.0,at least 2,1,2,0.0,0,repetition_group
+IO0,5.0,at least 2,1,2,0.0,0,repetition_group
+IO0,15.0,at least 2,1,2,0.0,0,repetition_group
+IO0,30.0,at least 2,1,2,0.5,0,repetition_group
+IO0,60.0,at least 2,1,2,0.0,0,repetition_group
+IO0,120.0,at least 2,1,2,0.0,0,repetition_group
+IO1,5.0,at least 2,1,2,0.0,0,repetition_group
+IO1,15.0,at least 2,1,2,0.5,0,repetition_group
+IO1,30.0,at least 2,1,2,0.5,0,repetition_group
+IO1,60.0,at least 2,1,2,0.0,0,repetition_group
+IO1,120.0,at least 2,1,2,0.0,0,repetition_group
+B2,5.0,at least 4%,1,2,0.0,0,area_group
+B2,15.0,at least 4%,1,2,0.0,0,area_group
+B2,30.0,at least 4%,1,2,0.0,0,area_group
+B2,60.0,at least 4%,1,2,0.0,0,area_group
+B2,120.0,at least 4%,1,2,0.0,0,area_group
+IO0,5.0,at least 4%,1,2,0.0,0,area_group
+IO0,15.0,at least 4%,1,2,0.0,0,area_group
+IO0,30.0,at least 4%,1,2,0.5,0,area_group
+IO0,60.0,at least 4%,1,2,0.0,0,area_group
+IO0,120.0,at least 4%,1,2,0.0,0,area_group
+IO1,5.0,at least 4%,1,2,0.0,0,area_group
+IO1,15.0,at least 4%,1,2,0.5,0,area_group
+IO1,30.0,at least 4%,1,2,0.5,0,area_group
+IO1,60.0,at least 4%,1,2,0.0,0,area_group
+IO1,120.0,at least 4%,1,2,0.0,0,area_group

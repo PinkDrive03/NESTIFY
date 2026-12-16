@@ -1,0 +1,9 @@
+{
+  "src/main.rs": "db14da71a204dc0eacb8419af56b9ed15d1b483477ccf6474d8a9341d03f196f",
+  "sa_sparrow/runner.py": "8720c12ec792814af9006ba8aa73dc8dde92c4aac7f19d8f07a6795b30f01a7e",
+  "sa_sparrow/validator.py": "1c5aea143ccf4625ae929f2ea3f0454d5b20664f9b12c171082b454355f13a70",
+  "sa_sparrow/supervisor.py": "ce7170d8a31e5c3972425fb0c9713372e84bbc573825a6ff792c9e25df5be5f4",
+  "sa_sparrow/worker.py": "7a40d649b2b3ce3b3c470a62c15c1db65b1fa278fe1b876ef0c5b7b0d0d40b31",
+  "sa_sparrow/packingsolver_adapter.py": "5e093c2718727346c7a2ea6d35a77936eee5613687e8afef545c386350587178",
+  "patches/sparrow-deadline.patch": "d2ff0d4a0e274acc7c3e72b1f06746106db14e561cb07d6a61e8ddb51168ecde"
+}

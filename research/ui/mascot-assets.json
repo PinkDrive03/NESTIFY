@@ -1,0 +1,56 @@
+[
+  {
+    "original": "Mascot Thước Kẻ và Compa Vui Nhộn.png",
+    "asset": "mascots/nesty-guide.png",
+    "sha256": "ae1c50d1e6c2295fb19d95c4ff99522ec28246e9ac45ef51060541fa26059bc0",
+    "width": 1198,
+    "height": 1313,
+    "png_color_type": 6,
+    "origin": "User-provided; copied unchanged"
+  },
+  {
+    "original": "Mascota robot chibi công nghệ xanh tím-1.png",
+    "asset": "mascots/nesty-wave.png",
+    "sha256": "57081c1f39761877f6941dca88e2418e45755f044903df25206ee73ce8342cfe",
+    "width": 1196,
+    "height": 1315,
+    "png_color_type": 6,
+    "origin": "User-provided; copied unchanged"
+  },
+  {
+    "original": "Mascota robot lập trình holographic-2.png",
+    "asset": "mascots/nesty-work.png",
+    "sha256": "321eda903f991e2ac27e9e92627cffb4dffb16f2f3b2c212fb23f1d244797638",
+    "width": 1254,
+    "height": 1254,
+    "png_color_type": 6,
+    "origin": "User-provided; copied unchanged"
+  },
+  {
+    "original": "Robot Lập Trình Viên Bùng Nổ Công Nghệ-3.png",
+    "asset": "mascots/nesty-success.png",
+    "sha256": "3ef7351e73a2bfd46887a1a1eaf0235a50a0e2c6d11a02f38d13738289efe0a4",
+    "width": 1312,
+    "height": 1199,
+    "png_color_type": 6,
+    "origin": "User-provided; copied unchanged"
+  },
+  {
+    "original": "Robot Hackathon Bứt Phá Công Nghệ-4.png",
+    "asset": "mascots/nesty-start.png",
+    "sha256": "f7f1d1b10f3957d4ce285153761c186d92eddf12e54489d2c4dcf41a5e8c35a0",
+    "width": 1199,
+    "height": 1312,
+    "png_color_type": 6,
+    "origin": "User-provided; copied unchanged"
+  },
+  {
+    "original": "Mascot Công Nghệ Hologram Neonprovidername-5.png",
+    "asset": "mascots/nesty-insights.png",
+    "sha256": "7cd69e346dc5c69642b406b28be175b75100fde40f7c316b657df61206e01375",
+    "width": 1312,
+    "height": 1199,
+    "png_color_type": 6,
+    "origin": "User-provided; copied unchanged"
+  }
+]

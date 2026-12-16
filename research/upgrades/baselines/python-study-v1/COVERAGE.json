@@ -1,0 +1,202 @@
+{
+  "note": "This snapshot exactly captures current shared Python/strict-study code before operational fixes. Earlier manifests may name historical harness versions that were superseded before this snapshot; hashes are not retroactively changed.",
+  "studies": [
+    {
+      "study": "ablations-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true,
+        "ablation_solver.py": true,
+        "sa_sparrow/ablation_worker.py": true
+      }
+    },
+    {
+      "study": "development-v1",
+      "all_python_hashes_match": false,
+      "files": {
+        "dam_solver.py": false,
+        "sa_sparrow/upgrade_worker.py": false,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true
+      }
+    },
+    {
+      "study": "development-v2",
+      "all_python_hashes_match": false,
+      "files": {
+        "dam_solver.py": false,
+        "sa_sparrow/upgrade_worker.py": false,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true
+      }
+    },
+    {
+      "study": "development-v3",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true
+      }
+    },
+    {
+      "study": "held-out-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true
+      }
+    },
+    {
+      "study": "integrated-certificates-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "solver.py": true,
+        "sa_sparrow/__init__.py": true,
+        "sa_sparrow/ablation_worker.py": true,
+        "sa_sparrow/certificate_cli.py": true,
+        "sa_sparrow/certificates.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "sa_sparrow/persistence.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/production.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/supervisor.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/worker.py": true
+      }
+    },
+    {
+      "study": "io-development-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true,
+        "ablation_solver.py": true,
+        "sa_sparrow/ablation_worker.py": true
+      }
+    },
+    {
+      "study": "io-held_out-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true,
+        "ablation_solver.py": true,
+        "sa_sparrow/ablation_worker.py": true
+      }
+    },
+    {
+      "study": "io-stress-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true,
+        "ablation_solver.py": true,
+        "sa_sparrow/ablation_worker.py": true
+      }
+    },
+    {
+      "study": "io-validation-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true,
+        "ablation_solver.py": true,
+        "sa_sparrow/ablation_worker.py": true
+      }
+    },
+    {
+      "study": "smoke-corrected",
+      "all_python_hashes_match": false,
+      "files": {
+        "dam_solver.py": false,
+        "sa_sparrow/upgrade_worker.py": false,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true
+      }
+    },
+    {
+      "study": "stress-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true
+      }
+    },
+    {
+      "study": "strict-primary-v1",
+      "all_python_hashes_match": true,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": true
+      }
+    },
+    {
+      "study": "validation-v1",
+      "all_python_hashes_match": false,
+      "files": {
+        "dam_solver.py": true,
+        "sa_sparrow/upgrade_worker.py": true,
+        "sa_sparrow/prepared_validator.py": true,
+        "sa_sparrow/validator.py": true,
+        "sa_sparrow/runner.py": true,
+        "sa_sparrow/model.py": true,
+        "sa_sparrow/packingsolver_adapter.py": true,
+        "scripts/benchmark_upgrades.py": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": "vendor/ITHackathon/train/set_000286.json",
+  "source": "Actual Nestify browser download",
+  "validation": {
+    "valid": true,
+    "complete_sets": 24,
+    "waste_area": 2407038.369156,
+    "utilization": 0.732551292316,
+    "upper_bound": 32,
+    "optimality_gap": 0.25,
+    "errors": [],
+    "checked_pairs": 1187,
+    "checker": "internal-shapely-f64"
+  }
+}

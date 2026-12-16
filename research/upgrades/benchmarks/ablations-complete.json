@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "predeclared_flags": [
+    "A-full",
+    "A-no-motif",
+    "A-no-qmc",
+    "A-no-region",
+    "A-no-demand",
+    "A-no-decompose",
+    "A-no-boundary",
+    "A-no-cache",
+    "A-no-select"
+  ],
+  "held_out_tuning": false
+}

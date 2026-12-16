@@ -1,0 +1,42 @@
+{
+  "access_date": "2026-12-06",
+  "timezone": "Asia/Saigon",
+  "files": {
+    "demo.html": {
+      "bytes": 1698,
+      "sha256": "c1cf388267616668f4ab9d4b5c3534e511fe9ae1d21dd2f0a290b5dacb058593"
+    },
+    "demo.js": {
+      "bytes": 85734,
+      "sha256": "db342bf2d90610ffe57d47591fff0f12cb1dba50479ca769f1dbf14a537bb338"
+    },
+    "folder.html": {
+      "bytes": 347835,
+      "sha256": "8c91010cd85b39304d3e94df7a476bc5b74ffce696116a18d77a058910581fc5"
+    },
+    "layoutAnalysis.worker.js": {
+      "bytes": 14592,
+      "sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2"
+    },
+    "paper.html": {
+      "bytes": 502027,
+      "sha256": "42770edc30dedb99e266c6b06180555fd1f28fb4b98d0ccecf0cf9cac5160e75"
+    },
+    "problem.docx": {
+      "bytes": 3486736,
+      "sha256": "95312a1c99d9bd69140a1a34a2c0df15ea486d83fd180495a7ff585c76fb6a5a"
+    },
+    "registration-view.html": {
+      "bytes": 86724,
+      "sha256": "3001c648d329dfb845fa6c9d9fef67e8b202f85827466a85dff6d850efb2e696"
+    },
+    "registration.doc": {
+      "bytes": 138752,
+      "sha256": "9a2c6c2b5236b2a2354815a36683716f6e51ef8ca2a29517a2bea2f197f86762"
+    },
+    "rules.docx": {
+      "bytes": 33013,
+      "sha256": "b9248f7ca46e00a48298d820927cbcd7fb71c8951e729b6de109b2809488b7cf"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "job": "e926653027484d7db16a5b8e6d16ea78",
+  "request": {
+    "dataset": "set_000624.json",
+    "method": "M4",
+    "time_limit": 15.0,
+    "seed": 42
+  },
+  "metrics": {
+    "valid": true,
+    "complete_sets": 24,
+    "waste_area": 2881110.1821959987,
+    "utilization": 0.6798766464226668,
+    "upper_bound": 35,
+    "optimality_gap": 0.3142857142857143,
+    "errors": [],
+    "checked_pairs": 665,
+    "checker": "internal-shapely-f64",
+    "runtime": 13.577626199985389,
+    "validation_seconds": 3.613975800049957,
+    "method": "M4",
+    "seed": 42,
+    "time_limit": 15.0,
+    "stopped": false,
+    "deadline_reached": false,
+    "engine_error": null,
+    "official_checker": false,
+    "supervised": true
+  },
+  "validation": {
+    "valid": true,
+    "complete_sets": 24,
+    "waste_area": 2881110.1821959987,
+    "utilization": 0.6798766464226668,
+    "upper_bound": 35,
+    "optimality_gap": 0.3142857142857143,
+    "errors": [],
+    "checked_pairs": 665,
+    "checker": "internal-shapely-f64"
+  },
+  "solution_sha256": "eb52eea8a1917ff7e43c339685d67fa88b8b2b7cbfc1e045a54d59a007542397",
+  "browser_checks": [
+    "desktop and mobile390x844",
+    "Escape skips intro",
+    "all5 story anchors and current chapter",
+    "single hero CTA opens studio",
+    "browser Back/Forward during real solve retains job",
+    "studio home retains App mounted",
+    "footer email and phone verified",
+    "no browser console errors"
+  ],
+  "algorithm_quality_claim": false
+}

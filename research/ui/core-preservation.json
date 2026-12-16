@@ -1,0 +1,10 @@
+{
+  "prior_source": "research\\upgrades\\precontest\\source-20261206T094315Z-b7f04a.zip",
+  "byte_identical": {
+    "src/main.rs": true,
+    "sa_sparrow/validator.py": true,
+    "solver.py": true,
+    "sa_sparrow/runner.py": true,
+    "sa_sparrow/supervisor.py": true
+  }
+}

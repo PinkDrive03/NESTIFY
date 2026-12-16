@@ -1,0 +1,35 @@
+{
+  "run": "38d6f0d632ff440b809e94b3725becff",
+  "dataset": "set_000624.json",
+  "metrics": {
+    "valid": true,
+    "complete_sets": 26,
+    "waste_area": 2371202.6973789986,
+    "utilization": 0.7365330336245557,
+    "upper_bound": 35,
+    "optimality_gap": 0.2571428571428571,
+    "errors": [],
+    "checked_pairs": 824,
+    "checker": "internal-shapely-f64",
+    "runtime": 15.551209500001278,
+    "method": "M4",
+    "seed": 42,
+    "time_limit": 30.0,
+    "stopped": true,
+    "deadline_reached": true,
+    "engine_error": null,
+    "official_checker": false,
+    "supervised": true
+  },
+  "validation": {
+    "valid": true,
+    "complete_sets": 26,
+    "waste_area": 2371202.6973789986,
+    "utilization": 0.7365330336245557,
+    "upper_bound": 35,
+    "optimality_gap": 0.2571428571428571,
+    "errors": [],
+    "checked_pairs": 824,
+    "checker": "internal-shapely-f64"
+  }
+}

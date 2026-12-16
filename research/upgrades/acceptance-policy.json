@@ -1,0 +1,47 @@
+{
+  "registered_before_held_out_evaluation": true,
+  "tune_on": "development only",
+  "quality_priority": ["complete_sets", "waste_area", "runtime"],
+  "primary_controls": {"carrier": "B2", "individual_module": "D0", "prepared_validation_on_old_carrier": "B2"},
+  "minimum_conditions": {
+    "all_serialized_outputs_independently_valid": true,
+    "no_deadline_violation_in_evaluated_budgets": true,
+    "no_unhandled_worker_error": true,
+    "mean_complete_set_delta_positive_on_development_and_validation": true,
+    "worst_complete_set_delta_at_least": -1,
+    "held_out_is_confirmation_not_tuning": true
+  },
+  "severe_regression_definition": "Loss of at least two complete sets in a paired case/seed/budget, any invalid final output, or exceeding the wall budget.",
+  "small_sample_policy": "Passing finite checks permits only provisional experimental acceptance, not universal superiority or state-of-the-art claims.",
+  "failed_module_policy": "Remain explicit opt-in and disabled in the stable CLI/web. Do not silently substitute its result as a successful baseline run.",
+  "E8_trial": "Predeclared full trial; not an accepted release. If no subset meets evidence requirements, retain stable B2 and report no accepted search augmentation.",
+  "C0_certificate_study": {
+    "registered_before_held_out": true,
+    "cases": ["exact-border", "circle-border", "exact-clearance", "circle-fabric-line"],
+    "budgets": [5,15,30,60,120],
+    "seeds": [42,123],
+    "control": "immutable B2 binary under the common runner",
+    "gate": "Only applies to a verified construction attaining a rational/interval upper bound; otherwise retains native search. Requires all measured serialized outputs valid and within budget, plus independent mathematical/unit checks. Does not tune from held-out IU outcomes."
+  },
+  "leave_one_out_study": {
+    "registered_before_held_out": true,
+    "split": "development",
+    "datasets": 2,
+    "budgets": [15,30],
+    "seeds": [42,123],
+    "control": "A-full",
+    "remove_one": ["motif","qmc","region","demand","decompose","boundary","cache","select"],
+    "note": "Both full and ablated variants use the same isolated wrapper and common worker. Additional worker factory is process-local; original worker/core files are unchanged."
+  },
+  "validation_pipeline_study": {
+    "registered_before_held_out": true,
+    "IO0": "Nonblocking native search incumbent; only the external serialized-original-f64 archive is certified best feasible. No candidate-module flags.",
+    "IO1": "IO0 plus optional native SPSolution snapshot reuse; exact target demands remain in the new SPInstance. Native sampling, GLS and continuous descent parameters unchanged.",
+    "development": {"datasets":2,"methods":["B2","D0","IO0","IO1"]},
+    "validation": {"datasets":1,"methods":["B2","IO0","IO1"]},
+    "held_out": {"datasets":1,"methods":["B2","IO0","IO1"]},
+    "budgets":[5,15,30,60,120],
+    "seeds":[42,123],
+    "gate":"Same acceptance requirements; no tuning from held-out outcomes. All-off native source/binary remains frozen separately."
+  }
+}

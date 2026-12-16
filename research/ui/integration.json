@@ -1,0 +1,79 @@
+{
+  "import_api": {
+    "status": 200,
+    "id": "import-f9a73c188980.json"
+  },
+  "benchmark": [
+    {
+      "method": "M0",
+      "metrics": {
+        "valid": true,
+        "complete_sets": 10,
+        "waste_area": 6450462.5759149995,
+        "utilization": 0.2832819360094445,
+        "upper_bound": 35,
+        "optimality_gap": 0.7142857142857143,
+        "errors": [],
+        "checked_pairs": 0,
+        "checker": "internal-shapely-f64",
+        "runtime": 0.6899795000208542,
+        "validation_seconds": 0.047354399983305484,
+        "method": "M0",
+        "seed": 42,
+        "time_limit": 5.0,
+        "stopped": false,
+        "deadline_reached": false,
+        "engine_error": null,
+        "official_checker": false,
+        "supervised": true
+      },
+      "independent_validation": {
+        "valid": true,
+        "complete_sets": 10,
+        "waste_area": 6450462.5759149995,
+        "utilization": 0.2832819360094445,
+        "upper_bound": 35,
+        "optimality_gap": 0.7142857142857143,
+        "errors": [],
+        "checked_pairs": 0,
+        "checker": "internal-shapely-f64"
+      }
+    },
+    {
+      "method": "M4",
+      "metrics": {
+        "valid": true,
+        "complete_sets": 25,
+        "waste_area": 2626156.4397874987,
+        "utilization": 0.7082048400236113,
+        "upper_bound": 35,
+        "optimality_gap": 0.2857142857142857,
+        "errors": [],
+        "checked_pairs": 769,
+        "checker": "internal-shapely-f64",
+        "runtime": 4.5766941999900155,
+        "validation_seconds": 1.0269708000705577,
+        "method": "M4",
+        "seed": 42,
+        "time_limit": 5.0,
+        "stopped": false,
+        "deadline_reached": false,
+        "engine_error": null,
+        "official_checker": false,
+        "supervised": true
+      },
+      "independent_validation": {
+        "valid": true,
+        "complete_sets": 25,
+        "waste_area": 2626156.4397874987,
+        "utilization": 0.7082048400236113,
+        "upper_bound": 35,
+        "optimality_gap": 0.2857142857142857,
+        "errors": [],
+        "checked_pairs": 769,
+        "checker": "internal-shapely-f64"
+      }
+    }
+  ],
+  "benchmark_job": "61ee395c31d943f1850fbd95f3f5bded"
+}

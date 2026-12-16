@@ -1,0 +1,32 @@
+[
+  {
+    "path": "frontend/public/landing/data.jpg",
+    "bytes": 329987,
+    "sha256": "c1980db9995fa7ed451ebe9b52bdf817150812befcf5ddfe198ebcc88a9eb6ca",
+    "origin": "built-in ImageGen; JPEG format compression only"
+  },
+  {
+    "path": "frontend/public/landing/optimize.jpg",
+    "bytes": 297534,
+    "sha256": "5b4246ad45a17603d6f4ce608b4fd0373b717c66091811fcde2f3f644130ccd1",
+    "origin": "built-in ImageGen; JPEG format compression only"
+  },
+  {
+    "path": "frontend/public/landing/production.jpg",
+    "bytes": 474124,
+    "sha256": "af10b2125313434c260beae05cf586735cd6e3316816b292e921fff2f3622010",
+    "origin": "built-in ImageGen; JPEG format compression only"
+  },
+  {
+    "path": "frontend/public/landing/result.jpg",
+    "bytes": 396650,
+    "sha256": "2ade0e989950dc45831a08591cc315a2b4f1139729233194bc2c9aa23c1fa50d",
+    "origin": "built-in ImageGen; JPEG format compression only"
+  },
+  {
+    "path": "frontend/public/landing/workshop.jpg",
+    "bytes": 355320,
+    "sha256": "91c33890d7c3096c91e5912a767e86d216df8a4cddca23f41a7482a6f5aa64ea",
+    "origin": "built-in ImageGen; JPEG format compression only"
+  }
+]

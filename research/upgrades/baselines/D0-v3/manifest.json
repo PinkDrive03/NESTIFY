@@ -1,0 +1,12 @@
+{
+  "label": "D0 / E1-E8 v3 carrier before optional native snapshot reuse; binary unchanged during original suite",
+  "files": {
+    "Cargo.lock": "a1838c8def55dcfd1f6f5881638adb50603a617f812b0ee47523e06edbf5375f",
+    "Cargo.toml": "cd6510f7dc0661ddf5d426be57f5ffa00623978e75cacdc732539260abad82ef",
+    "src\\controller.rs": "0ad29d437c7607ec364506bede04ebe2e0beca65648cf4ba9fe2c258b7b9bbd4",
+    "src\\main.rs": "87a3dd5b6a922af178e9544a872cdf129ea5ad77542b292280723b4da79cd3bf",
+    "src\\model.rs": "f4b378b1954b26e8121de216ac3d4a844114eda421cb7c70886e86ceeeb0e879",
+    "src\\proposals.rs": "3bf44be6cdd7156ebd3ec4d421b78472f884e9c9cf982e4d3dc0318bbc4219ec",
+    "target\\release\\dam-sparrow.exe": "7fb7c721f78d286b96a622b1c3dee517f0f73d771ace1ff55911ad8c7066acea"
+  }
+}

@@ -1,0 +1,2 @@
+{"type": "progress", "phase": "exploration", "target_sets": 1, "wall_elapsed": 2.197048000001814}
+{"type": "done", "metrics": {"valid": true, "complete_sets": 0, "waste_area": 9000000.0, "utilization": 0.0, "upper_bound": 32, "optimality_gap": 1.0, "errors": [], "checked_pairs": 0, "checker": "internal-shapely-f64"}, "telemetry": {}, "wall_elapsed": 13.531067300005816}

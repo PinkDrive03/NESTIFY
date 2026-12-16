@@ -1,0 +1,3 @@
+{
+  "reason": "Timing calibration: simultaneous source inventory I/O interfered with 5-second cold startup; final-output reserve also insufficient in one run. Not used for module acceptance. In-flight trials allowed to finish their own deadlines."
+}
